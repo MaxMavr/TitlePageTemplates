@@ -1,0 +1,245 @@
+% Настройки оформления титульного листа
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+
+\IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Liberation Serif}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- Композиционная сетка (мм) ---
+\newcommand{\PageWidth}{210}
+\newcommand{\PageHeight}{297}
+
+\newcommand{\LeftX}{20}
+\newcommand{\RightX}{190}
+\newcommand{\TopY}{-15}
+\newcommand{\BottomY}{-282}
+
+\geometry{
+    left=\LeftX mm,
+    right=\fpeval{\PageWidth-\RightX}mm,
+    top=\fpeval{-\TopY}mm,
+    bottom=\fpeval{\PageHeight+\BottomY}mm
+}
+
+\newcommand{\CenterX}{\fpeval{(\LeftX+\RightX)/2}}
+\newcommand{\CenterY}{\fpeval{(\TopY+\BottomY)/2}}
+\newcommand{\ContentWidth}{\fpeval{\RightX-\LeftX}}
+
+% --- Шкала отступов (мм) ---
+\newcommand{\SpaceXS}{1}
+\newcommand{\SpaceS}{2}
+\newcommand{\SpaceM}{4}
+\newcommand{\SpaceL}{8}
+\newcommand{\SpaceXL}{12}
+\newcommand{\SpaceXXL}{24}
+
+% --- Вертикальные отступы ---
+\newcommand{\GapXS}{\vspace{\SpaceXS mm}}
+\newcommand{\GapS}{\vspace{\SpaceS mm}}
+\newcommand{\GapM}{\vspace{\SpaceM mm}}
+\newcommand{\GapL}{\vspace{\SpaceL mm}}
+\newcommand{\GapXL}{\vspace{\SpaceXL mm}}
+\newcommand{\GapXXL}{\vspace{\SpaceXXL mm}}
+
+% --- Трёхколоночная сетка ---
+\newcommand{\ColumnGap}{\SpaceXL}
+\newcommand{\ColumnWidth}{\fpeval{(\ContentWidth-2*\ColumnGap)/3}}
+\newcommand{\TwoColumnWidth}{\fpeval{2*\ColumnWidth+\ColumnGap}}
+
+% --- Типографика ---
+\newcommand{\BodyFont}{\fontsize{12}{14}\selectfont}
+\newcommand{\MetaFont}{\fontsize{16}{18}\selectfont}
+\newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}
+\newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
+
+% --- Линейки и подписи ---
+\newcommand{\DividerWeight}{1.2pt}
+\newcommand{\SignatureWidth}{\linewidth}
+\newcommand{\SignatureWeight}{0.3pt}
+
+% --- Вертикальная сетка таблицы ---
+\newsavebox{\FormRowBox}
+\newlength{\FormMaxHeight}
+\newlength{\FormMaxDepth}
+\newif\ifFormMeasure
+
+% --- Текстовые стили ---
+% По умолчанию метатекст использует BodyFont; другой кегль можно передать явно.
+\newcommand{\MetaText}[2][\BodyFont]{{#1#2\par}}
+\newcommand{\MetaTextBold}[2][\BodyFont]{\MetaText[#1]{\bfseries #2}}
+\newcommand{\MetaTextCaps}[2][\BodyFont]{\MetaText[#1]{\MakeUppercase{#2}}}
+\newcommand{\TitleText}[1]{{\TitleFont\bfseries #1\par}}
+\newcommand{\CaptionText}[1]{{\CaptionFont\strut #1\par}}
+
+% --- Графические элементы ---
+\newcommand{\Divider}{\hrule height \DividerWeight\relax}
+\newcommand{\SignatureRule}{%
+    \rule[\dimexpr-\SignatureWeight/2\relax]{\linewidth}{\SignatureWeight}%
+}
+
+% --- Конструктор таблицы ---
+\newcommand{\FormLabel}[1]{%
+    \parbox[b]{\linewidth}{%
+        \raggedright
+        \MetaText[\MetaFont]{#1}%
+    }%
+}
+
+% Текст сверху, пояснение снизу; пустое поле сохраняет линию для заполнения.
+\NewDocumentCommand{\FormLine}{O{0mm} m m O{\centering}}{%
+    \makebox[\linewidth][r]{%
+        \makebox[0pt][l]{%
+            \parbox[b]{\SignatureWidth}{%
+                #4%
+                \MetaText[\MetaFont]{\strut #2}%
+            }%
+        }%
+        \raisebox{-\SpaceXS mm}{%
+            \parbox[t]{\SignatureWidth}{%
+                \centering
+                \ExpandArgs{o}\IfBlankTF{#2}{%
+                    \SignatureRule\par
+                    \CaptionText{#3}%
+                }{%
+                    \phantom{\SignatureRule}\par
+                    \CaptionText{\phantom{#3}}%
+                }%
+            }%
+        }%
+        \hspace*{#1}%
+    }%
+}
+
+% Все ячейки имеют одинаковую ширину.
+\newcommand{\FormCell}[1]{%
+    \begingroup
+    \setlength{\linewidth}{\ColumnWidth mm}%
+    \makebox[\linewidth][l]{#1}%
+    \endgroup
+}
+
+% Измерение или вывод строки из трёх колонок.
+\newcommand{\FormRow}[3]{%
+    \setbox\FormRowBox=\hbox to \linewidth{%
+        \FormCell{#1}%
+        \hfill%
+        \FormCell{#2}%
+        \hfill%
+        \FormCell{#3}%
+    }%
+    \ifFormMeasure
+        \ifdim\ht\FormRowBox>\FormMaxHeight
+            \setlength{\FormMaxHeight}{\ht\FormRowBox}%
+        \fi
+        \ifdim\dp\FormRowBox>\FormMaxDepth
+            \setlength{\FormMaxDepth}{\dp\FormRowBox}%
+        \fi
+    \else
+        \box\FormRowBox
+    \fi
+}
+
+% --- Оптические компенсации ---
+\newcommand{\RaisedQuotes}[1]{%
+    \raisebox{0.8pt}{«}#1\raisebox{0.8pt}{»}%
+}
+\newcommand{\HangingQuotes}[1]{\hspace*{-1.2mm}«#1»}
+
+% --- Блок на одну и две колонки ---
+\newcommand{\OneTwoColumns}[2]{%
+    \noindent
+    \parbox[c]{\ColumnWidth mm}{#1}%
+    \hfill%
+    \parbox[c]{\TwoColumnWidth mm}{#2}%
+    \par
+}
+
+\newcommand{\TitleLogo}[1]{%
+    \IfFileExists{#1}{%
+        \includegraphics[width=\linewidth]{#1}%
+    }{%
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.3pt}%
+        \fbox{\parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}}%
+    }%
+}
+
+% --- Адаптивная таблица ---
+\NewDocumentEnvironment{FormTable}{+b}{%
+    \par
+    \begingroup
+        \setlength{\FormMaxHeight}{0pt}%
+        \setlength{\FormMaxDepth}{0pt}%
+        \FormMeasuretrue
+        #1%
+        \setlength{\baselineskip}{%
+            \dimexpr\FormMaxHeight+\FormMaxDepth+\SpaceS mm\relax
+        }%
+        \setlength{\lineskiplimit}{0pt}%
+        \FormMeasurefalse
+        \nointerlineskip
+        #1%
+    \endgroup
+}{}
+
+% --- Направляющие ---
+\newif\ifShowGuides
+\ShowGuidesfalse
+
+% --- Размещение на странице ---
+\NewDocumentEnvironment{TitleContent}{+b}{%
+    \AddToShipoutPictureFG*{%
+        \AtPageUpperLeft{%
+            \setlength{\unitlength}{1mm}%
+            \BodyFont%
+            \ifShowGuides
+                \IfFileExists{assets/guides.tex}{\input{assets/guides}}{}%
+            \fi
+            \put(\CenterX,\TopY){%
+                \makebox[0pt]{%
+                    \raisebox{-\height}{%
+                        \parbox[t]{\ContentWidth mm}{#1}%
+                    }%
+                }%
+            }%
+        }%
+    }%
+    \null
+}{}
+
+\newcommand{\TitleFooter}[1]{%
+    \AddToShipoutPictureFG*{%
+        \AtPageUpperLeft{%
+            \setlength{\unitlength}{1mm}%
+            \BodyFont%
+            \put(\CenterX,\fpeval{\BottomY+\SpaceXL}){\makebox[0pt]{#1}}%
+        }%
+    }%
+}
+
+\ExplSyntaxOn
+
+\keys_define:nn { titlepage / data }
+{
+    type       .code:n = { \def\WorkType{#1} },
+    title      .code:n = { \def\WorkTitle{#1} },
+    discipline .code:n = { \def\WorkDiscipline{#1} },
+    group      .code:n = { \def\StudentGroup{#1} },
+    student    .code:n = { \def\StudentName{#1} },
+    teacher    .code:n = { \def\TeacherName{#1} },
+    year       .code:n = { \def\WorkYear{#1} }
+}
+
+\NewDocumentCommand{\TitlePageData}{m}
+{
+    \keys_set:nn { titlepage / data } {#1}
+}
+
+\ExplSyntaxOff
