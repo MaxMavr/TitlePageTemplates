@@ -1,0 +1,72 @@
+\begin{document}
+\begin{titlepage}
+\begin{TitleContent}
+    \centering
+
+    \GapXXL
+
+    \OneTwoColumns{%
+        \TitleLogo{assets/logo.png}%
+    }{%
+        \raggedright
+        \MetaText{Федеральное государственное автономное\\
+            образовательное учреждение высшего образования}
+        \GapS
+
+        \MetaTextCaps{Национальный исследовательский\\ ядерный университет
+        \RaisedQuotes{МИФИ}}
+
+        \GapS
+        
+        \MetaTextBold{Институт интеллектуальных\\
+            кибернетических систем}
+    }
+
+    \GapXXL
+    \Divider
+    \GapXL
+
+    \MetaTextCaps[\MetaFont]{\WorkType}
+    \GapS
+
+    \TitleText{\WorkTitle}
+
+    \GapS
+    \vspace{2.35 mm}%
+
+    \MetaText{по дисциплине «\WorkDiscipline»}
+
+    \GapXL
+    \Divider
+    \GapXXL
+
+    % \FormRow — строка таблицы из трёх ячеек: {левая}{средняя}{правая}.
+    % \FormLabel{текст} — название поля.
+    % \FormLine{текст}{пояснение} — поле с данными или линия для заполнения.
+    \begin{FormTable}
+        \FormRow
+            {}
+            {\FormLine{\StudentGroup}{группа}[\raggedright]}
+            {}
+        \FormRow
+            {}
+            {\FormLine{\StudentName}{ФИО}[\raggedright]}
+            {}
+
+        \FormRow
+            {}
+            {\FormLine{\TeacherName}{ФИО}[\raggedright]}
+            {\FormLine{}{подпись}}
+
+        \FormRow
+            {}
+            {\FormLine{}{0--100 баллов}[\raggedright]}
+            {\FormLine{}{подпись}}
+    \end{FormTable}
+
+\end{TitleContent}
+
+\TitleFooter{Москва, \WorkYear}
+
+\end{titlepage}
+\end{document}
