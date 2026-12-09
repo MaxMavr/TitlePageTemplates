@@ -60,7 +60,7 @@
 \newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
 
 % --- Линейки и подписи ---
-\newcommand{\DividerWeight}{1.2pt}
+\newcommand{\DividerWeight}{0.9pt}
 \newcommand{\SignatureWidth}{\linewidth}
 \newcommand{\SignatureWeight}{0.3pt}
 
@@ -88,7 +88,7 @@
 \newcommand{\FormLabel}[1]{%
     \parbox[b]{\linewidth}{%
         \raggedright
-        \MetaText[\MetaFont]{#1}%
+        \MetaText{#1}%
     }%
 }
 
@@ -214,19 +214,21 @@
     \null
 }{}
 
-\newcommand{\TitleFooter}[1]{%
+\newcommand{\TitleFooter}[2][0]{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
             \setlength{\unitlength}{1mm}%
             \BodyFont%
-            \put(\CenterX,\fpeval{\BottomY+\SpaceXL}){\makebox[0pt]{#1}}%
+            \put(\CenterX,\fpeval{\BottomY+#1}){%
+                \makebox[0pt]{#2}%
+            }%
         }%
     }%
 }
 
 \ExplSyntaxOn
 
-\keys_define:nn { titlepage / header }
+\keys_define:nn { titlepage / data }
 {
     ministry    .code:n = { \def\Ministry{#1} },
     institution .code:n = { \def\Institution{#1} },
@@ -234,22 +236,17 @@
     institute   .code:n = { \def\Institute{#1} },
     department  .code:n = { \def\Department{#1} },
     program     .code:n = { \def\Program{#1} }
-}
 
-\NewDocumentCommand{\TitleHeaderData}{m}
-{
-    \keys_set:nn { titlepage / header } {#1}
-}
+    type        .code:n = { \def\WorkType{#1} },
+    title       .code:n = { \def\WorkTitle{#1} },
+    discipline  .code:n = { \def\WorkDiscipline{#1} },
+    group       .code:n = { \def\StudentGroup{#1} },
+    student     .code:n = { \def\StudentName{#1} },
+    teacher     .code:n = { \def\TeacherName{#1} },
+    year        .code:n = { \def\WorkYear{#1} },
 
-\keys_define:nn { titlepage / data }
-{
-    type       .code:n = { \def\WorkType{#1} },
-    title      .code:n = { \def\WorkTitle{#1} },
-    discipline .code:n = { \def\WorkDiscipline{#1} },
-    group      .code:n = { \def\StudentGroup{#1} },
-    student    .code:n = { \def\StudentName{#1} },
-    teacher    .code:n = { \def\TeacherName{#1} },
-    year       .code:n = { \def\WorkYear{#1} }
+    supervisor  .code:n = { \def\Supervisor{#1} },
+    consultant  .code:n = { \def\Consultant{#1} }
 }
 
 \NewDocumentCommand{\TitlePageData}{m}
