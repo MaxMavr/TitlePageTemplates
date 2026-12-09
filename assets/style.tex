@@ -55,7 +55,7 @@
 
 % --- Типографика ---
 \newcommand{\BodyFont}{\fontsize{12}{14}\selectfont}
-\newcommand{\MetaFont}{\fontsize{16}{18}\selectfont}
+\newcommand{\TypeFont}{\fontsize{16}{18}\selectfont}
 \newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}
 \newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
 
@@ -98,7 +98,7 @@
         \makebox[0pt][l]{%
             \parbox[b]{\SignatureWidth}{%
                 #4%
-                \MetaText[\MetaFont]{\strut #2}%
+                \MetaText{\strut #2}%
             }%
         }%
         \raisebox{-\SpaceXS mm}{%
