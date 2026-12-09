@@ -226,6 +226,21 @@
 
 \ExplSyntaxOn
 
+\keys_define:nn { titlepage / header }
+{
+    ministry    .code:n = { \def\Ministry{#1} },
+    institution .code:n = { \def\Institution{#1} },
+    university  .code:n = { \def\University{#1} },
+    institute   .code:n = { \def\Institute{#1} },
+    department  .code:n = { \def\Department{#1} },
+    program     .code:n = { \def\Program{#1} }
+}
+
+\NewDocumentCommand{\TitleHeaderData}{m}
+{
+    \keys_set:nn { titlepage / header } {#1}
+}
+
 \keys_define:nn { titlepage / data }
 {
     type       .code:n = { \def\WorkType{#1} },
