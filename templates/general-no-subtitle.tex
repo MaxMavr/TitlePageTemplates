@@ -1,0 +1,72 @@
+\begin{document}
+\begin{titlepage}
+\begin{TitleContent}
+    \centering
+
+    \MetaTextCaps{\Ministry}
+    \GapS
+
+    \MetaText{\Institution}
+    \GapS
+
+    \MetaTextBold{\University}
+
+    \GapL
+
+    \OneTwoColumns{%
+        \TitleLogo{assets/logo.png}%
+    }{%
+        \raggedright
+        \MetaTextCaps{\Institute}
+        \GapS
+
+        \MetaTextBold{\Department}
+        \GapS
+
+        \MetaText{\Program}
+    }
+
+    \GapL
+    \Divider
+    \GapXL
+
+    \MetaTextCaps[\TypeFont]{\WorkType}
+    \GapS
+
+    \TitleText{\WorkTitle}
+
+    \GapXL
+    \Divider
+    \GapXXL
+
+    % \FormRow — строка таблицы из трёх ячеек: {левая}{средняя}{правая}.
+    % \FormLabel{текст} — название поля.
+    % \FormLine{текст}{пояснение} — поле с данными или линия для заполнения.
+    \begin{FormTable}
+        \FormRow
+            {\FormLabel{Группа}}
+            {}
+            {\FormLine{\StudentGroup}{группа}}
+
+        \FormRow
+            {\FormLabel{Студент}}
+            {\FormLine{}{подпись}}
+            {\FormLine{\StudentName}{ФИО}}
+
+        \FormRow
+            {\FormLabel{Преподаватель}}
+            {\FormLine{}{подпись}}
+            {\FormLine{\TeacherName}{ФИО}}
+
+        \FormRow
+            {\FormLabel{Оценка}}
+            {\FormLine{}{подпись}}
+            {\FormLine{}{0\RaisedEnDash 100 баллов}}
+    \end{FormTable}
+
+\end{TitleContent}
+
+\TitleFooter[\SpaceL]{Москва, \WorkYear}
+
+\end{titlepage}
+\end{document}
