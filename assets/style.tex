@@ -60,6 +60,9 @@
 \newcommand{\ColumnWidth}{\fpeval{(\ContentWidth-2*\ColumnGap)/3}}
 \newcommand{\TwoColumnWidth}{\fpeval{2*\ColumnWidth+\ColumnGap}}
 
+\newcommand{\ColumnShortGap}{\SpaceL}
+\newcommand{\ColumnShortWidth}{\fpeval{(\TwoColumnWidth-2*\ColumnShortGap)/3}}%
+
 % --- Типографика ---
 % BodyFont используется в шапке и таблицах. TypeFont выделяет вид работы,
 % TitleFont — тему, CaptionFont — пояснения под линиями для заполнения.
@@ -373,7 +376,7 @@
         \WorkSubtitle
         \tl_if_empty:NF \Variant
         {
-            ,~вариант\nobreakspace №\,\Variant
+            \\Вариант\nobreakspace №\,\Variant
         }
     }
 }
