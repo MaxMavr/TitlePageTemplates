@@ -85,14 +85,16 @@
 }
 
 % --- Конструктор таблицы ---
-\newcommand{\FormLabel}[1]{%
+% Выравнивание можно задать последним аргументом.
+\NewDocumentCommand{\FormLabel}{m O{\raggedright}}{%
     \parbox[b]{\linewidth}{%
-        \raggedright
+        #2%
         \MetaText{#1}%
     }%
 }
 
 % Текст сверху, пояснение снизу; пустое поле сохраняет линию для заполнения.
+% Последний аргумент выравнивает и текст, и пояснение.
 \NewDocumentCommand{\FormLine}{O{0mm} m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
@@ -103,7 +105,7 @@
         }%
         \raisebox{-\SpaceXS mm}{%
             \parbox[t]{\SignatureWidth}{%
-                \centering
+                #4%
                 \ExpandArgs{o}\IfBlankTF{#2}{%
                     \SignatureRule\par
                     \CaptionText{#3}%
@@ -235,11 +237,11 @@
     university  .code:n = { \def\University{#1} },
     institute   .code:n = { \def\Institute{#1} },
     department  .code:n = { \def\Department{#1} },
-    program     .code:n = { \def\Program{#1} }
+    program     .code:n = { \def\Program{#1} },
 
     type        .code:n = { \def\WorkType{#1} },
     title       .code:n = { \def\WorkTitle{#1} },
-    discipline  .code:n = { \def\WorkDiscipline{#1} },
+    subtitle    .code:n = { \def\WorkSubtitle{#1} },
     group       .code:n = { \def\StudentGroup{#1} },
     student     .code:n = { \def\StudentName{#1} },
     teacher     .code:n = { \def\TeacherName{#1} },
