@@ -265,36 +265,123 @@
 % Ключи \TitlePageData задают команды, которые читают шаблоны.
 \ExplSyntaxOn
 
+% --- Нормализация текста ---
+\cs_new_protected:Npn \__titlepage_set_text:Nn #1#2
+{
+    \tl_set:Nn #1 {#2}
+    \tl_trim_spaces:N #1
+}
+
+% --- Нормализация номера группы ---
+\cs_new_protected:Npn \__titlepage_set_group:n #1
+{
+    \__titlepage_set_text:Nn \StudentGroup {#1}
+
+    \regex_replace_all:nnN
+        { ([0-9]) \s* (?: -- | – | - ) \s* ([0-9]) }
+        { \1 \c{RaisedGroupEnDash} \2 }
+        \StudentGroup
+}
+
+% --- Валидация ---
+\msg_new:nnn { titlepage } { invalid-value }
+{
+    Invalid~value~for~field~'#1'.
+}
+
+\cs_new_protected:Npn \__titlepage_set_validated:Nnnn #1#2#3#4
+{
+    \__titlepage_set_text:Nn #1 {#2}
+
+    \tl_if_empty:NF #1
+    {
+        \exp_args:NnV \regex_match:nnF {#3} #1
+        {
+            \msg_warning:nnn { titlepage } { invalid-value } {#4}
+        }
+    }
+}
+
+% --- Входные данные ---
 \keys_define:nn { titlepage / data }
 {
-    ministry    .code:n = { \def\Ministry{#1} },
-    institution .code:n = { \def\Institution{#1} },
-    university  .code:n = { \def\University{#1} },
-    institute   .code:n = { \def\Institute{#1} },
-    department  .code:n = { \def\Department{#1} },
-    program     .code:n = { \def\Program{#1} },
+    ministry    .code:n = { \__titlepage_set_text:Nn \Ministry {#1} },
+    institution .code:n = { \__titlepage_set_text:Nn \Institution {#1} },
+    university  .code:n = { \__titlepage_set_text:Nn \University {#1} },
+    institute   .code:n = { \__titlepage_set_text:Nn \Institute {#1} },
+    department  .code:n = { \__titlepage_set_text:Nn \Department {#1} },
+    program     .code:n = { \__titlepage_set_text:Nn \Program {#1} },
 
-    type        .code:n = { \def\WorkType{#1} },
-    title       .code:n = { \def\WorkTitle{#1} },
-    subtitle    .code:n = { \def\WorkSubtitle{#1} },
-    % Поднимаем короткое тире между цифрами группы при записи через --.
-    group       .code:n =
+    type        .code:n = { \__titlepage_set_text:Nn \WorkType {#1} },
+    title       .code:n = { \__titlepage_set_text:Nn \WorkTitle {#1} },
+    subtitle    .code:n = { \__titlepage_set_text:Nn \WorkSubtitle {#1} },
+
+    group       .code:n = { \__titlepage_set_group:n {#1} },
+    student     .code:n = { \__titlepage_set_text:Nn \StudentName {#1} },
+    teacher     .code:n = { \__titlepage_set_text:Nn \TeacherName {#1} },
+    supervisor  .code:n = { \__titlepage_set_text:Nn \Supervisor {#1} },
+    consultant  .code:n = { \__titlepage_set_text:Nn \Consultant {#1} },
+
+    year .code:n =
     {
-        \tl_set:Nn \StudentGroup {#1}
-        \regex_replace_all:nnN { ([0-9]) -- ([0-9]) }
-            { \1 \c{RaisedGroupEnDash} \2 } \StudentGroup
+        \__titlepage_set_validated:Nnnn
+            \WorkYear {#1} { \A [1-9][0-9]{3} \Z } { year }
     },
-    student     .code:n = { \def\StudentName{#1} },
-    teacher     .code:n = { \def\TeacherName{#1} },
-    year        .code:n = { \def\WorkYear{#1} },
 
-    supervisor  .code:n = { \def\Supervisor{#1} },
-    consultant  .code:n = { \def\Consultant{#1} }
+    variant .code:n =
+    {
+        \__titlepage_set_validated:Nnnn
+            \Variant {#1} { \A [1-9][0-9]* \Z } { variant }
+    },
+
+    ministry    .initial:n = {},
+    institution .initial:n = {},
+    university  .initial:n = {},
+    institute   .initial:n = {},
+    department  .initial:n = {},
+    program     .initial:n = {},
+
+    type        .initial:n = {},
+    title       .initial:n = {},
+    subtitle    .initial:n = {},
+
+    group       .initial:n = {},
+    student     .initial:n = {},
+    teacher     .initial:n = {},
+    supervisor  .initial:n = {},
+    consultant  .initial:n = {},
+    year        .initial:n = {},
+    variant     .initial:n = {}
 }
 
 \NewDocumentCommand{\TitlePageData}{m}
 {
     \keys_set:nn { titlepage / data } {#1}
+}
+
+% --- Формирование подзаголовка ---
+\NewDocumentCommand{\WorkMeta}{}
+{
+    \tl_if_empty:NTF \WorkSubtitle
+    {
+        \tl_if_empty:NF \Variant
+        {
+            Вариант\nobreakspace №\,\Variant
+        }
+    }
+    {
+        \WorkSubtitle
+        \tl_if_empty:NF \Variant
+        {
+            ,~вариант\nobreakspace №\,\Variant
+        }
+    }
+}
+
+\NewDocumentCommand{\WorkPlaceAndYear}{}
+{
+    Москва
+    \tl_if_empty:NF \WorkYear { ,~\WorkYear }
 }
 
 \ExplSyntaxOff
