@@ -1,4 +1,5 @@
-% Настройки оформления титульного листа
+% Общие настройки и команды вёрстки для титульных листов.
+% Подключайте этот файл в преамбуле XeLaTeX перед \TitlePageData.
 \usepackage{geometry}
 \usepackage{fontspec}
 \usepackage{graphicx}
@@ -13,6 +14,8 @@
 \setlength{\parskip}{0pt}
 
 % --- Композиционная сетка (мм) ---
+% Начало координат в верхнем левом углу. Координата Y убывает вниз.
+% Из границ рабочей области вычисляются поля geometry и ширина блоков.
 \newcommand{\PageWidth}{210}
 \newcommand{\PageHeight}{297}
 
@@ -29,10 +32,12 @@
 }
 
 \newcommand{\CenterX}{\fpeval{(\LeftX+\RightX)/2}}
+% Вертикальный центр используется в отладочных направляющих.
 \newcommand{\CenterY}{\fpeval{(\TopY+\BottomY)/2}}
 \newcommand{\ContentWidth}{\fpeval{\RightX-\LeftX}}
 
 % --- Шкала отступов (мм) ---
+% Space-команды возвращают число для вычислений, Gap-команды добавляют отступ.
 \newcommand{\SpaceXS}{1}
 \newcommand{\SpaceS}{2}
 \newcommand{\SpaceM}{4}
@@ -49,29 +54,37 @@
 \newcommand{\GapXXL}{\vspace{\SpaceXXL mm}}
 
 % --- Трёхколоночная сетка ---
+% Ширина колонки учитывает два промежутка между тремя ячейками.
+% Блок на две колонки включает промежуток между ними.
 \newcommand{\ColumnGap}{\SpaceXL}
 \newcommand{\ColumnWidth}{\fpeval{(\ContentWidth-2*\ColumnGap)/3}}
 \newcommand{\TwoColumnWidth}{\fpeval{2*\ColumnWidth+\ColumnGap}}
 
 % --- Типографика ---
+% BodyFont используется в шапке и таблицах. TypeFont выделяет вид работы,
+% TitleFont — тему, CaptionFont — пояснения под линиями для заполнения.
 \newcommand{\BodyFont}{\fontsize{12}{14}\selectfont}
 \newcommand{\TypeFont}{\fontsize{16}{18}\selectfont}
 \newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}
 \newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
 
 % --- Линейки и подписи ---
+% Ширина поля подписи берётся из текущей ячейки таблицы.
 \newcommand{\DividerWeight}{0.9pt}
 \newcommand{\SignatureWidth}{\linewidth}
 \newcommand{\SignatureWeight}{0.3pt}
 
 % --- Вертикальная сетка таблицы ---
+% FormRowBox хранит текущую строку. FormTable собирает максимальную высоту
+% над базовой линией и максимальную глубину под ней.
 \newsavebox{\FormRowBox}
 \newlength{\FormMaxHeight}
 \newlength{\FormMaxDepth}
 \newif\ifFormMeasure
 
 % --- Текстовые стили ---
-% По умолчанию метатекст использует BodyFont; другой кегль можно передать явно.
+% Команды MetaText завершают абзац и по умолчанию используют BodyFont.
+% Чтобы выбрать другой кегль, передайте команду шрифта в квадратных скобках.
 \newcommand{\MetaText}[2][\BodyFont]{{#1#2\par}}
 \newcommand{\MetaTextBold}[2][\BodyFont]{\MetaText[#1]{\bfseries #2}}
 \newcommand{\MetaTextCaps}[2][\BodyFont]{\MetaText[#1]{\MakeUppercase{#2}}}
@@ -79,13 +92,15 @@
 \newcommand{\CaptionText}[1]{{\CaptionFont\strut #1\par}}
 
 % --- Графические элементы ---
+% Divider разделяет блоки титула, SignatureRule рисует линию внутри ячейки.
 \newcommand{\Divider}{\hrule height \DividerWeight\relax}
 \newcommand{\SignatureRule}{%
     \rule[\dimexpr-\SignatureWeight/2\relax]{\linewidth}{\SignatureWeight}%
 }
 
 % --- Конструктор таблицы ---
-% Выравнивание можно задать последним аргументом.
+% \FormLabel{текст}[выравнивание] выводит название поля.
+% По умолчанию текст выравнивается по левому краю.
 \NewDocumentCommand{\FormLabel}{m O{\raggedright}}{%
     \parbox[b]{\linewidth}{%
         #2%
@@ -93,8 +108,11 @@
     }%
 }
 
-% Текст сверху, пояснение снизу; пустое поле сохраняет линию для заполнения.
-% Последний аргумент выравнивает и текст, и пояснение.
+% \FormLine[смещение]{значение}{пояснение}[выравнивание] выводит поле таблицы.
+% Смещение задаёт горизонтальную поправку. Выравнивание относится и к значению,
+% и к пояснению. По умолчанию оба располагаются по центру.
+% Пустое значение даёт линию для заполнения. При заданном значении линия
+% и пояснение скрыты, но занимают столько же места по высоте.
 \NewDocumentCommand{\FormLine}{O{0mm} m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
@@ -119,7 +137,7 @@
     }%
 }
 
-% Все ячейки имеют одинаковую ширину.
+% Локальная linewidth позволяет вложенным командам брать ширину ячейки.
 \newcommand{\FormCell}[1]{%
     \begingroup
     \setlength{\linewidth}{\ColumnWidth mm}%
@@ -127,7 +145,9 @@
     \endgroup
 }
 
-% Измерение или вывод строки из трёх колонок.
+% \FormRow принимает три ячейки. Пустая ячейка занимает свою колонку.
+% В режиме измерения строка обновляет максимальные размеры. При выводе
+% готовый бокс строки помещается в таблицу.
 \newcommand{\FormRow}[3]{%
     \setbox\FormRowBox=\hbox to \linewidth{%
         \FormCell{#1}%
@@ -149,6 +169,8 @@
 }
 
 % --- Оптические компенсации ---
+% RaisedQuotes поднимает кавычки, HangingQuotes выносит открывающую кавычку влево.
+% Тире в подписях и номере группы поднимается отдельно из-за разного кегля.
 \newcommand{\RaisedQuotes}[1]{%
     \raisebox{0.8pt}{«}#1\raisebox{0.8pt}{»}%
 }
@@ -157,6 +179,7 @@
 \newcommand{\RaisedGroupEnDash}{\raisebox{0.69pt}[\height][\depth]{\kern0.09em --}}
 
 % --- Блок на одну и две колонки ---
+% Первый аргумент занимает одну колонку, второй — две.
 \newcommand{\OneTwoColumns}[2]{%
     \noindent
     \parbox[c]{\ColumnWidth mm}{#1}%
@@ -165,6 +188,7 @@
     \par
 }
 
+% Если изображения нет по указанному пути, оставляем рамку под логотип.
 \newcommand{\TitleLogo}[1]{%
     \IfFileExists{#1}{%
         \includegraphics[width=\linewidth]{#1}%
@@ -176,6 +200,8 @@
 }
 
 % --- Адаптивная таблица ---
+% Первый проход измеряет строки. Второй выводит их с общим шагом,
+% равным максимальной высоте плюс максимальная глубина и SpaceS.
 \NewDocumentEnvironment{FormTable}{+b}{%
     \par
     \begingroup
@@ -194,10 +220,13 @@
 }{}
 
 % --- Направляющие ---
+% \ShowGuidestrue включает линии из assets/guides.tex поверх титула.
 \newif\ifShowGuides
 \ShowGuidesfalse
 
 % --- Размещение на странице ---
+% TitleContent помещает содержимое одним блоком поверх страницы.
+% Высота блока не влияет на переносы, поэтому команда подходит для титулов.
 \NewDocumentEnvironment{TitleContent}{+b}{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
@@ -218,6 +247,8 @@
     \null
 }{}
 
+% \TitleFooter[смещение]{текст} центрирует текст по горизонтали.
+% Смещение в миллиметрах отсчитывается от BottomY. Положительное поднимает строку.
 \newcommand{\TitleFooter}[2][0]{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
@@ -230,6 +261,8 @@
     }%
 }
 
+% --- Данные титульного листа ---
+% Ключи \TitlePageData задают команды, которые читают шаблоны.
 \ExplSyntaxOn
 
 \keys_define:nn { titlepage / data }
@@ -244,6 +277,7 @@
     type        .code:n = { \def\WorkType{#1} },
     title       .code:n = { \def\WorkTitle{#1} },
     subtitle    .code:n = { \def\WorkSubtitle{#1} },
+    % Поднимаем короткое тире между цифрами группы при записи через --.
     group       .code:n =
     {
         \tl_set:Nn \StudentGroup {#1}
