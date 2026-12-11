@@ -1,77 +1,67 @@
-\begin{document}
-\begin{titlepage}
-\begin{TitleContent}
-    \centering
-
-    \MetaTextCaps{\Ministry}
-    \GapS
-
-    \MetaText{\Institution}
-    \GapS
-
-    \MetaTextBold{\University}
-
-    \GapL
-
+\begin{titlepage}%
+\begin{TitleContent}%
+    \centering%
+%
+    \MetaTextCaps{\Ministry}%
+    \GapS%
+    \MetaText{\Institution}%
+    \GapS%
+    \MetaTextBold{\University}%
+    \GapL%
+%
     \OneTwoColumns{%
         \TitleLogo{assets/logo.png}%
     }{%
-        \raggedright
-        \MetaTextCaps{\Institute}
-        \GapS
-
-        \MetaTextBold{\Department}
-        \GapS
-
-        \MetaText{\Program}
-    }
-
-    \GapL
-    \Divider
-    \GapXL
-
-    \MetaTextCaps[\TypeFont]{\WorkType}
-    \GapS
-
-    \TitleText{\WorkTitle}
-
-    \GapS
-    \vspace{2.35 mm}%
-
-    \MetaText{\WorkMeta}
-
-    \GapXL
-    \Divider
-    \GapXXL
-
+        \raggedright%
+        \MetaTextCaps{\Institute}%
+        \GapS%
+        \MetaTextBold{\Department}%
+        \GapS%
+        \MetaText{\Program}%
+    }%
+%
+    \GapL%
+    \Divider%
+    \GapXL%
+%
+    \MetaTextCaps[\TypeFont]{\WorkType}%
+    \GapS%
+%
+    \TitleText{\WorkTitle}%
+    \GapS%
+    \vspace{2.35mm}%
+    \MetaText{\WorkMeta}%
+%
+    \GapXL%
+    \Divider%
+    \GapXXL%
+%
     \OneTwoColumns{}{%
         \edef\ColumnWidth{\ColumnShortWidth}%
-        \begin{FormTable}
-            \FormRow
-                {\FormLabel{Группа}}
-                {\FormLine{\StudentGroup}{номер}[\raggedright]}
-                {}
+        \begin{FormTable}%
+            \FormRow%
+                {\FormLabel{Группа}}%
+                {\FormLine{\StudentGroup}{номер}[\raggedright]}%
+                {}%
+%
+            \FormRow%
+                {\FormLabel{Студент}}%
+                {\FormLine{\StudentName}{ФИО}[\raggedright]}%
+                {\FormLine{}{подпись}}%
+%
+            \FormRow%
+                {\FormLabel{Преподаватель}}%
+                {\FormLine{\TeacherName}{ФИО}[\raggedright]}%
+                {\FormLine{}{подпись}}%
+%
+            \FormRow%
+                {\FormLabel{Оценка}}%
+                {\FormLine{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+                {\FormLine{}{подпись}}%
+        \end{FormTable}%
+    }%
+\end{TitleContent}%
 
-            \FormRow
-                {\FormLabel{Студент}}
-                {\FormLine{\StudentName}{ФИО}[\raggedright]}
-                {\FormLine{}{подпись}}
+\TitleFooter[\SpaceL]{\WorkPlaceAndYear}%
 
-            \FormRow
-                {\FormLabel{Преподаватель}}
-                {\FormLine{\TeacherName}{ФИО}[\raggedright]}
-                {\FormLine{}{подпись}}
-
-            \FormRow
-                {\FormLabel{Оценка}}
-                {\FormLine{}{0\RaisedEnDash 100 баллов}[\raggedright]}
-                {\FormLine{}{подпись}}
-        \end{FormTable}
-    }
-
-\end{TitleContent}
-
-\TitleFooter[\SpaceL]{\WorkPlaceAndYear}
-
-\end{titlepage}
-\end{document}
+\end{titlepage}%

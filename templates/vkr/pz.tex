@@ -1,69 +1,62 @@
-\begin{document}
-\begin{titlepage}
-\begin{TitleContent}
-    \centering
-
-    \MetaTextCaps{\Ministry}
-    \GapS
-
-    \MetaText{\Institution}
-    \GapS
-
-    \MetaTextBold{\University}
-
-    \GapL
-
+\begin{titlepage}%
+\begin{TitleContent}%
+    \centering%
+%
+    \MetaTextCaps{\Ministry}%
+    \GapS%
+    \MetaText{\Institution}%
+    \GapS%
+    \MetaTextBold{\University}%
+    \GapL%
+%
     \OneTwoColumns{%
         \TitleLogo{assets/logo.png}%
     }{%
-        \raggedright
-        \MetaTextCaps{\Institute}
-        \GapS
+        \raggedright%
+        \MetaTextCaps{\Institute}%
+        \GapS%
+        \MetaTextBold{\Department}%
+        \GapS%
+        \MetaText{\Program}%
+    }%
+%
+    \GapL%
+    \Divider%
+    \GapXL%
+%
+    \MetaTextCaps[\TypeFont]{Пояснительная записка}%
+    \MetaText{к~выпускной квалификационной работе}%
+    \GapS%
+%
+    \TitleText{\WorkTitle}%
+%
+    \GapXL%
+    \Divider%
+    \GapXXL%
+%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Группа}}%
+            {\FormLine{\StudentGroup}{группа}[\raggedright]}%
+            {}%
+%
+        \FormRow%
+            {\FormLabel{Студент}}%
+            {\FormLine{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Руководитель}}%
+            {\FormLine{\Supervisor}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Консультант}}%
+            {\FormLine{\Consultant}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+    \end{FormTable}%
+\end{TitleContent}%
 
-        \MetaTextBold{\Department}
-        \GapS
+\TitleFooter[\SpaceL]{\WorkPlaceAndYear}%
 
-        \MetaText{\Program}
-    }
-
-    \GapL
-    \Divider
-    \GapXL
-
-    \MetaTextCaps[\TypeFont]{Пояснительная записка}
-    \MetaText{к выпускной квалификационной работе}
-    \GapS
-
-    \TitleText{\WorkTitle}
-
-    \GapXL
-    \Divider
-    \GapXXL
-
-    \begin{FormTable}
-        \FormRow
-            {\FormLabel{Группа}}
-            {\FormLine{\StudentGroup}{группа}[\raggedright]}
-            {}
-
-        \FormRow
-            {\FormLabel{Студент}}
-            {\FormLine{\StudentName}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {\FormLabel{Руководитель}}
-            {\FormLine{\Supervisor}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {\FormLabel{Консультант}}
-            {\FormLine{\Consultant}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-    \end{FormTable}
-\end{TitleContent}
-
-\TitleFooter[\SpaceL]{\WorkPlaceAndYear}
-
-\end{titlepage}
-\end{document}
+\end{titlepage}%

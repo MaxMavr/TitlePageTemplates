@@ -1,21 +1,24 @@
-% Общие настройки и команды вёрстки для титульных листов.
-% Подключайте этот файл в преамбуле XeLaTeX перед \TitlePageData.
+% Стиль титульных листов подключается в преамбуле XeLaTeX перед \TitlePageData.
 \usepackage{geometry}
 \usepackage{fontspec}
 \usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{eso-pic}
 
+% Liberation Serif служит метрически совместимой заменой Times New Roman.
 \IfFontExistsTF{Times New Roman}
     {\setmainfont{Times New Roman}}
     {\setmainfont{Liberation Serif}}
 
+% Абзацные отступы отключены. Интервалы между блоками задают шаблоны.
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-% --- Композиционная сетка (мм) ---
-% Начало координат в верхнем левом углу. Координата Y убывает вниз.
-% Из границ рабочей области вычисляются поля geometry и ширина блоков.
+% --- Композиционная сетка ---
+% Размеры соответствуют листу A4 и заданы в миллиметрах. Начало координат
+% находится в левом верхнем углу. X растёт вправо, Y убывает вниз.
+% Из границ рабочей области выводятся поля geometry и ширина титула.
 \newcommand{\PageWidth}{210}
 \newcommand{\PageHeight}{297}
 
@@ -31,13 +34,14 @@
     bottom=\fpeval{\PageHeight+\BottomY}mm
 }
 
+% По CenterX центрируются содержимое и нижняя строка. CenterY нужен сетке.
 \newcommand{\CenterX}{\fpeval{(\LeftX+\RightX)/2}}
-% Вертикальный центр используется в отладочных направляющих.
 \newcommand{\CenterY}{\fpeval{(\TopY+\BottomY)/2}}
 \newcommand{\ContentWidth}{\fpeval{\RightX-\LeftX}}
 
-% --- Шкала отступов (мм) ---
-% Space-команды возвращают число для вычислений, Gap-команды добавляют отступ.
+% --- Шкала отступов ---
+% Команды Space возвращают число миллиметров для расчётов.
+% Команды Gap вставляют соответствующий вертикальный отступ.
 \newcommand{\SpaceXS}{1}
 \newcommand{\SpaceS}{2}
 \newcommand{\SpaceM}{4}
@@ -45,7 +49,6 @@
 \newcommand{\SpaceXL}{12}
 \newcommand{\SpaceXXL}{24}
 
-% --- Вертикальные отступы ---
 \newcommand{\GapXS}{\vspace{\SpaceXS mm}}
 \newcommand{\GapS}{\vspace{\SpaceS mm}}
 \newcommand{\GapM}{\vspace{\SpaceM mm}}
@@ -54,40 +57,30 @@
 \newcommand{\GapXXL}{\vspace{\SpaceXXL mm}}
 
 % --- Трёхколоночная сетка ---
-% Ширина колонки учитывает два промежутка между тремя ячейками.
-% Блок на две колонки включает промежуток между ними.
+% На полной ширине помещаются три колонки и два промежутка. Двухколоночный
+% блок включает промежуток между своими колонками.
 \newcommand{\ColumnGap}{\SpaceXL}
 \newcommand{\ColumnWidth}{\fpeval{(\ContentWidth-2*\ColumnGap)/3}}
 \newcommand{\TwoColumnWidth}{\fpeval{2*\ColumnWidth+\ColumnGap}}
 
+% В компактных шаблонах правая часть шириной TwoColumnWidth делится на три
+% узкие колонки. Шаблон вычисляет эту ширину до локальной замены ColumnWidth.
 \newcommand{\ColumnShortGap}{\SpaceL}
-\newcommand{\ColumnShortWidth}{\fpeval{(\TwoColumnWidth-2*\ColumnShortGap)/3}}%
+\newcommand{\ColumnShortWidth}{\fpeval{(\TwoColumnWidth-2*\ColumnShortGap)/3}}
 
 % --- Типографика ---
-% BodyFont используется в шапке и таблицах. TypeFont выделяет вид работы,
-% TitleFont — тему, CaptionFont — пояснения под линиями для заполнения.
+% Каждый стиль задаёт кегль и межстрочный шаг в пунктах. BodyFont используется
+% в шапке и строках таблиц, TypeFont — для вида работы, TitleFont — для темы,
+% CaptionFont — для пояснений под линиями заполнения.
 \newcommand{\BodyFont}{\fontsize{12}{14}\selectfont}
 \newcommand{\TypeFont}{\fontsize{16}{18}\selectfont}
 \newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}
 \newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
 
-% --- Линейки и подписи ---
-% Ширина поля подписи берётся из текущей ячейки таблицы.
-\newcommand{\DividerWeight}{0.9pt}
-\newcommand{\SignatureWidth}{\linewidth}
-\newcommand{\SignatureWeight}{0.3pt}
-
-% --- Вертикальная сетка таблицы ---
-% FormRowBox хранит текущую строку. FormTable собирает максимальную высоту
-% над базовой линией и максимальную глубину под ней.
-\newsavebox{\FormRowBox}
-\newlength{\FormMaxHeight}
-\newlength{\FormMaxDepth}
-\newif\ifFormMeasure
-
 % --- Текстовые стили ---
-% Команды MetaText завершают абзац и по умолчанию используют BodyFont.
-% Чтобы выбрать другой кегль, передайте команду шрифта в квадратных скобках.
+% Команды MetaText завершают абзац внутри группы, чтобы целиком применить
+% к нему кегль и межстрочный шаг. В квадратных скобках можно выбрать шрифт.
+% Стойка \strut в CaptionText задаёт минимальную высоту и глубину строки.
 \newcommand{\MetaText}[2][\BodyFont]{{#1#2\par}}
 \newcommand{\MetaTextBold}[2][\BodyFont]{\MetaText[#1]{\bfseries #2}}
 \newcommand{\MetaTextCaps}[2][\BodyFont]{\MetaText[#1]{\MakeUppercase{#2}}}
@@ -95,15 +88,20 @@
 \newcommand{\CaptionText}[1]{{\CaptionFont\strut #1\par}}
 
 % --- Графические элементы ---
-% Divider разделяет блоки титула, SignatureRule рисует линию внутри ячейки.
+% Divider разделяет блоки титула на всю ширину блока. SignatureRule
+% рисует линию на ширину ячейки, совмещая её середину с базовой линией.
+\newcommand{\DividerWeight}{0.9pt}
+\newcommand{\SignatureWidth}{\linewidth}
+\newcommand{\SignatureWeight}{0.3pt}
+
 \newcommand{\Divider}{\hrule height \DividerWeight\relax}
 \newcommand{\SignatureRule}{%
     \rule[\dimexpr-\SignatureWeight/2\relax]{\linewidth}{\SignatureWeight}%
 }
 
 % --- Конструктор таблицы ---
-% \FormLabel{текст}[выравнивание] выводит название поля.
-% По умолчанию текст выравнивается по левому краю.
+% \FormLabel{текст}[выравнивание] выводит название поля по ширине ячейки.
+% По умолчанию текст прижат влево, а последняя строка лежит на базовой линии ряда.
 \NewDocumentCommand{\FormLabel}{m O{\raggedright}}{%
     \parbox[b]{\linewidth}{%
         #2%
@@ -111,11 +109,12 @@
     }%
 }
 
-% \FormLine[смещение]{значение}{пояснение}[выравнивание] выводит поле таблицы.
-% Смещение задаёт горизонтальную поправку. Значение по умолчанию центрируется.
-% Пояснение всегда располагается по центру под линейкой.
-% Пустое значение даёт линию для заполнения. При заданном значении линия
-% и пояснение скрыты, но занимают столько же места по высоте.
+% \FormLine[смещение]{значение}{пояснение}[выравнивание] собирает поле из двух
+% наложенных боксов. Значение центрируется по умолчанию и задаёт высоту поля.
+% Положительное смещение сдвигает поле влево при правой привязке внешнего бокса.
+% Линия и пояснение под ней опущены на SpaceXS. При заданном значении весь
+% бокс линии скрывается с сохранением размеров, включая переносы в пояснении.
+% \endgraf завершает абзац внутри бокса, который читает \phantom.
 \NewDocumentCommand{\FormLine}{O{0mm} m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
@@ -125,14 +124,12 @@
             }%
         }%
         \raisebox{-\SpaceXS mm}{%
-            \parbox[t]{\SignatureWidth}{%
-                \centering
-                \ExpandArgs{o}\IfBlankTF{#2}{%
-                    \SignatureRule\par
+            \ExpandArgs{o}\IfBlankTF{#2}{}{\phantom}%
+            {%
+                \parbox[t]{\SignatureWidth}{%
+                    \centering
+                    \SignatureRule\endgraf
                     \CaptionText{#3}%
-                }{%
-                    \phantom{\SignatureRule}\par
-                    \CaptionText{\phantom{#3}}%
                 }%
             }%
         }%
@@ -140,7 +137,8 @@
     }%
 }
 
-% Локальная linewidth позволяет вложенным командам брать ширину ячейки.
+% \FormCell[ширина]{содержимое} локально меняет \linewidth, поэтому подпись
+% и линия занимают всю заданную ширину, в том числе в объединённой ячейке.
 \NewDocumentCommand{\FormCell}{O{\ColumnWidth mm} m}{%
     \begingroup
     \setlength{\linewidth}{#1}%
@@ -148,7 +146,8 @@
     \endgroup
 }
 
-% \FormRow принимает три ячейки. Пустая ячейка занимает свою колонку.
+% \FormRow принимает три ячейки. Пустая ячейка сохраняет ширину колонки,
+% а \hfill делит оставшееся место поровну между двумя промежутками.
 \newcommand{\FormRow}[3]{%
     \FormRowContent{%
         \FormCell{#1}%
@@ -159,8 +158,14 @@
     }%
 }
 
-% В режиме измерения строка обновляет максимальные размеры. При выводе
-% готовый бокс строки помещается в таблицу.
+% FormRowBox хранит текущую строку. На первом проходе таблица отдельно
+% измеряет максимумы высоты и глубины относительно базовой линии.
+\newsavebox{\FormRowBox}
+\newlength{\FormMaxHeight}
+\newlength{\FormMaxDepth}
+\newif\ifFormMeasure
+
+% На проходе измерения строка лишь обновляет максимумы, на втором выводится.
 \newcommand{\FormRowContent}[1]{%
     \setbox\FormRowBox=\hbox to \linewidth{#1}%
     \ifFormMeasure
@@ -175,8 +180,8 @@
     \fi
 }
 
-% Две колонки и промежуток между ними занимают половину ширины строки
-% плюс половину ширины обычной колонки.
+% Объединённая ячейка занимает две колонки и один промежуток. При равных
+% промежутках это половина суммы ширин строки и обычной колонки.
 \newcommand{\FormSpanWidth}{\dimexpr(\linewidth+\ColumnWidth mm)/2\relax}
 
 % \FormRowSpan{1-2}{левая ячейка}{правая ячейка} объединяет первые две колонки.
@@ -186,47 +191,23 @@
 {
     \str_case:nnF {#1}
     {
-        {1-2} { \FormRowContent{\FormCell[\FormSpanWidth]{#2}\hfill\FormCell{#3}} }
-        {2-3} { \FormRowContent{\FormCell{#2}\hfill\FormCell[\FormSpanWidth]{#3}} }
+        {1-2}
+        {
+            \FormRowContent{\FormCell[\FormSpanWidth]{#2}\hfill\FormCell{#3}}
+        }
+        {2-3}
+        {
+            \FormRowContent{\FormCell{#2}\hfill\FormCell[\FormSpanWidth]{#3}}
+        }
     }
     { \PackageError{titlepage}{Invalid~column~span~'#1'}{Use~1-2~or~2-3.} }
 }
 \ExplSyntaxOff
 
-% --- Оптические компенсации ---
-% RaisedQuotes поднимает кавычки, HangingQuotes выносит открывающую кавычку влево.
-% Тире в подписях и номере группы поднимается отдельно из-за разного кегля.
-\newcommand{\RaisedQuotes}[1]{%
-    \raisebox{0.8pt}{«}#1\raisebox{0.8pt}{»}%
-}
-\newcommand{\HangingQuotes}[1]{\hspace*{-1.2mm}«#1»}
-\newcommand{\RaisedEnDash}{\raisebox{0.46pt}[\height][\depth]{\kern0.09em --}}
-\newcommand{\RaisedGroupEnDash}{\raisebox{0.69pt}[\height][\depth]{\kern0.09em --}}
-
-% --- Блок на одну и две колонки ---
-% Первый аргумент занимает одну колонку, второй — две.
-\NewDocumentCommand{\OneTwoColumns}{O{c} +m +m}{%
-    \noindent
-    \parbox[#1]{\ColumnWidth mm}{#2}%
-    \hfill%
-    \parbox[#1]{\TwoColumnWidth mm}{#3}%
-    \par
-}
-
-% Если изображения нет по указанному пути, оставляем рамку под логотип.
-\newcommand{\TitleLogo}[1]{%
-    \IfFileExists{#1}{%
-        \includegraphics[width=\linewidth]{#1}%
-    }{%
-        \setlength{\fboxsep}{0pt}%
-        \setlength{\fboxrule}{0.3pt}%
-        \fbox{\parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}}%
-    }%
-}
-
-% --- Адаптивная таблица ---
-% Первый проход измеряет строки. Второй выводит их с общим шагом,
-% равным максимальной высоте плюс максимальная глубина и SpaceS.
+% FormTable обрабатывает строки дважды. Первый проход измеряет их,
+% второй выводит с общим шагом между базовыми линиями. Сумма максимальной
+% высоты, максимальной глубины и SpaceS оставляет зазор даже между самыми
+% высокими строками. Перед первой строкой межстрочный интервал убирается.
 \NewDocumentEnvironment{FormTable}{+b}{%
     \par
     \begingroup
@@ -244,14 +225,56 @@
     \endgroup
 }{}
 
+% --- Оптические компенсации ---
+% RaisedQuotes подравнивает кавычки к прописным буквам. HangingQuotes выносит
+% открывающую кавычку за левый край строки, чтобы выровнять текст по буквам.
+\newcommand{\RaisedQuotes}[1]{%
+    \raisebox{0.8pt}{«}#1\raisebox{0.8pt}{»}%
+}
+\newcommand{\HangingQuotes}[1]{\hspace*{-1.2mm}«#1»}
+% Подъём короткого тире зависит от кегля. Высота и глубина бокса сохраняются,
+% чтобы поднятый знак не увеличивал межстрочный интервал.
+\newcommand{\RaisedEnDash}{\raisebox{0.46pt}[\height][\depth]{\kern0.09em --}}
+\newcommand{\RaisedGroupEnDash}{\raisebox{0.69pt}[\height][\depth]{\kern0.09em --}}
+
+% --- Блок на одну и две колонки ---
+% \OneTwoColumns[позиция]{левый блок}{правый блок} ставит рядом блоки на одну
+% и две колонки. Опция c, t или b задаёт вертикальную привязку обоих блоков.
+\NewDocumentCommand{\OneTwoColumns}{O{c} +m +m}{%
+    \noindent
+    \parbox[#1]{\ColumnWidth mm}{#2}%
+    \hfill%
+    \parbox[#1]{\TwoColumnWidth mm}{#3}%
+    \par
+}
+
+% Логотип масштабируется по ширине левой колонки. Если файла нет, рамка
+% занимает ту же ширину с учётом обводки, а её внутренняя высота равна 21 мм.
+\newcommand{\TitleLogo}[1]{%
+    \IfFileExists{#1}{%
+        \includegraphics[width=\linewidth]{#1}%
+    }{%
+        \begingroup
+            \setlength{\fboxsep}{0pt}%
+            \setlength{\fboxrule}{0.3pt}%
+            \fbox{%
+                \parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}%
+            }%
+        \endgroup
+    }%
+}
+
 % --- Направляющие ---
-% \ShowGuidestrue включает линии из assets/guides.tex поверх титула.
+% \ShowGuidestrue в преамбуле включает линии границ, осей и колонок титула.
+% Они рисуются из assets/guides.tex в той же системе координат.
 \newif\ifShowGuides
 \ShowGuidesfalse
 
 % --- Размещение на странице ---
-% TitleContent помещает содержимое одним блоком поверх страницы.
-% Высота блока не влияет на переносы, поэтому команда подходит для титулов.
+% TitleContent помещает содержимое в бокс шириной ContentWidth. Привязка
+% к (CenterX, TopY) задаёт центр верхней кромки, а опускание на высоту бокса
+% совмещает эту кромку с TopY. Звёздочка eso-pic ограничивает вывод одной
+% страницей. \null создаёт страницу для вывода содержимого.
 \NewDocumentEnvironment{TitleContent}{+b}{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
@@ -272,8 +295,9 @@
     \null
 }{}
 
-% \TitleFooter[смещение]{текст} центрирует текст по горизонтали.
-% Смещение в миллиметрах отсчитывается от BottomY. Положительное поднимает строку.
+% \TitleFooter[смещение]{текст} центрирует подпись по горизонтали отдельно
+% от содержимого титула. Положительное смещение в миллиметрах поднимает
+% её над BottomY.
 \newcommand{\TitleFooter}[2][0]{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
@@ -287,17 +311,20 @@
 }
 
 % --- Данные титульного листа ---
-% Ключи \TitlePageData задают команды, которые читают шаблоны.
+% \TitlePageData принимает список пар ключ = {значение}. Ключи изначально
+% пусты. Повторный вызов меняет только переданные поля.
 \ExplSyntaxOn
 
-% --- Нормализация текста ---
+% Убираем пробелы по краям значения и сохраняем внутреннюю разметку TeX,
+% в том числе неразрывные пробелы и принудительные переносы строк.
 \cs_new_protected:Npn \__titlepage_set_text:Nn #1#2
 {
     \tl_set:Nn #1 {#2}
     \tl_trim_spaces:N #1
 }
 
-% --- Нормализация номера группы ---
+% Между цифрами дефис, двойной дефис и короткое тире приводятся к одному
+% типографическому тире. Случайные пробелы вокруг разделителя убираются.
 \cs_new_protected:Npn \__titlepage_set_group:n #1
 {
     \__titlepage_set_text:Nn \StudentGroup {#1}
@@ -308,7 +335,8 @@
         \StudentGroup
 }
 
-% --- Валидация ---
+% Пустые поля допустимы. Если заполненное поле не проходит проверку,
+% выводим предупреждение и сохраняем значение для сборки документа.
 \msg_new:nnn { titlepage } { invalid-value }
 {
     Invalid~value~for~field~'#1'.
@@ -327,7 +355,8 @@
     }
 }
 
-% --- Входные данные ---
+% Текстовые ключи заполняют команды шаблонов. Год — четырёхзначное число,
+% номер варианта — положительное целое. Ведущие нули запрещены.
 \keys_define:nn { titlepage / data }
 {
     ministry    .code:n = { \__titlepage_set_text:Nn \Ministry {#1} },
@@ -359,7 +388,7 @@
             \Variant {#1} { \A [1-9][0-9]* \Z } { variant }
     },
 
-    % Проверяем запись индекса УДК с вспомогательными знаками.
+    % Проверка УДК допускает вспомогательные знаки и буквенные уточнения.
     udc_number .code:n =
     {
         \__titlepage_set_validated:Nnnn \UDCNumber {#1}
@@ -397,25 +426,19 @@
     \keys_set:nn { titlepage / data } {#1}
 }
 
-% --- Формирование подзаголовка ---
+% Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
+% если заполнены оба поля. Заполненное одиночное поле выводится без переноса.
 \NewDocumentCommand{\WorkMeta}{}
 {
-    \tl_if_empty:NTF \WorkSubtitle
+    \WorkSubtitle
+    \tl_if_empty:NF \Variant
     {
-        \tl_if_empty:NF \Variant
-        {
-            Вариант\nobreakspace №\,\Variant
-        }
-    }
-    {
-        \WorkSubtitle
-        \tl_if_empty:NF \Variant
-        {
-            \\Вариант\nobreakspace №\,\Variant
-        }
+        \tl_if_empty:NF \WorkSubtitle { \\ }
+        Вариант\nobreakspace №\,\Variant
     }
 }
 
+% Запятая и неразрывный пробел добавляются вместе с годом.
 \NewDocumentCommand{\WorkPlaceAndYear}{}
 {
     Москва

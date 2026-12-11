@@ -1,110 +1,102 @@
-\begin{document}
-\begin{titlepage}
-\begin{TitleContent}
-    \centering
-
-    \MetaTextCaps{\Ministry}
-    \GapS
-
-    \MetaText{\Institution}
-    \GapS
-
-    \MetaTextBold{\University}
-
-    \GapL
-
+\begin{titlepage}%
+\begin{TitleContent}%
+    \centering%
+%
+    \MetaTextCaps{\Ministry}%
+    \GapS%
+    \MetaText{\Institution}%
+    \GapS%
+    \MetaTextBold{\University}%
+    \GapL%
+%
     \OneTwoColumns{%
         \TitleLogo{assets/logo.png}%
     }{%
-        \raggedright
-        \MetaTextCaps{\Institute}
-        \GapS
+        \raggedright%
+        \MetaTextCaps{\Institute}%
+        \GapS%
+        \MetaTextBold{\Department}%
+        \GapS%
+        \MetaText{\Program}%
+    }%
+%
+    \GapL%
+    \Divider%
+    \GapL%
+%
+    \MetaTextCaps[\TypeFont]{Отчёт}%
+    \MetaText{о~производственной практике}%
+    \GapS%
+%
+    \TitleText{\WorkTitle}%
+%
+    \GapL%
+    \Divider%
+    \GapXL%
+%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Группа}}%
+            {\FormLine{\StudentGroup}{группа}[\raggedright]}%
+            {}%
+%
+        \FormRow%
+            {\FormLabel{Студент}}%
+            {\FormLine{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Руководитель}}%
+            {\FormLine{\Supervisor}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Консультант}}%
+            {\FormLine{\Consultant}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+    \end{FormTable}%
+%
+    \GapM%
+    \GapS%
+%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Председатель комиссии}}%
+            {\FormLine{}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Члены комиссии}}%
+            {\FormLine{}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {}%
+            {\FormLine{}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {}%
+            {\FormLine{}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+    \end{FormTable}%
+%
+    \GapM%
+    \GapS%
+%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Оценки}}%
+            {\FormLine{}{руководителя, 0\RaisedEnDash 15~баллов}[\raggedright]}%
+            {\FormLine{}{консультанта, 0\RaisedEnDash 15~баллов}[\raggedright]}%
+%
+        \FormRow%
+            {\FormLabel{Итоговая}}%
+            {\FormLine{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+            {\FormLine{}{ECTS,~A\kern-0.09em\RaisedEnDash\kern0.08em F}[\raggedright]}%
+    \end{FormTable}%
+\end{TitleContent}%
 
-        \MetaTextBold{\Department}
-        \GapS
+\TitleFooter[\SpaceL]{\WorkPlaceAndYear}%
 
-        \MetaText{\Program}
-    }
-
-    \GapL
-    \Divider
-    \GapL
-
-    \MetaTextCaps[\TypeFont]{Отчёт}
-    \MetaText{об~производственной практике}
-    \GapS
-
-    \TitleText{\WorkTitle}
-
-    \GapL
-    \Divider
-    \GapXL
-
-    \begin{FormTable}
-        \FormRow
-            {\FormLabel{Группа}}
-            {\FormLine{\StudentGroup}{группа}[\raggedright]}
-            {}
-
-        \FormRow
-            {\FormLabel{Студент}}
-            {\FormLine{\StudentName}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {\FormLabel{Руководитель}}
-            {\FormLine{\Supervisor}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {\FormLabel{Консультант}}
-            {\FormLine{\Consultant}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-    \end{FormTable}
-
-    \GapM
-    \GapS
-
-    \begin{FormTable}
-        \FormRow
-            {\FormLabel{Председатель комиссии}}
-            {\FormLine{}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {\FormLabel{Члены комиссии}}
-            {\FormLine{}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {}
-            {\FormLine{}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-
-        \FormRow
-            {}
-            {\FormLine{}{ФИО}[\raggedright]}
-            {\FormLine{}{подпись}}
-    \end{FormTable}
-
-    \GapM
-    \GapS
-
-    \begin{FormTable}
-        \FormRow
-            {\FormLabel{Оценки}}
-            {\FormLine{}{руководителя, 0\RaisedEnDash 15 баллов}[\raggedright]}
-            {\FormLine{}{консультанта, 0\RaisedEnDash 15 баллов}[\raggedright]}
-
-        \FormRow
-            {\FormLabel{Итоговая}}
-            {\FormLine{}{0\RaisedEnDash 100 баллов}[\raggedright]}
-            {\FormLine{}{ECTS, A\kern-0.09em\RaisedEnDash\kern0.08em F}[\raggedright]}
-    \end{FormTable}
-
-\end{TitleContent}
-
-\TitleFooter[\SpaceL]{\WorkPlaceAndYear}
-
-\end{titlepage}
-\end{document}
+\end{titlepage}%
