@@ -141,24 +141,28 @@
 }
 
 % Локальная linewidth позволяет вложенным командам брать ширину ячейки.
-\newcommand{\FormCell}[1]{%
+\NewDocumentCommand{\FormCell}{O{\ColumnWidth mm} m}{%
     \begingroup
-    \setlength{\linewidth}{\ColumnWidth mm}%
-    \makebox[\linewidth][l]{#1}%
+    \setlength{\linewidth}{#1}%
+    \makebox[\linewidth][l]{#2}%
     \endgroup
 }
 
 % \FormRow принимает три ячейки. Пустая ячейка занимает свою колонку.
-% В режиме измерения строка обновляет максимальные размеры. При выводе
-% готовый бокс строки помещается в таблицу.
 \newcommand{\FormRow}[3]{%
-    \setbox\FormRowBox=\hbox to \linewidth{%
+    \FormRowContent{%
         \FormCell{#1}%
-        \hfill%
+        \hfill
         \FormCell{#2}%
-        \hfill%
+        \hfill
         \FormCell{#3}%
     }%
+}
+
+% В режиме измерения строка обновляет максимальные размеры. При выводе
+% готовый бокс строки помещается в таблицу.
+\newcommand{\FormRowContent}[1]{%
+    \setbox\FormRowBox=\hbox to \linewidth{#1}%
     \ifFormMeasure
         \ifdim\ht\FormRowBox>\FormMaxHeight
             \setlength{\FormMaxHeight}{\ht\FormRowBox}%
@@ -170,6 +174,24 @@
         \box\FormRowBox
     \fi
 }
+
+% Две колонки и промежуток между ними занимают половину ширины строки
+% плюс половину ширины обычной колонки.
+\newcommand{\FormSpanWidth}{\dimexpr(\linewidth+\ColumnWidth mm)/2\relax}
+
+% \FormRowSpan{1-2}{левая ячейка}{правая ячейка} объединяет первые две колонки.
+% Укажите 2-3, чтобы объединить последние две колонки.
+\ExplSyntaxOn
+\NewDocumentCommand{\FormRowSpan}{m m m}
+{
+    \str_case:nnF {#1}
+    {
+        {1-2} { \FormRowContent{\FormCell[\FormSpanWidth]{#2}\hfill\FormCell{#3}} }
+        {2-3} { \FormRowContent{\FormCell{#2}\hfill\FormCell[\FormSpanWidth]{#3}} }
+    }
+    { \PackageError{titlepage}{Invalid~column~span~'#1'}{Use~1-2~or~2-3.} }
+}
+\ExplSyntaxOff
 
 % --- Оптические компенсации ---
 % RaisedQuotes поднимает кавычки, HangingQuotes выносит открывающую кавычку влево.
@@ -183,11 +205,11 @@
 
 % --- Блок на одну и две колонки ---
 % Первый аргумент занимает одну колонку, второй — две.
-\newcommand{\OneTwoColumns}[2]{%
+\NewDocumentCommand{\OneTwoColumns}{O{c} +m +m}{%
     \noindent
-    \parbox[c]{\ColumnWidth mm}{#1}%
+    \parbox[#1]{\ColumnWidth mm}{#2}%
     \hfill%
-    \parbox[c]{\TwoColumnWidth mm}{#2}%
+    \parbox[#1]{\TwoColumnWidth mm}{#3}%
     \par
 }
 
@@ -337,6 +359,18 @@
             \Variant {#1} { \A [1-9][0-9]* \Z } { variant }
     },
 
+    % Проверяем запись индекса УДК с вспомогательными знаками.
+    udc_number .code:n =
+    {
+        \__titlepage_set_validated:Nnnn \UDCNumber {#1}
+            {
+                \A [\[ ( = " \-]* [0-9]
+                (?: [0-9 A-Z a-z А-Я а-я Ёё . + / : \[ \] ( ) = " * ' \- \s]*
+                    [0-9 A-Z a-z А-Я а-я Ёё \] ) "] )? \Z
+            }
+            { udc_number }
+    },
+
     ministry    .initial:n = {},
     institution .initial:n = {},
     university  .initial:n = {},
@@ -354,7 +388,8 @@
     supervisor  .initial:n = {},
     consultant  .initial:n = {},
     year        .initial:n = {},
-    variant     .initial:n = {}
+    variant     .initial:n = {},
+    udc_number  .initial:n = {}
 }
 
 \NewDocumentCommand{\TitlePageData}{m}
