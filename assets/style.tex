@@ -26,6 +26,8 @@
 \newcommand{\RightX}{190}
 \newcommand{\TopY}{-15}
 \newcommand{\BottomY}{-282}
+% Верхняя кромка первой линейки на титуле со стандартной шапкой.
+\newcommand{\SectionTopY}{-82.1805}
 
 \geometry{
     left=\LeftX mm,
@@ -271,11 +273,11 @@
 \ShowGuidesfalse
 
 % --- Размещение на странице ---
-% TitleContent помещает содержимое в бокс шириной ContentWidth. Привязка
-% к (CenterX, TopY) задаёт центр верхней кромки, а опускание на высоту бокса
-% совмещает эту кромку с TopY. Звёздочка eso-pic ограничивает вывод одной
-% страницей. \null создаёт страницу для вывода содержимого.
-\NewDocumentEnvironment{TitleContent}{+b}{%
+% TitleContent помещает содержимое в бокс шириной ContentWidth. Необязательный
+% аргумент задаёт координату Y верхней кромки бокса, по умолчанию TopY.
+% Звёздочка eso-pic ограничивает вывод одной страницей. \null создаёт страницу
+% для вывода содержимого.
+\NewDocumentEnvironment{TitleContent}{O{\TopY} +b}{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
             \setlength{\unitlength}{1mm}%
@@ -283,16 +285,32 @@
             \ifShowGuides
                 \IfFileExists{assets/guides.tex}{\input{assets/guides}}{}%
             \fi
-            \put(\CenterX,\TopY){%
+            \put(\CenterX,#1){%
                 \makebox[0pt]{%
                     \raisebox{-\height}{%
-                        \parbox[t]{\ContentWidth mm}{#1}%
+                        \parbox[t]{\ContentWidth mm}{#2}%
                     }%
                 }%
             }%
         }%
     }%
     \null
+}{}
+
+% Шмуцтитул занимает отдельную страницу и учитывается в нумерации документа.
+% Заголовок размещается между двумя линейками с одинаковыми отступами.
+\NewDocumentEnvironment{SectionTitlePage}{+b}{%
+    \clearpage
+    \thispagestyle{empty}%
+    \begin{TitleContent}[\SectionTopY]%
+        \centering%
+        \Divider%
+        \GapXL%
+        #1%
+        \GapXL%
+        \Divider%
+    \end{TitleContent}%
+    \clearpage
 }{}
 
 % \TitleFooter[смещение]{текст} центрирует подпись по горизонтали отдельно
