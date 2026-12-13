@@ -242,24 +242,37 @@
 % --- Блок на одну и две колонки ---
 % \OneTwoColumns[позиция]{левый блок}{правый блок} ставит рядом блоки на одну
 % и две колонки. Опция c, t или b задаёт вертикальную привязку обоих блоков.
+% Правый блок собирается первым, чтобы логотип мог использовать его высоту.
+\newsavebox{\TwoColumnRightBox}
 \NewDocumentCommand{\OneTwoColumns}{O{c} +m +m}{%
-    \noindent
-    \parbox[#1]{\ColumnWidth mm}{#2}%
-    \hfill%
-    \parbox[#1]{\TwoColumnWidth mm}{#3}%
-    \par
+    \begingroup
+        \sbox{\TwoColumnRightBox}{\parbox[#1]{\TwoColumnWidth mm}{#3}}%
+        \noindent
+        \parbox[#1]{\ColumnWidth mm}{#2}%
+        \hfill%
+        \usebox{\TwoColumnRightBox}%
+        \par
+    \endgroup
 }
 
-% Логотип масштабируется по ширине левой колонки. При пустом пути или
-% отсутствующем файле выводится рамка с внутренней высотой 21 мм.
+% Логотип центрируется в левой колонке. По высоте разрешён выход на
+% SpaceM сверху и снизу, а высоту строки определяет правый блок.
 \newcommand{\TitleLogo}{%
-    \ExpandArgs{o}\IfBlankTF{\TitleLogoPath}{%
-        \TitleLogoPlaceholder%
-    }{%
-        \IfFileExists{\TitleLogoPath}{%
-            \includegraphics[width=\linewidth]{\TitleLogoPath}%
-        }{%
-            \TitleLogoPlaceholder%
+    \makebox[\linewidth][c]{%
+        \raisebox{\dimexpr(\depth-\height)/2\relax}[0pt][0pt]{%
+            \ExpandArgs{o}\IfBlankTF{\TitleLogoPath}{%
+                \TitleLogoPlaceholder%
+            }{%
+                \IfFileExists{\TitleLogoPath}{%
+                    \includegraphics[%
+                        width=\linewidth,%
+                        height=\dimexpr\ht\TwoColumnRightBox+\dp\TwoColumnRightBox+\SpaceM mm*2\relax,%
+                        keepaspectratio%
+                    ]{\TitleLogoPath}%
+                }{%
+                    \TitleLogoPlaceholder%
+                }%
+            }%
         }%
     }%
 }
@@ -269,7 +282,8 @@
         \setlength{\fboxsep}{0pt}%
         \setlength{\fboxrule}{0.3pt}%
         \fbox{%
-            \parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}%
+            \parbox[c][\dimexpr24mm-2\fboxrule\relax][c]%
+                {\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}%
         }%
     \endgroup
 }
