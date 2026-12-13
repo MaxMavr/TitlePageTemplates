@@ -250,20 +250,28 @@
     \par
 }
 
-% Логотип масштабируется по ширине левой колонки. Если файла нет, рамка
-% занимает ту же ширину с учётом обводки, а её внутренняя высота равна 21 мм.
-\newcommand{\TitleLogo}[1]{%
-    \IfFileExists{#1}{%
-        \includegraphics[width=\linewidth]{#1}%
+% Логотип масштабируется по ширине левой колонки. При пустом пути или
+% отсутствующем файле выводится рамка с внутренней высотой 21 мм.
+\newcommand{\TitleLogo}{%
+    \ExpandArgs{o}\IfBlankTF{\TitleLogoPath}{%
+        \TitleLogoPlaceholder%
     }{%
-        \begingroup
-            \setlength{\fboxsep}{0pt}%
-            \setlength{\fboxrule}{0.3pt}%
-            \fbox{%
-                \parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}%
-            }%
-        \endgroup
+        \IfFileExists{\TitleLogoPath}{%
+            \includegraphics[width=\linewidth]{\TitleLogoPath}%
+        }{%
+            \TitleLogoPlaceholder%
+        }%
     }%
+}
+
+\newcommand{\TitleLogoPlaceholder}{%
+    \begingroup
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.3pt}%
+        \fbox{%
+            \parbox[c][21mm][c]{\dimexpr\linewidth-2\fboxrule\relax}{\centering Логотип}%
+        }%
+    \endgroup
 }
 
 % --- Направляющие ---
@@ -377,6 +385,7 @@
 % номер варианта — положительное целое. Ведущие нули запрещены.
 \keys_define:nn { titlepage / data }
 {
+    logo        .code:n = { \__titlepage_set_text:Nn \TitleLogoPath {#1} },
     ministry    .code:n = { \__titlepage_set_text:Nn \Ministry {#1} },
     institution .code:n = { \__titlepage_set_text:Nn \Institution {#1} },
     university  .code:n = { \__titlepage_set_text:Nn \University {#1} },
@@ -418,6 +427,7 @@
             { udc_number }
     },
 
+    logo        .initial:n = {},
     ministry    .initial:n = {},
     institution .initial:n = {},
     university  .initial:n = {},
