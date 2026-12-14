@@ -1,0 +1,10 @@
+Шаблон: compact-no-subtitle
+
+Вид работы: Реферат
+Тема: Адресация памяти
+Студент: Зорин И. Д.
+Группа: Б25-505
+Преподаватель:
+Год: 2027
+
+Логотип: assets/logo/classical/minimal/classical-minimal-black.pdf
