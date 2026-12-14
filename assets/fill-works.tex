@@ -58,22 +58,6 @@
         { \exp_not:N \TaskGroup { \int_use:N \l__fill_group_int . } { \exp_not:N \textbf { \exp_not:V \l__fill_prose_tl } } }
 }
 
-\cs_new_protected:Npn \__fill_prepare_rspz:n #1
-{
-    \__fill_validate_date:nn { \l__fill_label_tl } {#1}
-    \__fill_add_row:nnnn
-        { Оформление~расширенного~содержания~пояснительной~записки~(РСПЗ) }
-        { Текст~РСПЗ } {#1} {}
-}
-
-\cs_new_protected:Npn \__fill_prepare_report:n #1
-{
-    \__fill_validate_date:nn { \l__fill_label_tl } {#1}
-    \__fill_add_row:nnnn
-        { Оформление~пояснительной~записки~(ПЗ)~и~иллюстративного~материала~для~доклада }
-        { Текст~ПЗ,~презентация } {#1} {}
-}
-
 \cs_new_protected:Npn \__fill_source:n #1
 {
     \tl_if_blank:nF {#1}
@@ -89,7 +73,6 @@
 {
     \bool_set_true:N \l__fill_has_table_bool
     \__fill_field:nn {Выдано} { \__fill_task_date:nn {issue_date} }
-    \__fill_field:nn {Сдать~ПЗ} { \__fill_prepare_report:n }
     \prop_put:Nnn \l__fill_fields_prop {Работа} { \__fill_work:n }
     \prop_put:Nnn \l__fill_fields_prop {Раздел} { \__fill_group:n }
     \prop_put:Nnn \l__fill_fields_prop {Источник} { \__fill_source:n }
