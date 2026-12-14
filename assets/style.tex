@@ -53,7 +53,6 @@
 \newcommand{\SpaceXL}{12}
 \newcommand{\SpaceXXL}{24}
 
-\newcommand{\GapXS}{\vspace{\SpaceXS mm}}
 \newcommand{\GapS}{\vspace{\SpaceS mm}}
 \newcommand{\GapM}{\vspace{\SpaceM mm}}
 \newcommand{\GapL}{\vspace{\SpaceL mm}}
@@ -261,9 +260,9 @@
     \end{longtable}%
 }{}
 
-% \TaskRow{№}{работа}{форма отчётности}{выполнить до}{выполнено}[подпись]
-\NewDocumentCommand{\TaskRow}{+m +m +m +m +m +O{}}{%
-    #1 & #2 & #3 & #4 & #5 & #6\\\hline
+% Последняя колонка остаётся для подписи от руки.
+\NewDocumentCommand{\TaskRow}{+m +m +m +m +m}{%
+    #1 & #2 & #3 & #4 & #5 & \\\hline
 }
 
 % Центрируем толстую линейку на месте обычной, сохраняя высоту таблицы.
@@ -373,18 +372,22 @@
     }%
 }
 
-% TitleContent помещает содержимое в бокс шириной ContentWidth. Необязательный
-% аргумент задаёт координату Y верхней кромки бокса, по умолчанию TopY.
+% Координаты ограничивают содержимое сверху и оставляют место для нижней строки.
 % \null создаёт страницу для вывода содержимого.
-\NewDocumentEnvironment{TitleContent}{O{\TopY} +b}{%
+\newsavebox{\TitleContentBox}
+\NewDocumentEnvironment{TitleContent}{O{\TopY} O{\BottomY+\SpaceL+\SpaceM} +b}{%
     \titlepage@overlay{%
         \ifShowGuides
             \IfFileExists{assets/guides.tex}{\input{assets/guides}}{}%
         \fi
+        \sbox{\TitleContentBox}{\parbox[t]{\ContentWidth mm}{#3}}%
+        \ifdim\dimexpr\ht\TitleContentBox+\dp\TitleContentBox\relax>\fpeval{#1-(#2)}mm\relax
+            \PackageWarningNoLine{titlepage}{Текст не помещается на странице. Сократите длинные поля}%
+        \fi
         \put(\CenterX,#1){%
             \makebox[0pt]{%
                 \raisebox{-\height}{%
-                    \parbox[t]{\ContentWidth mm}{#2}%
+                    \usebox{\TitleContentBox}%
                 }%
             }%
         }%
@@ -397,7 +400,7 @@
 \NewDocumentEnvironment{SectionTitlePage}{+b}{%
     \clearpage
     \thispagestyle{empty}%
-    \begin{TitleContent}[\SectionTopY]%
+    \begin{TitleContent}[\SectionTopY][\BottomY]%
         \centering%
         \Divider%
         \GapXL%
@@ -440,7 +443,8 @@
     \__titlepage_set_text:Nn \StudentGroup {#1}
 
     \regex_replace_all:nnN
-        { ([0-9]) \s* (?: -- | – | - ) \s* ([0-9]) }
+        { ([0-9]) [\s\x{00A0}\x{2009}\x{202F}]* (?: -- | – | - )
+          [\s\x{00A0}\x{2009}\x{202F}]* ([0-9]) }
         { \1 \c{RaisedGroupEnDash} \2 }
         \StudentGroup
 }
@@ -449,10 +453,10 @@
 % выводим предупреждение и сохраняем значение для сборки документа.
 \msg_new:nnn { titlepage } { invalid-value }
 {
-    Invalid~value~for~field~'#1'.
+    Проверьте~значение~поля~«#1».~#2
 }
 
-\cs_new_protected:Npn \__titlepage_set_validated:Nnnn #1#2#3#4
+\cs_new_protected:Npn \__titlepage_set_validated:Nnnnn #1#2#3#4#5
 {
     \__titlepage_set_text:Nn #1 {#2}
 
@@ -460,7 +464,7 @@
     {
         \exp_args:NnV \regex_match:nnF {#3} #1
         {
-            \msg_warning:nnn { titlepage } { invalid-value } {#4}
+            \msg_warning:nnnn { titlepage } { invalid-value } {#4} {#5}
         }
     }
 }
@@ -486,29 +490,32 @@
     teacher     .code:n = { \__titlepage_set_text:Nn \TeacherName {#1} },
     supervisor  .code:n = { \__titlepage_set_text:Nn \Supervisor {#1} },
     consultant  .code:n = { \__titlepage_set_text:Nn \Consultant {#1} },
+    city        .code:n = { \__titlepage_set_text:Nn \WorkCity {#1} },
 
     year .code:n =
     {
-        \__titlepage_set_validated:Nnnn
-            \WorkYear {#1} { \A [1-9][0-9]{3} \Z } { year }
+        \__titlepage_set_validated:Nnnnn
+            \WorkYear {#1} { \A [1-9][0-9]{3} \Z }
+            {Год} {Введите~четыре~цифры~без~ведущего~нуля,~например~2027.}
     },
 
     variant .code:n =
     {
-        \__titlepage_set_validated:Nnnn
-            \Variant {#1} { \A [1-9][0-9]* \Z } { variant }
+        \__titlepage_set_validated:Nnnnn
+            \Variant {#1} { \A [1-9][0-9]* \Z }
+            {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
     },
 
     % Проверка УДК допускает вспомогательные знаки и буквенные уточнения.
     udc_number .code:n =
     {
-        \__titlepage_set_validated:Nnnn \UDCNumber {#1}
+        \__titlepage_set_validated:Nnnnn \UDCNumber {#1}
             {
                 \A [\[ ( = " \-]* [0-9]
                 (?: [0-9 A-Z a-z А-Я а-я Ёё . + / : \[ \] ( ) = " * ' \- \s]*
                     [0-9 A-Z a-z А-Я а-я Ёё \] ) "] )? \Z
             }
-            { udc_number }
+            {УДК} {Пример~индекса~—~519.2:004.9.}
     },
 
     logo        .initial:n = {},
@@ -528,6 +535,7 @@
     teacher     .initial:n = {},
     supervisor  .initial:n = {},
     consultant  .initial:n = {},
+    city        .initial:n = {},
     year        .initial:n = {},
     variant     .initial:n = {},
     udc_number  .initial:n = {}
@@ -550,11 +558,15 @@
     }
 }
 
-% Запятая и неразрывный пробел добавляются вместе с годом.
+% Запятая и неразрывный пробел разделяют город и год, если указаны оба.
 \NewDocumentCommand{\WorkPlaceAndYear}{}
 {
-    Москва
-    \tl_if_empty:NF \WorkYear { ,~\WorkYear }
+    \WorkCity
+    \tl_if_empty:NF \WorkYear
+    {
+        \tl_if_empty:NF \WorkCity { ,~ }
+        \WorkYear
+    }
 }
 
 % --- Данные задания ---
@@ -565,18 +577,10 @@
     rows                  .tl_set:N = \TaskRows,
     rows                  .initial:n = { \TaskRow{1}{}{}{}{} },
     literature            .tl_set:N = \TaskLiterature,
-    literature            .initial:n =
-    {
-        \item\strut \item\strut \item\strut \item\strut \item\strut
-        \item\strut \item\strut \item\strut \item\strut \item\strut
-    },
+    literature            .initial:n = {},
 
     issue_date            .tl_set:N = \TaskIssueDate,
     issue_date            .initial:n = {},
-    rspz_deadline         .tl_set:N = \TaskRspzDeadline,
-    rspz_deadline         .initial:n = {},
-    report_deadline       .tl_set:N = \TaskReportDeadline,
-    report_deadline       .initial:n = {},
     due_date              .tl_set:N = \TaskDueDate,
     due_date              .initial:n = {},
     workplace             .tl_set:N = \TaskWorkplace,
@@ -615,3 +619,5 @@
 }
 
 \ExplSyntaxOff
+
+\input{data/mephi}

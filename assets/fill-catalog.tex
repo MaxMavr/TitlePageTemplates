@@ -1,0 +1,120 @@
+\cs_new_protected:Npn \__fill_layout:n #1
+{
+    \cs_set:Npn \FillTemplateFile { templates/#1 }
+    \__fill_field:nn {Тема} { \__fill_prose:Nnn \__fill_title:nn {title} }
+}
+
+\cs_new_protected:Npn \__fill_header:
+{
+    \bool_set_true:N \l__fill_has_header_bool
+    \bool_set_true:N \l__fill_has_logo_bool
+}
+
+\cs_new_protected:Npn \__fill_student:
+    { \__fill_field:nn {Студент} { \__fill_person:Nnn \__fill_title:nn {student} } }
+
+\cs_new_protected:Npn \__fill_people:
+{
+    \__fill_student:
+    \__fill_field:nn {Группа} { \__fill_title:nn {group} }
+}
+
+\cs_new_protected:Npn \__fill_year:
+    { \__fill_field:nn {Год} { \__fill_title:nn {year} } }
+
+\cs_new_protected:Npn \__fill_meta:
+{
+    \__fill_field:nn {Подзаголовок} { \__fill_prose:Nnn \__fill_title:nn {subtitle} }
+    \__fill_field:nn {Вариант} { \__fill_title:nn {variant} }
+}
+
+\cs_new_protected:Npn \__fill_general:
+{
+    \__fill_header:
+    \__fill_people:
+    \__fill_year:
+    \__fill_field:nn {Вид~работы} { \__fill_prose:Nnn \__fill_title:nn {type} }
+    \__fill_field:nn {Преподаватель} { \__fill_person:Nnn \__fill_title:nn {teacher} }
+}
+
+\cs_new_protected:Npn \__fill_section:
+    { \__fill_field:nn {Номер~или~вид~раздела} { \__fill_prose:Nnn \__fill_title:nn {type} } }
+
+\cs_new_protected:Npn \__fill_supervisor:
+    { \__fill_field:nn {Руководитель} { \__fill_person:Nnn \__fill_title:nn {supervisor} } }
+
+\cs_new_protected:Npn \__fill_consultant:
+    { \__fill_field:nn {Консультант} { \__fill_person:Nnn \__fill_title:nn {consultant} } }
+
+\cs_new_protected:Npn \__fill_report:
+{
+    \__fill_header:
+    \__fill_people:
+    \__fill_supervisor:
+    \__fill_consultant:
+    \__fill_year:
+}
+
+\cs_new_protected:Npn \__fill_assignment:
+{
+    \__fill_header:
+    \__fill_people:
+    \__fill_supervisor:
+}
+
+\cs_new_protected:Npn \__fill_vkr_title:
+{
+    \bool_set_true:N \l__fill_has_header_bool
+    \__fill_student:
+    \__fill_year:
+    \__fill_field:nn {УДК} { \__fill_title:nn {udc_number} }
+}
+
+\cs_new_protected:Npn \__fill_vkr_task:
+{
+    \__fill_assignment:
+    \__fill_consultant:
+    \__fill_field:nn {Организация} { \__fill_prose:Nnn \__fill_task:nn {workplace} }
+    \__fill_field:nn {Выдано} { \__fill_task_date:nn {issue_date} }
+    \__fill_field:nn {Сдать~до} { \__fill_task_date:nn {due_date} }
+    \__fill_field:nn {Утверждено} { \__fill_task_date:nn {approval_date} }
+    \__fill_field:nn {Заведующий~кафедрой} { \__fill_person:Nnn \__fill_task:nn {department_head} }
+    \__fill_field:nn {Степень~и~должность~руководителя} { \__fill_prose:Nnn \__fill_task:nn {supervisor_position} }
+    \__fill_field:nn {Соруководитель} { \__fill_person:Nnn \__fill_task:nn {cosupervisor} }
+    \__fill_field:nn {Степень~и~должность~соруководителя} { \__fill_prose:Nnn \__fill_task:nn {cosupervisor_position} }
+    \__fill_field:nn {Степень~и~должность~консультанта} { \__fill_prose:Nnn \__fill_task:nn {consultant_position} }
+    \__fill_field:nn {Аналитическая~часть} { \__fill_prose:Nnn \__fill_task:nn {analytical} }
+    \__fill_field:nn {Теоретическая~часть} { \__fill_prose:Nnn \__fill_task:nn {theoretical} }
+    \__fill_field:nn {Технологии} { \__fill_prose:Nnn \__fill_task:nn {technologies} }
+    \__fill_field:nn {Инструменты} { \__fill_prose:Nnn \__fill_task:nn {tools} }
+    \__fill_field:nn {Практическая~часть} { \__fill_prose:Nnn \__fill_task:nn {implementation} }
+    \__fill_field:nn {Апробация} { \__fill_prose:Nnn \__fill_task:nn {validation} }
+}
+
+\cs_new_protected:Npn \__fill_register:nnn #1#2#3
+    { \prop_put:Nnn \l__fill_templates_prop {#1} { \__fill_layout:n {#2} #3 } }
+
+\clist_map_inline:nn {general,compact}
+{
+    \__fill_register:nnn {#1} {#1} { \__fill_general: \__fill_meta: }
+    \__fill_register:nnn {#1-no-subtitle} {#1-no-subtitle} { \__fill_general: }
+}
+\__fill_register:nnn {section} {section} { \__fill_section: \__fill_meta: }
+\__fill_register:nnn {section-no-subtitle} {section-no-subtitle} { \__fill_section: }
+
+\clist_map_inline:nn {nir,uir}
+{
+    \__fill_register:nnn {#1-pz} {#1/pz} { \__fill_report: }
+    \__fill_register:nnn {#1-rspz} {#1/rspz} { \__fill_report: }
+    \__fill_register:nnn {#1-task} {#1/task}
+    {
+        \__fill_assignment:
+        \__fill_table:
+        \__fill_field:nn {Сдать~РСПЗ} { \__fill_prepare_rspz:n }
+    }
+}
+\__fill_register:nnn {practice-report} {practice/report} { \__fill_report: }
+\__fill_register:nnn {practice-task} {practice/task} { \__fill_assignment: \__fill_table: }
+\__fill_register:nnn {vkr-title} {vkr/title} { \__fill_vkr_title: }
+\__fill_register:nnn {vkr-pz} {vkr/pz} { \__fill_report: }
+\__fill_register:nnn {vkr-task} {vkr/task} { \__fill_vkr_task: }

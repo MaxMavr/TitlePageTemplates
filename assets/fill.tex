@@ -1,0 +1,114 @@
+% Текстовые поля передаются в существующие шаблоны как данные, без разбора TeX.
+\ExplSyntaxOn
+\prop_new:N \l__fill_fields_prop
+\prop_new:N \l__fill_seen_prop
+\prop_new:N \l__fill_templates_prop
+\tl_new:N \l__fill_template_tl
+\tl_new:N \l__fill_layout_tl
+\tl_new:N \l__fill_person_tl
+\bool_new:N \l__fill_has_header_bool
+\bool_new:N \l__fill_has_logo_bool
+
+\input{assets/fill-input}
+\input{assets/fill-typography}
+\input{assets/fill-works}
+\input{assets/fill-catalog}
+
+\cs_new_protected:Npn \__fill_field:nn #1#2
+{
+    \prop_put:Nnn \l__fill_fields_prop {#1} { \__fill_once:nnn {#1} {#2} }
+}
+
+\cs_new_protected:Npn \__fill_once:nnn #1#2#3
+{
+    \prop_if_in:NnT \l__fill_seen_prop {#1}
+        { \__fill_error:n { Поле~«#1»~указано~дважды. } }
+    \prop_put:Nnn \l__fill_seen_prop {#1} {}
+    #2 {#3}
+}
+
+\cs_new_protected:Npn \__fill_title:nn #1#2
+    { \TitlePageData { #1 = {#2} } }
+
+\cs_new_protected:Npn \__fill_person:Nnn #1#2#3
+{
+    \tl_set:Nn \l__fill_person_tl {#3}
+    \regex_replace_once:nnN
+        { \A (.+?) [\s\x{00A0}\x{2009}\x{202F}]+ ([А-ЯЁA-Z]) \.
+          [\s\x{00A0}\x{2009}\x{202F}]* ([А-ЯЁA-Z]) \. \Z }
+        { \1 \c{nobreakspace} \2 . \c{,} \3 . } \l__fill_person_tl
+    \exp_args:NnV #1 {#2} \l__fill_person_tl
+}
+
+\cs_new_protected:Npn \__fill_task:nn #1#2
+    { \TaskData { #1 = {#2} } }
+
+\cs_new_protected:Npn \__fill_task_date:nn #1#2
+{
+    \__fill_validate_date:nn { \l__fill_label_tl } {#2}
+    \__fill_task:nn {#1} {#2}
+}
+
+\cs_new_protected:Npn \__fill_header:nn #1#2
+{
+    \tl_if_blank:nF {#2} { \__fill_prose:Nnn \__fill_title:nn {#1} {#2} }
+}
+
+\cs_new_protected:Npn \__fill_logo:n #1
+{
+    \bool_if:NT \l__fill_has_logo_bool
+    {
+        \tl_if_blank:nF {#1}
+        {
+            \__fill_title:nn {logo} {#1}
+            \file_if_exist:nF {#1}
+                { \__fill_warning:n { Файл~логотипа~«#1»~не~найден. } }
+        }
+    }
+}
+
+\cs_new_protected:Npn \__fill_select:n #1
+{
+    \prop_get:NnNTF \l__fill_templates_prop {#1} \l__fill_layout_tl
+    {
+        \tl_set:Nn \l__fill_template_tl {#1}
+        \tl_use:N \l__fill_layout_tl
+    }
+    { \__fill_error:n { Неизвестный~шаблон~«#1».~Сверьте~его~название~с~бланком~из~works. } }
+}
+
+\NewDocumentCommand \LoadFillDocument { m }
+{
+    \__fill_field:nn {Шаблон} { \__fill_select:n }
+    \__fill_read:n {#1}
+    \tl_if_empty:NT \l__fill_template_tl
+        { \__fill_error:n { В~первой~строке~с~данными~укажите~«Шаблон». } }
+    \__fill_apply_table:
+    \bool_if:NT \l__fill_has_header_bool
+    {
+        \file_if_exist:nT {profile.txt}
+        {
+            \prop_clear:N \l__fill_fields_prop
+            \__fill_field:nn {Институт} { \__fill_header:nn {institute} }
+            \__fill_field:nn {Кафедра} { \__fill_header:nn {department} }
+            \__fill_field:nn {Направление} { \__fill_header:nn {program} }
+            \__fill_field:nn {Город} { \__fill_header:nn {city} }
+            \__fill_field:nn {Логотип} { \__fill_logo:n }
+            \__fill_read:n {profile.txt}
+        }
+    }
+}
+
+\NewDocumentCommand \CheckFillPageCount {}
+{
+    \bool_if:NT \l__fill_has_table_bool
+    {
+        \clearpage
+        \int_compare:nNnT { \ReadonlyShipoutCounter } > {2}
+        {
+            \msg_warning:nnn { titlepage-fill } { message }
+                { Задание~занимает~больше~двух~страниц.~См.~памятку~к~заданию. }
+        }
+    }
+}
+\ExplSyntaxOff

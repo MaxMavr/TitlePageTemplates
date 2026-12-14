@@ -1,0 +1,106 @@
+\bool_new:N \l__fill_has_table_bool
+\tl_new:N \l__fill_rows_tl
+\tl_new:N \l__fill_sources_tl
+\int_new:N \l__fill_group_int
+\int_new:N \l__fill_row_int
+\seq_new:N \l__fill_columns_seq
+\tl_new:N \l__fill_work_tl
+\tl_new:N \l__fill_report_tl
+\tl_new:N \l__fill_deadline_tl
+\tl_new:N \l__fill_completed_tl
+
+\cs_new_protected:Npn \__fill_add_row:nnnn #1#2#3#4
+{
+    \int_incr:N \l__fill_row_int
+    \tl_put_right:Ne \l__fill_rows_tl
+    {
+        \exp_not:N \TaskRow
+        {
+            \int_compare:nNnT { \l__fill_group_int } > {0}
+                { \int_use:N \l__fill_group_int . }
+            \int_use:N \l__fill_row_int .
+        }
+        { \exp_not:n {#1} } { \exp_not:n {#2} }
+        { \exp_not:n {#3} } { \exp_not:n {#4} }
+    }
+}
+\cs_generate_variant:Nn \__fill_add_row:nnnn { VVVV }
+
+\cs_new_protected:Npn \__fill_work:n #1
+{
+    \seq_set_split:Nnn \l__fill_columns_seq {|} {#1}
+    \int_compare:nNnT { \seq_count:N \l__fill_columns_seq } > {4}
+        { \__fill_error:n { У~поля~«Работа»~не~больше~четырёх~граф.~Разделитель~—~вертикальная~черта. } }
+    \seq_put_right:Nn \l__fill_columns_seq {}
+    \seq_put_right:Nn \l__fill_columns_seq {}
+    \seq_put_right:Nn \l__fill_columns_seq {}
+    \seq_pop_left:NN \l__fill_columns_seq \l__fill_work_tl
+    \seq_pop_left:NN \l__fill_columns_seq \l__fill_report_tl
+    \seq_pop_left:NN \l__fill_columns_seq \l__fill_deadline_tl
+    \seq_pop_left:NN \l__fill_columns_seq \l__fill_completed_tl
+    \__fill_format_prose:N \l__fill_work_tl
+    \__fill_format_prose:N \l__fill_report_tl
+    \exp_args:NnV \__fill_validate_date:nn { Срок } \l__fill_deadline_tl
+    \exp_args:NnV \__fill_validate_date:nn { Дата~выполнения } \l__fill_completed_tl
+    \__fill_add_row:VVVV
+        \l__fill_work_tl \l__fill_report_tl \l__fill_deadline_tl \l__fill_completed_tl
+}
+
+\cs_new_protected:Npn \__fill_group:n #1
+{
+    \int_compare:nNnT { \l__fill_group_int } = {0}
+        { \int_set_eq:NN \l__fill_group_int \l__fill_row_int }
+    \int_incr:N \l__fill_group_int
+    \int_zero:N \l__fill_row_int
+    \tl_set:Nn \l__fill_prose_tl {#1}
+    \__fill_format_prose:N \l__fill_prose_tl
+    \tl_put_right:Ne \l__fill_rows_tl
+        { \exp_not:N \TaskGroup { \int_use:N \l__fill_group_int . } { \exp_not:N \textbf { \exp_not:V \l__fill_prose_tl } } }
+}
+
+\cs_new_protected:Npn \__fill_prepare_rspz:n #1
+{
+    \__fill_validate_date:nn { \l__fill_label_tl } {#1}
+    \__fill_add_row:nnnn
+        { Оформление~расширенного~содержания~пояснительной~записки~(РСПЗ) }
+        { Текст~РСПЗ } {#1} {}
+}
+
+\cs_new_protected:Npn \__fill_prepare_report:n #1
+{
+    \__fill_validate_date:nn { \l__fill_label_tl } {#1}
+    \__fill_add_row:nnnn
+        { Оформление~пояснительной~записки~(ПЗ)~и~иллюстративного~материала~для~доклада }
+        { Текст~ПЗ,~презентация } {#1} {}
+}
+
+\cs_new_protected:Npn \__fill_source:n #1
+{
+    \tl_if_blank:nF {#1}
+    {
+        \tl_set:Nn \l__fill_prose_tl {#1}
+        \__fill_format_prose:N \l__fill_prose_tl
+        \tl_put_right:Nn \l__fill_sources_tl { \item }
+        \tl_put_right:NV \l__fill_sources_tl \l__fill_prose_tl
+    }
+}
+
+\cs_new_protected:Npn \__fill_table:
+{
+    \bool_set_true:N \l__fill_has_table_bool
+    \__fill_field:nn {Выдано} { \__fill_task_date:nn {issue_date} }
+    \__fill_field:nn {Сдать~ПЗ} { \__fill_prepare_report:n }
+    \prop_put:Nnn \l__fill_fields_prop {Работа} { \__fill_work:n }
+    \prop_put:Nnn \l__fill_fields_prop {Раздел} { \__fill_group:n }
+    \prop_put:Nnn \l__fill_fields_prop {Источник} { \__fill_source:n }
+}
+
+\cs_new_protected:Npn \__fill_apply_table:
+{
+    \bool_if:NT \l__fill_has_table_bool
+    {
+        \tl_if_empty:NF \l__fill_rows_tl
+            { \exp_args:NnV \__fill_task:nn {rows} \l__fill_rows_tl }
+        \exp_args:NnV \__fill_task:nn {literature} \l__fill_sources_tl
+    }
+}

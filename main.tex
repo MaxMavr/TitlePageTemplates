@@ -1,63 +1,13 @@
 % !TeX program = xelatex
+% Имя заполненного файла из папки works. Все формы перечислены в doc/usage.md.
+\newcommand{\WorkFile}{general.txt}
+
 \documentclass[12pt,a4paper]{article}
 \input{assets/style}
+\input{assets/fill}
+\LoadFillDocument{works/\WorkFile}
 
-% Памятка по типографике
-%
-% \, — узкий неразрывный пробел:
-%      №\,22, Мавряшин М.\,А., д.\,т.\,н.
-%
-% ~ — обычный неразрывный пробел: в~интелект.
-%
-% «...» — русские кавычки.
-%
-% -   — дефис: научно-исследовательский.
-% --  — короткое тире: Б24--504, 0--100 баллов.
-% --- — длинное тире в предложениях.
-%
-% \\ — принудительный перенос строки.
-% 
-% Ну или типограф — всё сделает за вас
-% https://www.artlebedev.ru/typograf/
-
-\TitlePageData{%
-    % Работа и студент
-    title   = {Математическая статистика},
-    student = {Мавряшин~М.\,А.},
-    group   = {Б24--504}, % Кроме титула ВКР
-    year    = {2026},
-    %
-    % Общие и компактные шаблоны
-    type    = {Реферат},
-    teacher = {Баскакова~А.\,В.},
-    %
-    % Общий и компактный шаблоны с подзаголовком
-    subtitle = {по~курсу «Математическая статистика»},
-    variant  = {15},
-    %
-    % НИР, УИР, отчёт по практике и пояснительная записка ВКР
-    supervisor = {Рословцев~В.\,В.},
-    consultant = {Иванов~И.\,И.},
-    %
-    % Титул ВКР
-    udc_number = {519.2:004.9},
-    %
-    % Шапка вуза, выверенная по сетке шаблонов
-    logo        = {assets/logo/classical/minimal/classical-minimal-blue.pdf},
-    ministry    = {Министерство науки и~высшего образования Российской Федерации},
-    institution = {Федеральное государственное автономное образовательное учреждение высшего образования},
-    university  = {Национальный исследовательский ядерный университет~\RaisedQuotes{МИФИ}},
-    institute   = {Институт интеллектуальных\\кибернетических систем},
-    department  = {Кафедра №\,22\\\HangingQuotes{Кибернетика}},
-    program     = {Направление подготовки~09.03.04\\\HangingQuotes{Программная инженерия}},
-}
-
-% Шаблон титула
 \begin{document}%
-    \ifdefined\TaskTemplate
-        \input{data/\TaskTemplate-task}%
-        \input{templates/\TaskTemplate/task}%
-    \else
-        \input{templates/general}%
-    \fi
+    \input{\FillTemplateFile}%
+    \CheckFillPageCount
 \end{document}%
