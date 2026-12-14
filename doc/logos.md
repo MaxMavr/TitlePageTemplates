@@ -1,18 +1,15 @@
 # Логотипы НИЯУ МИФИ
 
-[Классический](#классические-логотипы) · [Современный](#современные-логотипы) · [Свой](#свой-логотип)
-
-[Вернуться к инструкции по заполнению](usage.md)
+[Классический](#классические-логотипы) · [Современный](#современные-логотипы) · [Свой](#свой-логотип) <br>
+[Инструкция по заполнению](usage.md)
 
 Выберите логотип и замените строку `Логотип:` в [`profile.txt`](../profile.txt) готовой строкой из таблицы. Этот логотип появится во всех формах, где предусмотрено место для него. Чтобы выбрать логотип для одной работы, поместите готовую строку в TXT-файл этой работы. Заполненное поле работы имеет приоритет над профилем.
-
-По умолчанию используется первый логотип в каталоге.
 
 ## Классические логотипы
 
 | Вариант | Изображение | Готовая строка |
 |---|:---:|---|
-| Минимальный, синий | <img src="logo/classical/minimal/classical-minimal-blue.svg" width="128" alt="Минимальный, синий"> | `Логотип: assets/logo/classical/minimal/classical-minimal-blue.pdf` |
+| Минимальный, синий <br> (По умолчанию) | <img src="logo/classical/minimal/classical-minimal-blue.svg" width="128" alt="Минимальный, синий"> | `Логотип: assets/logo/classical/minimal/classical-minimal-blue.pdf` |
 | Минимальный, чёрный | <img src="logo/classical/minimal/classical-minimal-black.svg" width="128" alt="Минимальный, чёрный"> | `Логотип: assets/logo/classical/minimal/classical-minimal-black.pdf` |
 | Минимальный, бордовый | <img src="logo/classical/minimal/classical-minimal-burgundy.svg" width="128" alt="Минимальный, бордовый"> | `Логотип: assets/logo/classical/minimal/classical-minimal-burgundy.pdf` |
 | Стандартный, цветной | <img src="logo/classical/standard/classical-standard-color.svg" width="128" alt="Стандартный, цветной"> | `Логотип: assets/logo/classical/standard/classical-standard-color.pdf` |
