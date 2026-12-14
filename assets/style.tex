@@ -75,7 +75,8 @@
 % Каждый стиль задаёт кегль и межстрочный шаг в пунктах. BodyFont используется
 % в шапке и полях формы, TaskTableFont — в таблице задания, TypeFont —
 % для вида работы, TitleFont — для темы, CaptionFont — для пояснений под линиями.
-\newcommand{\BodyFont}{\fontsize{12}{14}\selectfont}
+\newcommand{\BodyBaselineSkip}{14pt}
+\newcommand{\BodyFont}{\fontsize{12}{\BodyBaselineSkip}\selectfont}
 \newcommand{\TaskTableFont}{\fontsize{10}{12}\selectfont}
 \newcommand{\TypeFont}{\fontsize{16}{18}\selectfont}
 \newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}

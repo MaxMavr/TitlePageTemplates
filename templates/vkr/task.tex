@@ -38,12 +38,19 @@
 \nopagebreak%
 \GapXL%
 
+% Для связанных строк используется межстрочный шаг основного текста шапки.
+\newcommand{\VkrTaskBodyRowSpacing}{%
+    \ifFormMeasure\else
+        \vspace{\dimexpr\BodyBaselineSkip-\baselineskip\relax}%
+    \fi
+}%
+
 \begin{FormTable}%
     \FormRow%
         {\FormLabel{\MakeUppercase{Утверждаю}}}%
         {\FormLine{\TaskApprovalDate}{число, месяц, год}[\raggedright]}%
         {}%
-%
+    \VkrTaskBodyRowSpacing%
     \FormRow%
         {\FormLabel{Заведующий кафедрой}}%
         {\FormLine{\TaskDepartmentHead}{ФИО}[\raggedright]}%
@@ -82,7 +89,7 @@
         {\FormLabel{Руководитель}}%
         {\FormLine{\Supervisor}{ФИО}[\raggedright]}%
         {\FormLine{}{подпись}}%
-%
+    \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
         {\FormLine{\TaskSupervisorPosition}{учёная степень, должность}[\raggedright]}%
@@ -92,7 +99,7 @@
         {\FormLabel{Соруководитель}}%
         {\FormLine{\TaskCosupervisor}{ФИО}[\raggedright]}%
         {\FormLine{}{подпись}}%
-%
+    \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
         {\FormLine{\TaskCosupervisorPosition}{учёная степень, должность}[\raggedright]}%
@@ -102,7 +109,7 @@
         {\FormLabel{Консультант}}%
         {\FormLine{\Consultant}{ФИО}[\raggedright]}%
         {\FormLine{}{подпись}}%
-%
+    \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
         {\FormLine{\TaskConsultantPosition}{учёная степень, должность}[\raggedright]}%

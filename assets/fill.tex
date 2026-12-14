@@ -6,6 +6,7 @@
 \tl_new:N \l__fill_template_tl
 \tl_new:N \l__fill_layout_tl
 \tl_new:N \l__fill_person_tl
+\tl_new:N \l__fill_logo_tl
 \bool_new:N \l__fill_has_header_bool
 \bool_new:N \l__fill_has_logo_bool
 
@@ -54,6 +55,11 @@
     \tl_if_blank:nF {#2} { \__fill_prose:Nnn \__fill_title:nn {#1} {#2} }
 }
 
+\cs_new_protected:Npn \__fill_profile_logo:n #1
+{
+    \tl_if_empty:NT \l__fill_logo_tl { \tl_set:Nn \l__fill_logo_tl {#1} }
+}
+
 \cs_new_protected:Npn \__fill_logo:n #1
 {
     \bool_if:NT \l__fill_has_logo_bool
@@ -93,9 +99,10 @@
             \__fill_field:nn {Кафедра} { \__fill_header:nn {department} }
             \__fill_field:nn {Направление} { \__fill_header:nn {program} }
             \__fill_field:nn {Город} { \__fill_header:nn {city} }
-            \__fill_field:nn {Логотип} { \__fill_logo:n }
+            \__fill_field:nn {Логотип} { \__fill_profile_logo:n }
             \__fill_read:n {profile.txt}
         }
+        \exp_args:NV \__fill_logo:n \l__fill_logo_tl
     }
 }
 
