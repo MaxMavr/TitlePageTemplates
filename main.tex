@@ -54,5 +54,10 @@
 
 % Шаблон титула
 \begin{document}%
-    \input{templates/general}%
+    \ifdefined\TaskTemplate
+        \input{data/\TaskTemplate-task}%
+        \input{templates/\TaskTemplate/task}%
+    \else
+        \input{templates/general}%
+    \fi
 \end{document}%

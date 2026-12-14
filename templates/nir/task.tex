@@ -1,0 +1,110 @@
+\begin{titlepage}%
+{%
+    \centering%
+%
+    \MetaTextCaps{\Ministry}%
+    \GapS%
+    \MetaText{\Institution}%
+    \GapS%
+    \MetaTextBold{\University}%
+    \GapL%
+%
+    \OneTwoColumns{%
+        \TitleLogo%
+    }{%
+        \raggedright%
+        \MetaTextCaps{\Institute}%
+        \GapS%
+        \MetaTextBold{\Department}%
+        \GapS%
+        \MetaText{\Program}%
+    }%
+%
+    \GapL%
+    \Divider%
+    \GapL%
+%
+    \MetaTextCaps[\TypeFont]{Задание}%
+    \GapS%
+%
+    \TitleText{\WorkTitle}%
+    \GapS%
+    \vspace{2.35mm}%
+    \MetaText{к~научно-исследовательской работе}%
+%
+    \GapL%
+    \Divider%
+    \GapXL%
+%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Группа}}%
+            {\FormLine{\StudentGroup}{группа}[\raggedright]}%
+            {}%
+%
+        \FormRow%
+            {\FormLabel{Студент}}%
+            {\FormLine{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+    \end{FormTable}%
+}%
+\nopagebreak%
+\GapXL%
+
+\begin{TaskWorkTable}%
+    \TaskTableHeavyRule
+    \textbf{№} &
+    \textbf{Содержание работы} &
+    \textbf{Отчётность} &
+    \textbf{Срок} &
+    \textbf{Дата} &
+    \textbf{Подпись}\\%
+    \hline
+    \endhead
+    \noalign{\kern-\arrayrulewidth}%
+    \TaskTableHeavyRule
+    \endlastfoot
+    \TaskRows
+\end{TaskWorkTable}%
+\GapL%
+
+{%
+    \centering%
+    \MetaTextBold[\TypeFont]{Литература}%
+}%
+\nopagebreak%
+\ExpandArgs{o}\IfBlankF{\TaskLiterature}{%
+    \begin{enumerate}%
+        \KeepListWithHeading%
+        \KeepListWithFollowingBlock%
+        \setlength{\itemsep}{0pt}%
+        \setlength{\parsep}{0pt}%
+        \TaskLiterature%
+    \end{enumerate}%
+}%
+\nopagebreak%
+\GapL%
+\nopagebreak%
+
+\noindent%
+\begin{minipage}{\linewidth}%
+    \begin{FormTable}%
+        \FormRow%
+            {\FormLabel{Задание выдано}}%
+            {\FormLine{\TaskIssueDate}{число, месяц, год}}%
+            {}%
+%
+        \FormRow%
+            {\FormLabel{Руководитель}}%
+            {\FormLine{\Supervisor}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+%
+        \FormRow%
+            {\FormLabel{Студент}}%
+            {\FormLine{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLine{}{подпись}}%
+    \end{FormTable}%
+\end{minipage}%
+\par%
+
+\end{titlepage}%
