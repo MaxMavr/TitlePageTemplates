@@ -109,13 +109,23 @@
     \__fill_register:nnn {#1-rspz} {#1/rspz} { \__fill_report: }
     \__fill_register:nnn {#1-task} {#1/task}
     {
+        \int_set:Nn \l__fill_max_pages_int {2}
         \__fill_assignment:
         \__fill_table:
         \__fill_field:nn {Сдать~РСПЗ} { \__fill_prepare_rspz:n }
     }
 }
 \__fill_register:nnn {practice-report} {practice/report} { \__fill_report: }
-\__fill_register:nnn {practice-task} {practice/task} { \__fill_assignment: \__fill_table: }
+\__fill_register:nnn {practice-task} {practice/task}
+{
+    \int_set:Nn \l__fill_max_pages_int {2}
+    \__fill_assignment:
+    \__fill_table:
+}
 \__fill_register:nnn {vkr-title} {vkr/title} { \__fill_vkr_title: }
 \__fill_register:nnn {vkr-pz} {vkr/pz} { \__fill_report: }
-\__fill_register:nnn {vkr-task} {vkr/task} { \__fill_vkr_task: }
+\__fill_register:nnn {vkr-task} {vkr/task}
+{
+    \int_set:Nn \l__fill_max_pages_int {2}
+    \__fill_vkr_task:
+}

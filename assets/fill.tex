@@ -9,6 +9,7 @@
 \tl_new:N \l__fill_logo_tl
 \bool_new:N \l__fill_has_header_bool
 \bool_new:N \l__fill_has_logo_bool
+\int_new:N \l__fill_max_pages_int
 
 \input{assets/fill-input}
 \input{assets/fill-typography}
@@ -108,13 +109,16 @@
 
 \NewDocumentCommand \CheckFillPageCount {}
 {
-    \bool_if:NT \l__fill_has_table_bool
+    \int_compare:nNnT { \l__fill_max_pages_int } > {0}
     {
         \clearpage
-        \int_compare:nNnT { \ReadonlyShipoutCounter } > {2}
+        \int_compare:nNnT { \ReadonlyShipoutCounter } > { \l__fill_max_pages_int }
         {
-            \msg_warning:nnn { titlepage-fill } { message }
-                { Задание~занимает~больше~двух~страниц.~См.~памятку~к~заданию. }
+            \msg_warning:nnx { titlepage-fill } { message }
+                {
+                    Задание~занимает~\int_eval:n { \ReadonlyShipoutCounter }~стр.,~
+                    допустимо~не~более~\int_eval:n { \l__fill_max_pages_int }~стр.
+                }
         }
     }
 }
