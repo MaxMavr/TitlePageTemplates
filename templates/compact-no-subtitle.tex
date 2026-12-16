@@ -34,31 +34,31 @@
     \GapXXL%
 %
     \OneTwoColumns{}{%
-        \edef\ColumnWidth{\ColumnShortWidth}%
+        \edef\ColumnWidth{\CompactColumnWidth}%
         \begin{FormTable}%
             \FormRow%
                 {\FormLabel{Группа}}%
-                {\FormLine{\StudentGroup}{номер}[\raggedright]}%
+                {\FormField{\StudentGroup}{номер}[\raggedright]}%
                 {}%
 %
             \FormRow%
                 {\FormLabel{Студент}}%
-                {\FormLine{\StudentName}{ФИО}[\raggedright]}%
-                {\FormLine{}{подпись}}%
+                {\FormField{\StudentName}{ФИО}[\raggedright]}%
+                {\FormField{}{подпись}}%
 %
             \FormRow%
                 {\FormLabel{Преподаватель}}%
-                {\FormLine{\TeacherName}{ФИО}[\raggedright]}%
-                {\FormLine{}{подпись}}%
+                {\FormField{\TeacherName}{ФИО}[\raggedright]}%
+                {\FormField{}{подпись}}%
 %
             \FormRow%
                 {\FormLabel{Оценка}}%
-                {\FormLine{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
-                {\FormLine{}{подпись}}%
+                {\FormField{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+                {\FormField{}{подпись}}%
         \end{FormTable}%
     }%
 \end{TitleContent}%
 
-\TitleFooter[\SpaceL]{\WorkPlaceAndYear}%
+\TitleFooter[\SpaceL]{\WorkCityAndYear}%
 
 \end{titlepage}%

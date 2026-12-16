@@ -68,8 +68,8 @@
 
 % В компактных шаблонах правая часть шириной TwoColumnWidth делится на три
 % узкие колонки. Шаблон вычисляет эту ширину до локальной замены ColumnWidth.
-\newcommand{\ColumnShortGap}{\SpaceL}
-\newcommand{\ColumnShortWidth}{\fpeval{(\TwoColumnWidth-2*\ColumnShortGap)/3}}
+\newcommand{\CompactColumnGap}{\SpaceL}
+\newcommand{\CompactColumnWidth}{\fpeval{(\TwoColumnWidth-2*\CompactColumnGap)/3}}
 
 \input{assets/guides}
 
@@ -117,12 +117,12 @@
     }%
 }
 
-% \FormLine{значение}{пояснение}[выравнивание] собирает поле из двух
+% \FormField{значение}{пояснение}[выравнивание] собирает поле из двух
 % наложенных боксов. Значение центрируется по умолчанию и задаёт высоту поля.
 % Линия и пояснение под ней опущены на SpaceXS. При заданном значении весь
 % бокс линии скрывается с сохранением размеров, включая переносы в пояснении.
 % \endgraf завершает абзац внутри бокса, который читает \phantom.
-\NewDocumentCommand{\FormLine}{m m O{\centering}}{%
+\NewDocumentCommand{\FormField}{m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
             \parbox[b]{\SignatureWidth}{%
@@ -481,8 +481,8 @@
     group       .code:n = { \__titlepage_set_group:n {#1} },
     student     .code:n = { \__titlepage_set_text:Nn \StudentName {#1} },
     teacher     .code:n = { \__titlepage_set_text:Nn \TeacherName {#1} },
-    supervisor  .code:n = { \__titlepage_set_text:Nn \Supervisor {#1} },
-    consultant  .code:n = { \__titlepage_set_text:Nn \Consultant {#1} },
+    supervisor  .code:n = { \__titlepage_set_text:Nn \SupervisorName {#1} },
+    consultant  .code:n = { \__titlepage_set_text:Nn \ConsultantName {#1} },
     city        .code:n = { \__titlepage_set_text:Nn \WorkCity {#1} },
 
     year .code:n =
@@ -541,7 +541,7 @@
 
 % Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
 % если заполнены оба поля. Заполненное одиночное поле выводится без переноса.
-\NewDocumentCommand{\WorkMeta}{}
+\NewDocumentCommand{\WorkSubtitleAndVariant}{}
 {
     \WorkSubtitle
     \tl_if_empty:NF \Variant
@@ -552,7 +552,7 @@
 }
 
 % Запятая и неразрывный пробел разделяют город и год, если указаны оба.
-\NewDocumentCommand{\WorkPlaceAndYear}{}
+\NewDocumentCommand{\WorkCityAndYear}{}
 {
     \WorkCity
     \tl_if_empty:NF \WorkYear
@@ -579,13 +579,13 @@
     workplace             .tl_set:N = \TaskWorkplace,
     workplace             .initial:n = {},
 
-    department_head       .tl_set:N = \TaskDepartmentHead,
+    department_head       .tl_set:N = \TaskDepartmentHeadName,
     department_head       .initial:n = {},
     approval_date         .tl_set:N = \TaskApprovalDate,
     approval_date         .initial:n = {},
     supervisor_position   .tl_set:N = \TaskSupervisorPosition,
     supervisor_position   .initial:n = {},
-    cosupervisor          .tl_set:N = \TaskCosupervisor,
+    cosupervisor          .tl_set:N = \TaskCosupervisorName,
     cosupervisor          .initial:n = {},
     cosupervisor_position .tl_set:N = \TaskCosupervisorPosition,
     cosupervisor_position .initial:n = {},
