@@ -117,31 +117,29 @@
     }%
 }
 
-% \FormLine[смещение]{значение}{пояснение}[выравнивание] собирает поле из двух
+% \FormLine{значение}{пояснение}[выравнивание] собирает поле из двух
 % наложенных боксов. Значение центрируется по умолчанию и задаёт высоту поля.
-% Положительное смещение сдвигает поле влево при правой привязке внешнего бокса.
 % Линия и пояснение под ней опущены на SpaceXS. При заданном значении весь
 % бокс линии скрывается с сохранением размеров, включая переносы в пояснении.
 % \endgraf завершает абзац внутри бокса, который читает \phantom.
-\NewDocumentCommand{\FormLine}{O{0mm} m m O{\centering}}{%
+\NewDocumentCommand{\FormLine}{m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
             \parbox[b]{\SignatureWidth}{%
-                #4%
-                \MetaText{\strut #2}%
+                #3%
+                \MetaText{\strut #1}%
             }%
         }%
         \raisebox{-\SpaceXS mm}{%
-            \ExpandArgs{o}\IfBlankTF{#2}{}{\phantom}%
+            \ExpandArgs{o}\IfBlankTF{#1}{}{\phantom}%
             {%
                 \parbox[t]{\SignatureWidth}{%
                     \centering
                     \SignatureRule\endgraf
-                    \CaptionText{#3}%
+                    \CaptionText{#2}%
                 }%
             }%
         }%
-        \hspace*{#1}%
     }%
 }
 
