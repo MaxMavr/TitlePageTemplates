@@ -48,6 +48,10 @@
 \NewDocumentCommand \supervisor { m } { \__mephi_set_person:Nn \SupervisorName {#1} }
 \NewDocumentCommand \udc        { m } { \__mephi_set_udc:Nn    \UDCNumber      {#1} }
 
+\NewDocumentCommand \institute  { m } { \__mephi_set_text:Nn \Institute  {#1} }
+\NewDocumentCommand \department { m } { \__mephi_set_text:Nn \Department {#1} }
+\NewDocumentCommand \program    { m } { \__mephi_set_text:Nn \Program    {#1} }
+\NewDocumentCommand \city       { m } { \__mephi_set_text:Nn \WorkCity   {#1} }
 \NewDocumentCommand \logo { m }
     { \__mephi_set_path:Nnn \TitleLogoPath {логотипа} {#1} }
 
@@ -146,3 +150,5 @@
 \cs_new_eq:NN \makeform \printform
 
 \ExplSyntaxOff
+
+\InputIfFileExists{profile.tex}{}{}
