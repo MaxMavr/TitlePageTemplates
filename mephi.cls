@@ -5,9 +5,15 @@
 
 \ExplSyntaxOn
 
+\input{assets/mephi-fields}
+
 \tl_new:N \g__mephi_template_tl
 \tl_new:N \g__mephi_rows_tl
 \tl_new:N \g__mephi_sources_tl
+\tl_new:N \l__mephi_work_tl
+\tl_new:N \l__mephi_report_tl
+\tl_new:N \l__mephi_deadline_tl
+\tl_new:N \l__mephi_completion_tl
 \int_new:N \g__mephi_section_int
 \int_new:N \g__mephi_row_int
 \bool_new:N \l__mephi_in_workplan_bool
@@ -22,7 +28,6 @@
     { Команда~#1~доступна~внутри~окружения~workplan. }
 \msg_new:nnn { mephi } { too-many-pages }
     { Задание~занимает~#1~стр.,~допустимо~не~более~2~стр. }
-
 \NewDocumentCommand \template { m }
 {
     \str_case:nnF {#1}
@@ -32,17 +37,22 @@
     }
     { \msg_fatal:nnn { mephi } { unknown-template } {#1} }
 }
-\NewDocumentCommand \worktype   { m } { \TitlePageData { type       = {#1} } }
-\NewDocumentCommand \topic      { m } { \TitlePageData { title      = {#1} } }
-\NewDocumentCommand \subtitle   { m } { \TitlePageData { subtitle   = {#1} } }
-\NewDocumentCommand \variant    { m } { \TitlePageData { variant    = {#1} } }
-\NewDocumentCommand \student    { m } { \TitlePageData { student    = {#1} } }
-\NewDocumentCommand \group      { m } { \TitlePageData { group      = {#1} } }
-\NewDocumentCommand \teacher    { m } { \TitlePageData { teacher    = {#1} } }
-\NewDocumentCommand \workyear   { m } { \TitlePageData { year       = {#1} } }
-\NewDocumentCommand \supervisor { m } { \TitlePageData { supervisor = {#1} } }
-\NewDocumentCommand \logo       { m } { \TitlePageData { logo       = {#1} } }
-\NewDocumentCommand \issuedate  { m } { \TaskData      { issue_date = {#1} } }
+\NewDocumentCommand \worktype   { m } { \__mephi_set_text:Nn   \WorkType       {#1} }
+\NewDocumentCommand \topic      { m } { \__mephi_set_text:Nn   \WorkTitle      {#1} }
+\NewDocumentCommand \subtitle   { m } { \__mephi_set_text:Nn   \WorkSubtitle   {#1} }
+\NewDocumentCommand \variant    { m } { \TitlePageData { variant = {#1} } }
+\NewDocumentCommand \student    { m } { \__mephi_set_person:Nn \StudentName    {#1} }
+\NewDocumentCommand \group      { m } { \__mephi_set_group:Nn  \StudentGroup   {#1} }
+\NewDocumentCommand \teacher    { m } { \__mephi_set_person:Nn \TeacherName    {#1} }
+\NewDocumentCommand \workyear   { m } { \__mephi_set_year:Nn   \WorkYear       {#1} }
+\NewDocumentCommand \supervisor { m } { \__mephi_set_person:Nn \SupervisorName {#1} }
+\NewDocumentCommand \udc        { m } { \__mephi_set_udc:Nn    \UDCNumber      {#1} }
+
+\NewDocumentCommand \logo { m }
+    { \__mephi_set_path:Nnn \TitleLogoPath {логотипа} {#1} }
+
+\NewDocumentCommand \issuedate { m }
+    { \__mephi_set_date:Nnn \TaskIssueDate {Задание~выдано} {#1} }
 
 \cs_new_protected:Npn \__mephi_require_assignment:n #1
 {
@@ -67,6 +77,7 @@
 \NewDocumentCommand \worksection { m }
 {
     \__mephi_require_workplan:N \worksection
+    \__mephi_set_text:Nn \l__mephi_work_tl {#1}
     % Если план начался с отдельных работ, нумерация разделов продолжает их.
     \int_compare:nNnT { \g__mephi_section_int } = {0}
         { \int_gset_eq:NN \g__mephi_section_int \g__mephi_row_int }
@@ -75,7 +86,7 @@
     \tl_gput_right:Ne \g__mephi_rows_tl
     {
         \exp_not:N \TaskGroup { \int_use:N \g__mephi_section_int . }
-        { \exp_not:n { \textbf{#1} } }
+        { \exp_not:N \textbf { \exp_not:V \l__mephi_work_tl } }
     }
     \ignorespaces
 }
@@ -83,6 +94,10 @@
 \NewDocumentCommand \work { +m +m m O{} }
 {
     \__mephi_require_workplan:N \work
+    \__mephi_set_text:Nn \l__mephi_work_tl {#1}
+    \__mephi_set_text:Nn \l__mephi_report_tl {#2}
+    \__mephi_set_date:Nnn \l__mephi_deadline_tl {Срок} {#3}
+    \__mephi_set_date:Nnn \l__mephi_completion_tl {Дата~выполнения} {#4}
     \int_gincr:N \g__mephi_row_int
     \tl_gput_right:Ne \g__mephi_rows_tl
     {
@@ -92,10 +107,10 @@
                 { \int_use:N \g__mephi_section_int . }
             \int_use:N \g__mephi_row_int .
         }
-        { \exp_not:n {#1} }
-        { \exp_not:n {#2} }
-        { \exp_not:n {#3} }
-        { \exp_not:n {#4} }
+        { \exp_not:V \l__mephi_work_tl }
+        { \exp_not:V \l__mephi_report_tl }
+        { \exp_not:V \l__mephi_deadline_tl }
+        { \exp_not:V \l__mephi_completion_tl }
     }
     \ignorespaces
 }
@@ -104,7 +119,8 @@
 \NewDocumentEnvironment { sources } { +b }
 {
     \__mephi_require_assignment:n {sources}
-    \tl_if_blank:nF {#1} { \tl_gput_right:Nn \g__mephi_sources_tl {#1} }
+    \__mephi_set_text:Nn \l__mephi_work_tl {#1}
+    \tl_gput_right:NV \g__mephi_sources_tl \l__mephi_work_tl
 }
 { \ignorespacesafterend }
 
