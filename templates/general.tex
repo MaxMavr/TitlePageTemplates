@@ -1,64 +1,64 @@
 \begin{titlepage}%
-\begin{TitleContent}%
+\begin{TitlePageContent}%
     \centering%
 %
-    \MetaTextCaps{\Ministry}%
+    \FormUppercaseText{\Ministry}%
     \GapS%
-    \MetaText{\Institution}%
+    \FormText{\Institution}%
     \GapS%
-    \MetaTextBold{\University}%
+    \FormBoldText{\University}%
     \GapL%
 %
-    \OneTwoColumns{%
+    \TitleHeaderColumns{%
         \TitleLogo%
     }{%
         \raggedright%
-        \MetaTextCaps{\Institute}%
+        \FormUppercaseText{\Institute}%
         \GapS%
-        \MetaTextBold{\Department}%
+        \FormBoldText{\Department}%
         \GapS%
-        \MetaText{\Program}%
+        \FormText{\Program}%
     }%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapXL%
 %
-    \MetaTextCaps[\TypeFont]{\WorkType}%
+    \FormUppercaseText[\HeadingFont]{\WorkType}%
     \GapS%
 %
-    \TitleText{\WorkTitle}%
+    \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \MetaText{\WorkSubtitleAndVariant}%
+    \FormText{\TitleSubtitleAndVariant}%
 %
     \GapXL%
-    \Divider%
+    \TitleDivider%
     \GapXXL%
 %
     \begin{FormTable}%
         \FormRow%
-            {\FormLabel{Группа}}%
-            {\FormField{\StudentGroup}{номер}[\raggedright]}%
+            {\FormFieldLabel{Группа}}%
+            {\FormLineField{\StudentGroup}{номер}[\raggedright]}%
             {}%
 %
         \FormRow%
-            {\FormLabel{Студент}}%
-            {\FormField{\StudentName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Преподаватель}}%
-            {\FormField{\TeacherName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Преподаватель}}%
+            {\FormLineField{\TeacherName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Оценка}}%
-            {\FormField{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Оценка}}%
+            {\FormLineField{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
-\end{TitleContent}%
+\end{TitlePageContent}%
 
-\TitleFooter[\SpaceL]{\WorkCityAndYear}%
+\TitleFooter[\SpaceL]{\TitleCityAndYear}%
 
 \end{titlepage}%

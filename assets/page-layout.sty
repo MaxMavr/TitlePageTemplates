@@ -1,11 +1,11 @@
-% Общий стиль титульных листов и заданий для XeLaTeX.
-\usepackage{geometry}
-\usepackage{fontspec}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{eso-pic}
-\usepackage{array}
-\usepackage{longtable}
+% Геометрия листа, общая типографика, шапка и размещение блоков титула.
+\ProvidesPackage{assets/page-layout}[2026/12/16 MEPhI page layout]
+
+\RequirePackage{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{eso-pic}
 
 % Liberation Serif служит метрически совместимой заменой Times New Roman.
 \IfFontExistsTF{Times New Roman}
@@ -71,50 +71,53 @@
 \newcommand{\CompactColumnGap}{\SpaceL}
 \newcommand{\CompactColumnWidth}{\fpeval{(\TwoColumnWidth-2*\CompactColumnGap)/3}}
 
-\input{assets/guides}
-
 % --- Типографика ---
-% Каждый стиль задаёт кегль и межстрочный шаг в пунктах. BodyFont используется
-% в шапке и полях формы, TaskTableFont — в таблице задания, TypeFont —
-% для вида работы, TitleFont — для темы, CaptionFont — для пояснений под линиями.
+% Кегль и межстрочный шаг для обычного текста, заголовков, темы и подписей.
 \newcommand{\BodyBaselineSkip}{14pt}
 \newcommand{\BodyFont}{\fontsize{12}{\BodyBaselineSkip}\selectfont}
-\newcommand{\TaskTableFont}{\fontsize{10}{12}\selectfont}
-\newcommand{\TypeFont}{\fontsize{16}{18}\selectfont}
+\newcommand{\HeadingFont}{\fontsize{16}{18}\selectfont}
 \newcommand{\CaptionFont}{\fontsize{8}{9}\selectfont}
-\newcommand{\TitleFont}{\fontsize{24}{23}\selectfont}
+\newcommand{\WorkTitleFont}{\fontsize{24}{23}\selectfont}
 
 % --- Текстовые стили ---
-% Команды MetaText завершают абзац внутри группы, чтобы целиком применить
+% FormText завершает абзац внутри группы, чтобы целиком применить
 % к нему кегль и межстрочный шаг. В квадратных скобках можно выбрать шрифт.
 % Стойка \strut в CaptionText задаёт минимальную высоту и глубину строки.
-\newcommand{\MetaText}[2][\BodyFont]{{#1#2\par}}
-\newcommand{\MetaTextBold}[2][\BodyFont]{\MetaText[#1]{\bfseries #2}}
-\newcommand{\MetaTextCaps}[2][\BodyFont]{\MetaText[#1]{\MakeUppercase{#2}}}
-\newcommand{\TitleText}[1]{{\TitleFont\bfseries #1\par}}
+\newcommand{\FormText}[2][\BodyFont]{{#1#2\par}}
+\newcommand{\FormBoldText}[2][\BodyFont]{\FormText[#1]{\bfseries #2}}
+\newcommand{\FormUppercaseText}[2][\BodyFont]{\FormText[#1]{\MakeUppercase{#2}}}
+\newcommand{\WorkTitleText}[1]{{\WorkTitleFont\bfseries #1\par}}
 \newcommand{\CaptionText}[1]{{\CaptionFont\strut #1\par}}
 
-% --- Графические элементы ---
-% Divider разделяет блоки титула на всю ширину блока. SignatureRule
-% рисует линию на ширину ячейки, совмещая её середину с базовой линией.
-\newcommand{\DividerWeight}{0.9pt}
-\newcommand{\TaskGroupRuleWeight}{0.6pt}
-\newcommand{\SignatureWidth}{\linewidth}
-\newcommand{\SignatureWeight}{0.3pt}
-
-\newcommand{\Divider}{\hrule height \DividerWeight\relax}
-\newcommand{\SignatureRule}{%
-    \rule[\dimexpr-\SignatureWeight/2\relax]{\linewidth}{\SignatureWeight}%
+% --- Подзаголовок и нижняя строка титула ---
+\ExplSyntaxOn
+% Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
+% если заполнены оба поля. Заполненное одиночное поле выводится без переноса.
+\NewDocumentCommand{\TitleSubtitleAndVariant}{}
+{
+    \WorkSubtitle
+    \tl_if_empty:NF \WorkVariant
+    {
+        \tl_if_empty:NF \WorkSubtitle { \\ }
+        Вариант\nobreakspace №\,\WorkVariant
+    }
 }
 
-\input{assets/forms}
+% Если указаны и город, и год, между ними ставится запятая.
+\NewDocumentCommand{\TitleCityAndYear}{}
+{
+    \WorkCity
+    \tl_if_empty:NF \WorkYear
+    {
+        \tl_if_empty:NF \WorkCity { ,~ }
+        \WorkYear
+    }
+}
+\ExplSyntaxOff
 
-% --- Списки в заданиях ---
-% Эти команды вызываются внутри списка, до первого пункта.
-\makeatletter
-\newcommand{\KeepListWithHeading}{\@beginparpenalty\@M}
-\newcommand{\KeepListWithFollowingBlock}{\@endparpenalty\@M}
-\makeatother
+% Линия между блоками титула.
+\newcommand{\TitleDividerThickness}{0.9pt}
+\newcommand{\TitleDivider}{\hrule height \TitleDividerThickness\relax}
 
 % --- Оптические компенсации ---
 % RaisedQuotes подравнивает кавычки к прописным буквам. HangingQuotes выносит
@@ -129,17 +132,17 @@
 \newcommand{\RaisedGroupEnDash}{\raisebox{0.69pt}[\height][\depth]{\kern0.09em --}}
 
 % --- Блок на одну и две колонки ---
-% \OneTwoColumns[позиция]{левый блок}{правый блок} ставит рядом блоки на одну
+% \TitleHeaderColumns[позиция]{левый блок}{правый блок} ставит рядом блоки на одну
 % и две колонки. Опция c, t или b задаёт вертикальную привязку обоих блоков.
 % Правый блок собирается первым, чтобы логотип мог использовать его высоту.
-\newsavebox{\TwoColumnRightBox}
-\NewDocumentCommand{\OneTwoColumns}{O{c} +m +m}{%
+\newsavebox{\TitleHeaderRightBox}
+\NewDocumentCommand{\TitleHeaderColumns}{O{c} +m +m}{%
     \begingroup
-        \sbox{\TwoColumnRightBox}{\parbox[#1]{\TwoColumnWidth mm}{#3}}%
+        \sbox{\TitleHeaderRightBox}{\parbox[#1]{\TwoColumnWidth mm}{#3}}%
         \noindent
         \parbox[#1]{\ColumnWidth mm}{#2}%
         \hfill%
-        \usebox{\TwoColumnRightBox}%
+        \usebox{\TitleHeaderRightBox}%
         \par
     \endgroup
 }
@@ -155,7 +158,7 @@
                 \IfFileExists{\TitleLogoPath}{%
                     \includegraphics[%
                         width=\linewidth,%
-                        height=\dimexpr\ht\TwoColumnRightBox+\dp\TwoColumnRightBox+\SpaceM mm*2\relax,%
+                        height=\dimexpr\ht\TitleHeaderRightBox+\dp\TitleHeaderRightBox+\SpaceM mm*2\relax,%
                         keepaspectratio%
                     ]{\TitleLogoPath}%
                 }{%
@@ -180,7 +183,7 @@
 % --- Размещение на странице ---
 % Одностраничный слой использует миллиметры от верхнего левого угла листа.
 \makeatletter
-\newcommand{\titlepage@overlay}[1]{%
+\newcommand{\mephi@placeonpage}[1]{%
     \AddToShipoutPictureFG*{%
         \AtPageUpperLeft{%
             \setlength{\unitlength}{1mm}%
@@ -192,18 +195,18 @@
 
 % Координаты ограничивают содержимое сверху и оставляют место для нижней строки.
 % \null создаёт страницу для вывода содержимого.
-\newsavebox{\TitleContentBox}
-\NewDocumentEnvironment{TitleContent}{O{\TopY} O{\BottomY+\SpaceL+\SpaceM} +b}{%
-    \titlepage@overlay{%
+\newsavebox{\TitlePageContentBox}
+\NewDocumentEnvironment{TitlePageContent}{O{\TopY} O{\BottomY+\SpaceL+\SpaceM} +b}{%
+    \mephi@placeonpage{%
         \DrawTitleGuides%
-        \sbox{\TitleContentBox}{\parbox[t]{\ContentWidth mm}{#3}}%
-        \ifdim\dimexpr\ht\TitleContentBox+\dp\TitleContentBox\relax>\fpeval{#1-(#2)}mm\relax
-            \PackageWarningNoLine{titlepage}{Текст не помещается на странице. Сократите длинные поля}%
+        \sbox{\TitlePageContentBox}{\parbox[t]{\ContentWidth mm}{#3}}%
+        \ifdim\dimexpr\ht\TitlePageContentBox+\dp\TitlePageContentBox\relax>\fpeval{#1-(#2)}mm\relax
+            \PackageWarningNoLine{mephi}{Текст не помещается на странице. Сократите длинные поля}%
         \fi
         \put(\CenterX,#1){%
             \makebox[0pt]{%
                 \raisebox{-\height}{%
-                    \usebox{\TitleContentBox}%
+                    \usebox{\TitlePageContentBox}%
                 }%
             }%
         }%
@@ -216,14 +219,14 @@
 \NewDocumentEnvironment{SectionTitlePage}{+b}{%
     \clearpage
     \thispagestyle{empty}%
-    \begin{TitleContent}[\SectionTopY][\BottomY]%
+    \begin{TitlePageContent}[\SectionTopY][\BottomY]%
         \centering%
-        \Divider%
+        \TitleDivider%
         \GapXL%
         #1%
         \GapXL%
-        \Divider%
-    \end{TitleContent}%
+        \TitleDivider%
+    \end{TitlePageContent}%
     \clearpage
 }{}
 
@@ -231,14 +234,10 @@
 % от содержимого титула. Положительное смещение в миллиметрах поднимает
 % её над BottomY.
 \newcommand{\TitleFooter}[2][0]{%
-    \titlepage@overlay{%
+    \mephi@placeonpage{%
         \put(\CenterX,\fpeval{\BottomY+#1}){%
             \makebox[0pt]{#2}%
         }%
     }%
 }
 \makeatother
-
-\input{assets/title-data}
-
-\input{data/mephi}

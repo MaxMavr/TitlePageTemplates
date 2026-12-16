@@ -2,38 +2,38 @@
 {%
     \centering%
 %
-    \MetaTextCaps{\Ministry}%
+    \FormUppercaseText{\Ministry}%
     \GapS%
-    \MetaText{\Institution}%
+    \FormText{\Institution}%
     \GapS%
-    \MetaTextBold{\University}%
+    \FormBoldText{\University}%
     \GapL%
 %
-    \OneTwoColumns{%
+    \TitleHeaderColumns{%
         \TitleLogo%
     }{%
         \raggedright%
-        \MetaTextCaps{\Institute}%
+        \FormUppercaseText{\Institute}%
         \GapS%
-        \MetaTextBold{\Department}%
+        \FormBoldText{\Department}%
         \GapS%
-        \MetaText{\Program}%
+        \FormText{\Program}%
     }%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapXL%
 %
-    \MetaTextCaps[\TypeFont]{Задание}%
+    \FormUppercaseText[\HeadingFont]{Задание}%
     \GapS%
 %
-    \TitleText{\WorkTitle}%
+    \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \MetaText{на~выпускную квалификационную работу}%
+    \FormText{на~выпускную квалификационную работу}%
 %
     \GapXL%
-    \Divider%
+    \TitleDivider%
 }%
 \nopagebreak%
 \GapXL%
@@ -47,14 +47,14 @@
 
 \begin{FormTable}%
     \FormRow%
-        {\FormLabel{\MakeUppercase{Утверждаю}}}%
-        {\FormField{\TaskApprovalDate}{число, месяц, год}[\raggedright]}%
+        {\FormFieldLabel{\MakeUppercase{Утверждаю}}}%
+        {\FormLineField{\TaskApprovalDate}{число, месяц, год}[\raggedright]}%
         {}%
     \VkrTaskBodyRowSpacing%
     \FormRow%
-        {\FormLabel{Заведующий кафедрой}}%
-        {\FormField{\TaskDepartmentHeadName}{ФИО}[\raggedright]}%
-        {\FormField{}{подпись}}%
+        {\FormFieldLabel{Заведующий кафедрой}}%
+        {\FormLineField{\TaskDepartmentHeadName}{ФИО}[\raggedright]}%
+        {\FormLineField{}{подпись}}%
 \end{FormTable}%
 %
 \GapM%
@@ -62,23 +62,23 @@
 %
 \begin{FormTable}%
     \FormRow%
-        {\FormLabel{Группа}}%
-        {\FormField{\StudentGroup}{группа}[\raggedright]}%
+        {\FormFieldLabel{Группа}}%
+        {\FormLineField{\StudentGroup}{группа}[\raggedright]}%
         {}%
 %
     \FormRow%
-        {\FormLabel{Студент}}%
-        {\FormField{\StudentName}{ФИО}[\raggedright]}%
-        {\FormField{}{подпись}}%
+        {\FormFieldLabel{Студент}}%
+        {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+        {\FormLineField{}{подпись}}%
 %
     \FormRow%
-        {\FormLabel{Срок сдачи работы}}%
-        {\FormField{\TaskDueDate}{число, месяц, год}[\raggedright]}%
+        {\FormFieldLabel{Срок сдачи работы}}%
+        {\FormLineField{\TaskDueDate}{число, месяц, год}[\raggedright]}%
         {}%
 %
-    \FormRowSpan{2-3}%
-        {\FormLabel{Место выполнения}}%
-        {\FormField{\TaskWorkplace}{организация}[\raggedright]}%
+    \FormSpanningRow{2-3}%
+        {\FormFieldLabel{Место выполнения}}%
+        {\FormLineField{\TaskWorkplace}{организация}[\raggedright]}%
 \end{FormTable}%
 %
 \GapM%
@@ -86,33 +86,33 @@
 %
 \begin{FormTable}%
     \FormRow%
-        {\FormLabel{Руководитель}}%
-        {\FormField{\SupervisorName}{ФИО}[\raggedright]}%
-        {\FormField{}{подпись}}%
+        {\FormFieldLabel{Руководитель}}%
+        {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
+        {\FormLineField{}{подпись}}%
     \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
-        {\FormField{\TaskSupervisorPosition}{учёная степень, должность}[\raggedright]}%
+        {\FormLineField{\TaskSupervisorPosition}{учёная степень, должность}[\raggedright]}%
         {}%
 %
     \FormRow%
-        {\FormLabel{Соруководитель}}%
-        {\FormField{\TaskCosupervisorName}{ФИО}[\raggedright]}%
-        {\FormField{}{подпись}}%
+        {\FormFieldLabel{Соруководитель}}%
+        {\FormLineField{\TaskCosupervisorName}{ФИО}[\raggedright]}%
+        {\FormLineField{}{подпись}}%
     \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
-        {\FormField{\TaskCosupervisorPosition}{учёная степень, должность}[\raggedright]}%
+        {\FormLineField{\TaskCosupervisorPosition}{учёная степень, должность}[\raggedright]}%
         {}%
 %
     \FormRow%
-        {\FormLabel{Консультант}}%
-        {\FormField{\ConsultantName}{ФИО}[\raggedright]}%
-        {\FormField{}{подпись}}%
+        {\FormFieldLabel{Консультант}}%
+        {\FormLineField{\ConsultantName}{ФИО}[\raggedright]}%
+        {\FormLineField{}{подпись}}%
     \VkrTaskBodyRowSpacing%
     \FormRow%
         {}%
-        {\FormField{\TaskConsultantPosition}{учёная степень, должность}[\raggedright]}%
+        {\FormLineField{\TaskConsultantPosition}{учёная степень, должность}[\raggedright]}%
         {}%
 \end{FormTable}%
 
@@ -121,29 +121,29 @@
 {%
     \raggedright%
 %
-    \MetaTextBold{1. Аналитическая часть}%
-    \MetaText{\TaskAnalytical}%
+    \FormBoldText{1. Аналитическая часть}%
+    \FormText{\TaskAnalyticalSection}%
     \GapM%
 %
-    \MetaTextBold{2. Теоретическая часть}%
-    \MetaText{\TaskTheoretical}%
+    \FormBoldText{2. Теоретическая часть}%
+    \FormText{\TaskTheoreticalSection}%
     \GapM%
 %
-    \MetaTextBold{3. Технологическая часть}%
-    \MetaTextBold{3.1. Технологии проектирования и реализации}%
-    \MetaText{\TaskTechnologies}%
+    \FormBoldText{3. Технологическая часть}%
+    \FormBoldText{3.1. Технологии проектирования и реализации}%
+    \FormText{\TaskTechnologies}%
     \GapS%
 %
-    \MetaTextBold{3.2. Инструментальные средства проектирования и реализации}%
-    \MetaText{\TaskTools}%
+    \FormBoldText{3.2. Инструментальные средства проектирования и реализации}%
+    \FormText{\TaskTools}%
     \GapM%
 %
-    \MetaTextBold{4. Практическая часть}%
-    \MetaText{\TaskImplementation}%
+    \FormBoldText{4. Практическая часть}%
+    \FormText{\TaskPracticalSection}%
     \GapM%
 %
-    \MetaTextBold{5. Апробация результатов}%
-    \MetaText{\TaskValidation}%
+    \FormBoldText{5. Апробация результатов}%
+    \FormText{\TaskValidationSection}%
 }%
 \GapXL%
 
@@ -151,19 +151,19 @@
 \begin{minipage}{\linewidth}%
     \begin{FormTable}%
         \FormRow%
-            {\FormLabel{Задание выдано}}%
-            {\FormField{\TaskIssueDate}{число, месяц, год}[\raggedright]}%
+            {\FormFieldLabel{Задание выдано}}%
+            {\FormLineField{\TaskIssueDate}{число, месяц, год}[\raggedright]}%
             {}%
 %
         \FormRow%
-            {\FormLabel{Руководитель}}%
-            {\FormField{\SupervisorName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Руководитель}}%
+            {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Студент}}%
-            {\FormField{\StudentName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
 \end{minipage}%
 \par%

@@ -2,57 +2,57 @@
 {%
     \centering%
 %
-    \MetaTextCaps{\Ministry}%
+    \FormUppercaseText{\Ministry}%
     \GapS%
-    \MetaText{\Institution}%
+    \FormText{\Institution}%
     \GapS%
-    \MetaTextBold{\University}%
+    \FormBoldText{\University}%
     \GapL%
 %
-    \OneTwoColumns{%
+    \TitleHeaderColumns{%
         \TitleLogo%
     }{%
         \raggedright%
-        \MetaTextCaps{\Institute}%
+        \FormUppercaseText{\Institute}%
         \GapS%
-        \MetaTextBold{\Department}%
+        \FormBoldText{\Department}%
         \GapS%
-        \MetaText{\Program}%
+        \FormText{\Program}%
     }%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapL%
 %
-    \MetaTextCaps[\TypeFont]{Задание}%
+    \FormUppercaseText[\HeadingFont]{Задание}%
     \GapS%
 %
-    \TitleText{\WorkTitle}%
+    \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \MetaText{на~производственную практику}%
+    \FormText{на~производственную практику}%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapXL%
 %
     \begin{FormTable}%
         \FormRow%
-            {\FormLabel{Группа}}%
-            {\FormField{\StudentGroup}{группа}[\raggedright]}%
+            {\FormFieldLabel{Группа}}%
+            {\FormLineField{\StudentGroup}{группа}[\raggedright]}%
             {}%
 %
         \FormRow%
-            {\FormLabel{Студент}}%
-            {\FormField{\StudentName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
 }%
 \nopagebreak%
 \GapXL%
 
-\begin{TaskWorkTable}%
-    \TaskTableHeavyRule
+\begin{WorkPlanTable}%
+    \WorkPlanHeavyRule
     \textbf{№} &
     \textbf{Содержание работы} &
     \textbf{Отчётность} &
@@ -62,24 +62,24 @@
     \hline
     \endhead
     \noalign{\kern-\arrayrulewidth}%
-    \TaskTableHeavyRule
+    \WorkPlanHeavyRule
     \endlastfoot
-    \TaskRows
-\end{TaskWorkTable}%
+    \WorkPlanRows
+\end{WorkPlanTable}%
 \GapL%
 
 {%
     \centering%
-    \MetaTextBold[\TypeFont]{Литература}%
+    \FormBoldText[\HeadingFont]{Литература}%
 }%
 \nopagebreak%
-\ExpandArgs{o}\IfBlankF{\TaskLiterature}{%
+\ExpandArgs{o}\IfBlankF{\WorkPlanSources}{%
     \begin{enumerate}%
         \KeepListWithHeading%
         \KeepListWithFollowingBlock%
         \setlength{\itemsep}{0pt}%
         \setlength{\parsep}{0pt}%
-        \TaskLiterature%
+        \WorkPlanSources%
     \end{enumerate}%
 }%
 \nopagebreak%
@@ -90,19 +90,19 @@
 \begin{minipage}{\linewidth}%
     \begin{FormTable}%
         \FormRow%
-            {\FormLabel{Задание выдано}}%
-            {\FormField{\TaskIssueDate}{число, месяц, год}[\raggedright]}%
+            {\FormFieldLabel{Задание выдано}}%
+            {\FormLineField{\TaskIssueDate}{число, месяц, год}[\raggedright]}%
             {}%
 %
         \FormRow%
-            {\FormLabel{Руководитель}}%
-            {\FormField{\SupervisorName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Руководитель}}%
+            {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Студент}}%
-            {\FormField{\StudentName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
 \end{minipage}%
 \par%

@@ -1,27 +1,21 @@
-\seq_new:N \l__mephi_date_parts_seq
-\int_new:N \l__mephi_day_int
-\int_new:N \l__mephi_month_int
-\int_new:N \l__mephi_year_int
-\int_new:N \l__mephi_month_days_int
-\clist_const:Nn \c__mephi_months_clist
-{
-    января, февраля, марта, апреля, мая, июня,
-    июля, августа, сентября, октября, ноября, декабря
-}
+% Обработчики полей: нормализация, проверка и запись значения.
+\ProvidesPackage{assets/field-handlers}[2026/12/16 MEPhI field handlers]
+
+\ExplSyntaxOn
 
 \msg_new:nnn { mephi } { field-warning } {#1}
 
-\cs_new_protected:Npn \__mephi_warning:n #1
+\cs_new_protected:Npn \__mephi_field_warning:n #1
     { \msg_warning:nne { mephi } { field-warning } {#1} }
 
-% Общее сохранение значения с удалением пробелов по краям.
-\cs_new_protected:Npn \__mephi_set_value:Nn #1#2
+% Сохраняем значение, удаляя только пробелы по краям.
+\cs_new_protected:Npn \__mephi_store_trimmed:Nn #1#2
     { \tl_set:Ne #1 { \tl_trim_spaces:n {#2} } }
 
 % Текст. Ставит неразрывные пробелы после коротких слов.
 \cs_new_protected:Npn \__mephi_set_text:Nn #1#2
 {
-    \__mephi_set_value:Nn #1 {#2}
+    \__mephi_store_trimmed:Nn #1 {#2}
     % Второй проход обрабатывает соседние короткие слова, например «а в отчёте».
     \prg_replicate:nn {2}
     {
@@ -48,9 +42,9 @@
 }
 
 % ФИО. Связывает фамилию и два инициала неразрывными пробелами.
-\cs_new_protected:Npn \__mephi_set_person:Nn #1#2
+\cs_new_protected:Npn \__mephi_set_person_name:Nn #1#2
 {
-    \__mephi_set_value:Nn #1 {#2}
+    \__mephi_store_trimmed:Nn #1 {#2}
     \regex_replace_once:nnN
         { \A (.+?) [\s\x{00A0}\x{2009}\x{202F}]+ ([А-ЯЁA-Z]) \.
           [\s\x{00A0}\x{2009}\x{202F}]* ([А-ЯЁA-Z]) \. \Z }
@@ -60,7 +54,7 @@
 % Группа. Приводит дефис или короткое тире между цифрами к тире макета.
 \cs_new_protected:Npn \__mephi_set_group:Nn #1#2
 {
-    \__mephi_set_value:Nn #1 {#2}
+    \__mephi_store_trimmed:Nn #1 {#2}
     \regex_replace_all:nnN
         { ([0-9]) [\s\x{00A0}\x{2009}\x{202F}]* (?: -- | – | - )
           [\s\x{00A0}\x{2009}\x{202F}]* ([0-9]) }
@@ -68,40 +62,51 @@
 }
 
 % Общая проверка по образцу для года, номера варианта и УДК.
-\cs_new_protected:Npn \__mephi_set_validated:Nnnnn #1#2#3#4#5
+\cs_new_protected:Npn \__mephi_set_checked_value:Nnnnn #1#2#3#4#5
 {
-    \__mephi_set_value:Nn #1 {#2}
+    \__mephi_store_trimmed:Nn #1 {#2}
     \tl_if_empty:NF #1
     {
         \exp_args:NnV \regex_match:nnF {#3} #1
-            { \__mephi_warning:n { Проверьте~значение~поля~«#4».~#5 } }
+            { \__mephi_field_warning:n { Проверьте~значение~поля~«#4».~#5 } }
     }
 }
 
 % Год. Проверяет четыре цифры без ведущего нуля.
 \cs_new_protected:Npn \__mephi_set_year:Nn #1#2
 {
-    \__mephi_set_validated:Nnnnn #1 {#2} { \A [1-9][0-9]{3} \Z }
+    \__mephi_set_checked_value:Nnnnn #1 {#2} { \A [1-9][0-9]{3} \Z }
         {Год} {Введите~четыре~цифры~без~ведущего~нуля,~например~2027.}
 }
 
 % Вариант. Проверяет, что указан положительный номер без ведущих нулей.
 \cs_new_protected:Npn \__mephi_set_variant:Nn #1#2
 {
-    \__mephi_set_validated:Nnnnn #1 {#2} { \A [1-9][0-9]* \Z }
+    \__mephi_set_checked_value:Nnnnn #1 {#2} { \A [1-9][0-9]* \Z }
         {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
 }
 
 % УДК. Проверяет структуру индекса и допустимые символы.
 \cs_new_protected:Npn \__mephi_set_udc:Nn #1#2
 {
-    \__mephi_set_validated:Nnnnn #1 {#2}
+    \__mephi_set_checked_value:Nnnnn #1 {#2}
         {
             \A [\[ ( = " \-]* [0-9]
             (?: [0-9 A-Z a-z А-Я а-я Ёё . + / : \[ \] ( ) = " * ' \- \s]*
                 [0-9 A-Z a-z А-Я а-я Ёё \] ) "] )? \Z
         }
         {УДК} {Пример~индекса~—~519.2:004.9.}
+}
+
+\seq_new:N \l__mephi_date_parts_seq
+\int_new:N \l__mephi_day_int
+\int_new:N \l__mephi_month_int
+\int_new:N \l__mephi_year_int
+\int_new:N \l__mephi_month_days_int
+\clist_const:Nn \c__mephi_months_clist
+{
+    января, февраля, марта, апреля, мая, июня,
+    июля, августа, сентября, октября, ноября, декабря
 }
 
 \cs_new:Npn \__mephi_february_days:
@@ -121,7 +126,7 @@
 % Пустые значения и даты в другом формате сохраняются при выводе.
 \cs_new_protected:Npn \__mephi_set_date:Nnn #1#2#3
 {
-    \__mephi_set_value:Nn #1 {#3}
+    \__mephi_store_trimmed:Nn #1 {#3}
     \tl_if_empty:NF #1
     {
         \exp_args:NnV \regex_extract_once:nnNT
@@ -157,7 +162,7 @@
                     \seq_item:Nn \l__mephi_date_parts_seq {4}
                 }
             }
-            { \__mephi_warning:n { «#2»~—~дата~«\tl_to_str:V #1»~не~существует. } }
+            { \__mephi_field_warning:n { «#2»~—~дата~«\tl_to_str:V #1»~не~существует. } }
         }
     }
 }
@@ -165,10 +170,12 @@
 % Путь к файлу. Предупреждает, если указанный файл отсутствует.
 \cs_new_protected:Npn \__mephi_set_path:Nnn #1#2#3
 {
-    \__mephi_set_value:Nn #1 {#3}
+    \__mephi_store_trimmed:Nn #1 {#3}
     \tl_if_empty:NF #1
     {
         \file_if_exist:VF #1
-            { \__mephi_warning:n { Файл~#2~«\tl_to_str:V #1»~не~найден. } }
+            { \__mephi_field_warning:n { Файл~#2~«\tl_to_str:V #1»~не~найден. } }
     }
 }
+
+\ExplSyntaxOff

@@ -1,11 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{mephi}[2026/12/16 MEPhI title pages and assignments]
 \LoadClass[12pt,a4paper]{article}
-\input{assets/style}
+\input{assets/form-data.def}
+\RequirePackage{assets/page-layout}
+\input{assets/guides}
+\RequirePackage{assets/form-layout}
+\RequirePackage{assets/field-handlers}
+\input{data/mephi}
 
 \ExplSyntaxOn
-
-\input{assets/mephi-fields}
 
 \tl_new:N \g__mephi_template_tl
 \tl_new:N \g__mephi_template_kind_tl
@@ -61,18 +64,19 @@
         { \msg_fatal:nnn { mephi } { unknown-template } {#1} }
 }
 
-\NewDocumentCommand \worktype   { m } { \__mephi_set_text:Nn   \WorkType       {#1} }
-\NewDocumentCommand \sectionlabel { m } { \__mephi_set_text:Nn \WorkType       {#1} }
-\NewDocumentCommand \topic      { m } { \__mephi_set_text:Nn   \WorkTitle      {#1} }
-\NewDocumentCommand \subtitle   { m } { \__mephi_set_text:Nn   \WorkSubtitle   {#1} }
-\NewDocumentCommand \variant    { m } { \__mephi_set_variant:Nn \Variant     {#1} }
-\NewDocumentCommand \student    { m } { \__mephi_set_person:Nn \StudentName    {#1} }
-\NewDocumentCommand \group      { m } { \__mephi_set_group:Nn  \StudentGroup   {#1} }
-\NewDocumentCommand \teacher    { m } { \__mephi_set_person:Nn \TeacherName    {#1} }
-\NewDocumentCommand \workyear   { m } { \__mephi_set_year:Nn   \WorkYear       {#1} }
-\NewDocumentCommand \supervisor { m } { \__mephi_set_person:Nn \SupervisorName {#1} }
-\NewDocumentCommand \consultant { m } { \__mephi_set_person:Nn \ConsultantName {#1} }
-\NewDocumentCommand \udc        { m } { \__mephi_set_udc:Nn    \UDCNumber      {#1} }
+% Команды для заполнения бланка и профиля.
+\NewDocumentCommand \worktype     { m } { \__mephi_set_text:Nn        \WorkType       {#1} }
+\NewDocumentCommand \sectionlabel { m } { \__mephi_set_text:Nn        \WorkType       {#1} }
+\NewDocumentCommand \topic        { m } { \__mephi_set_text:Nn        \WorkTitle      {#1} }
+\NewDocumentCommand \subtitle     { m } { \__mephi_set_text:Nn        \WorkSubtitle   {#1} }
+\NewDocumentCommand \variant      { m } { \__mephi_set_variant:Nn     \WorkVariant    {#1} }
+\NewDocumentCommand \student      { m } { \__mephi_set_person_name:Nn \StudentName    {#1} }
+\NewDocumentCommand \group        { m } { \__mephi_set_group:Nn       \StudentGroup   {#1} }
+\NewDocumentCommand \teacher      { m } { \__mephi_set_person_name:Nn \TeacherName    {#1} }
+\NewDocumentCommand \workyear     { m } { \__mephi_set_year:Nn        \WorkYear       {#1} }
+\NewDocumentCommand \supervisor   { m } { \__mephi_set_person_name:Nn \SupervisorName {#1} }
+\NewDocumentCommand \consultant   { m } { \__mephi_set_person_name:Nn \ConsultantName {#1} }
+\NewDocumentCommand \udc          { m } { \__mephi_set_udc:Nn         \WorkUDC        {#1} }
 
 \NewDocumentCommand \institute  { m } { \__mephi_set_text:Nn \Institute  {#1} }
 \NewDocumentCommand \department { m } { \__mephi_set_text:Nn \Department {#1} }
@@ -91,9 +95,9 @@
 \NewDocumentCommand \workplace { m }
     { \__mephi_set_text:Nn \TaskWorkplace {#1} }
 \NewDocumentCommand \departmenthead { m }
-    { \__mephi_set_person:Nn \TaskDepartmentHeadName {#1} }
+    { \__mephi_set_person_name:Nn \TaskDepartmentHeadName {#1} }
 \NewDocumentCommand \cosupervisor { m }
-    { \__mephi_set_person:Nn \TaskCosupervisorName {#1} }
+    { \__mephi_set_person_name:Nn \TaskCosupervisorName {#1} }
 \NewDocumentCommand \supervisorposition { m }
     { \__mephi_set_text:Nn \TaskSupervisorPosition {#1} }
 \NewDocumentCommand \cosupervisorposition { m }
@@ -101,12 +105,12 @@
 \NewDocumentCommand \consultantposition { m }
     { \__mephi_set_text:Nn \TaskConsultantPosition {#1} }
 
-\NewDocumentCommand \analytical     { +m } { \__mephi_set_text:Nn \TaskAnalytical     {#1} }
-\NewDocumentCommand \theoretical    { +m } { \__mephi_set_text:Nn \TaskTheoretical    {#1} }
-\NewDocumentCommand \technologies   { +m } { \__mephi_set_text:Nn \TaskTechnologies   {#1} }
-\NewDocumentCommand \tools          { +m } { \__mephi_set_text:Nn \TaskTools          {#1} }
-\NewDocumentCommand \implementation { +m } { \__mephi_set_text:Nn \TaskImplementation {#1} }
-\NewDocumentCommand \validation     { +m } { \__mephi_set_text:Nn \TaskValidation     {#1} }
+\NewDocumentCommand \analytical     { +m } { \__mephi_set_text:Nn \TaskAnalyticalSection  {#1} }
+\NewDocumentCommand \theoretical    { +m } { \__mephi_set_text:Nn \TaskTheoreticalSection {#1} }
+\NewDocumentCommand \technologies   { +m } { \__mephi_set_text:Nn \TaskTechnologies       {#1} }
+\NewDocumentCommand \tools          { +m } { \__mephi_set_text:Nn \TaskTools              {#1} }
+\NewDocumentCommand \implementation { +m } { \__mephi_set_text:Nn \TaskPracticalSection   {#1} }
+\NewDocumentCommand \validation     { +m } { \__mephi_set_text:Nn \TaskValidationSection  {#1} }
 
 \cs_new_protected:Npn \__mephi_require_workplan_template:n #1
 {
@@ -137,9 +141,9 @@
         { \int_gset_eq:NN \g__mephi_section_int \g__mephi_row_int }
     \int_gincr:N \g__mephi_section_int
     \int_gzero:N \g__mephi_row_int
-    \tl_gput_right:Ne \g__mephi_task_rows_tl
+    \tl_gput_right:Ne \g__mephi_work_plan_rows_tl
     {
-        \exp_not:N \TaskGroup { \int_use:N \g__mephi_section_int . }
+        \exp_not:N \WorkPlanSectionRow { \int_use:N \g__mephi_section_int . }
         { \exp_not:N \textbf { \exp_not:V \l__mephi_work_tl } }
     }
     \ignorespaces
@@ -153,9 +157,9 @@
     \__mephi_set_date:Nnn \l__mephi_deadline_tl {Срок} {#3}
     \__mephi_set_date:Nnn \l__mephi_completion_tl {Дата~выполнения} {#4}
     \int_gincr:N \g__mephi_row_int
-    \tl_gput_right:Ne \g__mephi_task_rows_tl
+    \tl_gput_right:Ne \g__mephi_work_plan_rows_tl
     {
-        \exp_not:N \TaskRow
+        \exp_not:N \WorkPlanRow
         {
             \int_compare:nNnT { \g__mephi_section_int } > {0}
                 { \int_use:N \g__mephi_section_int . }
@@ -174,7 +178,7 @@
 {
     \__mephi_require_workplan_template:n {sources}
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
-    \tl_gput_right:NV \TaskLiterature \l__mephi_work_tl
+    \tl_gput_right:NV \WorkPlanSources \l__mephi_work_tl
 }
 { \ignorespacesafterend }
 

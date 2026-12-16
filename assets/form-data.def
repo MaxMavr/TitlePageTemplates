@@ -1,0 +1,54 @@
+% Значения, которые команды класса записывают, а макеты читают.
+\ProvidesFile{form-data.def}[2026/12/16 MEPhI form data]
+
+\ExplSyntaxOn
+
+% Реквизиты шапки.
+\tl_new:N \TitleLogoPath
+\tl_new:N \Ministry
+\tl_new:N \Institution
+\tl_new:N \University
+\tl_new:N \Institute
+\tl_new:N \Department
+\tl_new:N \Program
+
+% Тема и реквизиты работы.
+\tl_new:N \WorkType
+\tl_new:N \WorkTitle
+\tl_new:N \WorkSubtitle
+\tl_new:N \WorkCity
+\tl_new:N \WorkYear
+\tl_new:N \WorkVariant
+\tl_new:N \WorkUDC
+
+% Участники работы.
+\tl_new:N \StudentGroup
+\tl_new:N \StudentName
+\tl_new:N \TeacherName
+\tl_new:N \SupervisorName
+\tl_new:N \ConsultantName
+
+% План и список источников.
+\tl_new:N \g__mephi_work_plan_rows_tl
+\tl_new:N \WorkPlanSources
+
+% Реквизиты задания.
+\tl_new:N \TaskIssueDate
+\tl_new:N \TaskDueDate
+\tl_new:N \TaskWorkplace
+\tl_new:N \TaskDepartmentHeadName
+\tl_new:N \TaskApprovalDate
+\tl_new:N \TaskSupervisorPosition
+\tl_new:N \TaskCosupervisorName
+\tl_new:N \TaskCosupervisorPosition
+\tl_new:N \TaskConsultantPosition
+
+% Содержательные разделы задания на ВКР.
+\tl_new:N \TaskAnalyticalSection
+\tl_new:N \TaskTheoreticalSection
+\tl_new:N \TaskTechnologies
+\tl_new:N \TaskTools
+\tl_new:N \TaskPracticalSection
+\tl_new:N \TaskValidationSection
+
+\ExplSyntaxOff

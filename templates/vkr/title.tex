@@ -1,65 +1,65 @@
 \begin{titlepage}%
-\begin{TitleContent}%
+\begin{TitlePageContent}%
     \centering%
 %
-    \MetaTextCaps{\Ministry}%
+    \FormUppercaseText{\Ministry}%
     \GapS%
-    \MetaText{\Institution}%
+    \FormText{\Institution}%
     \GapS%
-    \MetaTextBold{\University}%
+    \FormBoldText{\University}%
     \GapL%
 %
-    \OneTwoColumns[b]{%
-        \MetaText{%
+    \TitleHeaderColumns[b]{%
+        \FormText{%
             На~правах рукописи\\%
-            УДК~\UDCNumber%
+            УДК~\WorkUDC%
         }%
     }{%
-        \MetaTextCaps{\Institute}%
+        \FormUppercaseText{\Institute}%
         \GapS%
-        \MetaTextBold{\Department}%
+        \FormBoldText{\Department}%
         \GapS%
-        \MetaText{\Program}%
+        \FormText{\Program}%
     }%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapXL%
 %
-    \MetaTextCaps[\TypeFont]{\StudentName}%
+    \FormUppercaseText[\HeadingFont]{\StudentName}%
     \GapS%
 %
-    \TitleText{\WorkTitle}%
+    \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \MetaText{Выпускная квалификационная работа}%
+    \FormText{Выпускная квалификационная работа}%
 %
     \GapXL%
-    \Divider%
+    \TitleDivider%
     \GapXXL%
 %
     \begin{FormTable}%
-        \FormRowSpan{2-3}%
+        \FormSpanningRow{2-3}%
             {}%
-            {\FormLabel{Выпускная квалификационная работа защищена}}%
+            {\FormFieldLabel{Выпускная квалификационная работа защищена}}%
 %
         \FormRow%
             {}%
-            {\FormLabel{Дата}}%
-            {\FormField{}{число, месяц, год}}%
+            {\FormFieldLabel{Дата}}%
+            {\FormLineField{}{число, месяц, год}}%
 %
         \FormRow%
             {}%
-            {\FormLabel{Оценка}}%
-            {\FormField{}{0\RaisedEnDash 100~баллов}}%
+            {\FormFieldLabel{Оценка}}%
+            {\FormLineField{}{0\RaisedEnDash 100~баллов}}%
 %
         \FormRow%
             {}%
-            {\FormLabel{Секретарь~ГЭК}}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Секретарь~ГЭК}}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
-\end{TitleContent}%
+\end{TitlePageContent}%
 
-\TitleFooter[\SpaceL]{\WorkCityAndYear}%
+\TitleFooter[\SpaceL]{\TitleCityAndYear}%
 
 \end{titlepage}%

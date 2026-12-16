@@ -1,32 +1,46 @@
-% --- Конструктор таблицы ---
-% \FormLabel{текст}[выравнивание] выводит название поля по ширине ячейки.
+% Поля с линиями, таблица реквизитов и таблица плана работ.
+\ProvidesPackage{assets/form-layout}[2026/12/16 MEPhI form layout]
+
+\RequirePackage{array}
+\RequirePackage{longtable}
+
+% Линия поля заполняет ячейку, её середина лежит на базовой линии.
+\newcommand{\FormLineWidth}{\linewidth}
+\newcommand{\FormRuleThickness}{0.3pt}
+
+\newcommand{\FormFieldRule}{%
+    \rule[\dimexpr-\FormRuleThickness/2\relax]{\linewidth}{\FormRuleThickness}%
+}
+
+% --- Таблица реквизитов ---
+% \FormFieldLabel{текст}[выравнивание] выводит название поля по ширине ячейки.
 % По умолчанию текст прижат влево, а последняя строка лежит на базовой линии ряда.
-\NewDocumentCommand{\FormLabel}{m O{\raggedright}}{%
+\NewDocumentCommand{\FormFieldLabel}{m O{\raggedright}}{%
     \parbox[b]{\linewidth}{%
         #2%
-        \MetaText{#1}%
+        \FormText{#1}%
     }%
 }
 
-% \FormField{значение}{пояснение}[выравнивание] собирает поле из двух
+% \FormLineField{значение}{пояснение}[выравнивание] собирает поле из двух
 % наложенных боксов. Значение центрируется по умолчанию и задаёт высоту поля.
 % Линия и пояснение под ней опущены на SpaceXS. При заданном значении весь
 % бокс линии скрывается с сохранением размеров, включая переносы в пояснении.
 % \endgraf завершает абзац внутри бокса, который читает \phantom.
-\NewDocumentCommand{\FormField}{m m O{\centering}}{%
+\NewDocumentCommand{\FormLineField}{m m O{\centering}}{%
     \makebox[\linewidth][r]{%
         \makebox[0pt][l]{%
-            \parbox[b]{\SignatureWidth}{%
+            \parbox[b]{\FormLineWidth}{%
                 #3%
-                \MetaText{\strut #1}%
+                \FormText{\strut #1}%
             }%
         }%
         \raisebox{-\SpaceXS mm}{%
             \ExpandArgs{o}\IfBlankTF{#1}{}{\phantom}%
             {%
-                \parbox[t]{\SignatureWidth}{%
+                \parbox[t]{\FormLineWidth}{%
                     \centering
-                    \SignatureRule\endgraf
+                    \FormFieldRule\endgraf
                     \CaptionText{#2}%
                 }%
             }%
@@ -48,7 +62,7 @@
 % \FormRow принимает три ячейки. Пустая ячейка сохраняет ширину колонки,
 % а \hfill делит оставшееся место поровну между двумя промежутками.
 \newcommand{\FormRow}[3]{%
-    \FormRowContent{%
+    \FormMeasureOrPrintRow{%
         \FormCell{#1}%
         \hfill
         \FormCell{#2}%
@@ -65,7 +79,7 @@
 \newif\ifFormMeasure
 
 % На проходе измерения строка лишь обновляет максимумы, на втором выводится.
-\newcommand{\FormRowContent}[1]{%
+\newcommand{\FormMeasureOrPrintRow}[1]{%
     \setbox\FormRowBox=\hbox to \linewidth{#1}%
     \ifFormMeasure
         \ifdim\ht\FormRowBox>\FormMaxHeight
@@ -83,25 +97,25 @@
 % промежутках это половина суммы ширин строки и обычной колонки.
 \newcommand{\FormSpanWidth}{\dimexpr(\linewidth+\FormColumnWidth)/2\relax}
 
-% \FormRowSpan{1-2}{левая ячейка}{правая ячейка} объединяет первые две колонки,
-% а \FormRowSpan{2-3}{левая ячейка}{правая ячейка} — последние две.
-% \FormRowSpan{1-3}{содержимое} объединяет все три колонки.
+% \FormSpanningRow{1-2}{левая ячейка}{правая ячейка} объединяет первые две колонки,
+% а \FormSpanningRow{2-3}{левая ячейка}{правая ячейка} — последние две.
+% \FormSpanningRow{1-3}{содержимое} объединяет все три колонки.
 \ExplSyntaxOn
-\cs_new_protected:Npn \__titlepage_form_row_two_cells:nnnn #1#2#3#4
+\cs_new_protected:Npn \__mephi_form_row_two_cells:nnnn #1#2#3#4
 {
-    \FormRowContent{\FormCell[#1]{#3}\hfill\FormCell[#2]{#4}}
+    \FormMeasureOrPrintRow{\FormCell[#1]{#3}\hfill\FormCell[#2]{#4}}
 }
 
 % Для 1-2 и 2-3 выбранная команда считывает правую ячейку после левой.
-\NewDocumentCommand{\FormRowSpan}{m m}
+\NewDocumentCommand{\FormSpanningRow}{m m}
 {
     \str_case:nnF {#1}
     {
-        {1-2} { \__titlepage_form_row_two_cells:nnnn {\FormSpanWidth} {\FormColumnWidth} {#2} }
-        {2-3} { \__titlepage_form_row_two_cells:nnnn {\FormColumnWidth} {\FormSpanWidth} {#2} }
-        {1-3} { \FormRowContent{\FormCell[\linewidth]{#2}} }
+        {1-2} { \__mephi_form_row_two_cells:nnnn {\FormSpanWidth} {\FormColumnWidth} {#2} }
+        {2-3} { \__mephi_form_row_two_cells:nnnn {\FormColumnWidth} {\FormSpanWidth} {#2} }
+        {1-3} { \FormMeasureOrPrintRow{\FormCell[\linewidth]{#2}} }
     }
-    { \PackageError{titlepage}{Invalid~column~span~'#1'}{Use~1-2,~2-3~or~1-3.} }
+    { \PackageError{mephi}{Invalid~column~span~'#1'}{Use~1-2,~2-3~or~1-3.} }
 }
 \ExplSyntaxOff
 
@@ -128,55 +142,74 @@
     \endgroup
 }{}
 
-% --- Таблица задания ---
-% TaskTableWidth — суммарная ширина шести колонок без полей и трёх линеек.
+% --- Таблица плана работ ---
+% WorkPlanTableWidth — суммарная ширина шести колонок без полей и трёх линеек.
 % Доли колонок в сумме дают 1, а отступ SpaceXS добавляется со всех сторон.
 % Шапка до \endhead повторяется на следующих страницах.
-\newlength{\TaskTableWidth}
-\newcommand{\TaskNumberColumnWidth}{.05\TaskTableWidth}
+\newlength{\WorkPlanTableWidth}
+\newcommand{\WorkPlanNumberColumnWidth}{.05\WorkPlanTableWidth}
+\newcommand{\WorkPlanSectionRuleThickness}{0.6pt}
+\newcommand{\WorkPlanFont}{\fontsize{10}{12}\selectfont}
 \newcolumntype{T}[1]{p{#1}<{\vspace{\SpaceXS mm}}}
 
-\NewDocumentEnvironment{TaskWorkTable}{+b}{%
-    \TaskTableFont
+\NewDocumentEnvironment{WorkPlanTable}{+b}{%
+    \WorkPlanFont
     \setlength{\tabcolsep}{\SpaceXS mm}%
     \setlength{\extrarowheight}{\SpaceXS mm}%
-    \setlength{\arrayrulewidth}{\SignatureWeight}%
-    \setlength{\TaskTableWidth}{\dimexpr\linewidth-12\tabcolsep-3\arrayrulewidth\relax}%
+    \setlength{\arrayrulewidth}{\FormRuleThickness}%
+    \setlength{\WorkPlanTableWidth}{\dimexpr\linewidth-12\tabcolsep-3\arrayrulewidth\relax}%
     \setlength{\LTpre}{0pt}%
     \setlength{\LTpost}{0pt}%
     \begin{longtable}{%
-         >{\raggedleft\arraybackslash}T{\TaskNumberColumnWidth}% №
-         >{\raggedright\arraybackslash}T{.43\TaskTableWidth}% Содержание работы
-         >{\raggedright\arraybackslash}T{.16\TaskTableWidth}% Форма отчётности
-        |>{\centering\arraybackslash}T{.12\TaskTableWidth}% Выполнить до
-        |>{\centering\arraybackslash}T{.12\TaskTableWidth}% Выполнено
-        |>{\centering\arraybackslash}T{.12\TaskTableWidth}% Подпись
+         >{\raggedleft\arraybackslash}T{\WorkPlanNumberColumnWidth}% №
+         >{\raggedright\arraybackslash}T{.43\WorkPlanTableWidth}% Содержание работы
+         >{\raggedright\arraybackslash}T{.16\WorkPlanTableWidth}% Форма отчётности
+        |>{\centering\arraybackslash}T{.12\WorkPlanTableWidth}% Выполнить до
+        |>{\centering\arraybackslash}T{.12\WorkPlanTableWidth}% Выполнено
+        |>{\centering\arraybackslash}T{.12\WorkPlanTableWidth}% Подпись
     }
         #1%
     \end{longtable}%
 }{}
 
 % Последняя колонка остаётся для подписи от руки.
-\NewDocumentCommand{\TaskRow}{+m +m +m +m +m}{%
+\NewDocumentCommand{\WorkPlanRow}{+m +m +m +m +m}{%
     #1 & #2 & #3 & #4 & #5 & \\\hline
 }
 
+\ExplSyntaxOn
+% В пустом плане оставляем одну строку для заполнения от руки.
+\cs_new:Npn \WorkPlanRows
+{
+    \tl_if_empty:NTF \g__mephi_work_plan_rows_tl
+        { \WorkPlanRow{1}{}{}{}{} }
+        { \tl_use:N \g__mephi_work_plan_rows_tl }
+}
+\ExplSyntaxOff
+
 % Центрируем толстую линейку на месте обычной, сохраняя высоту таблицы.
-\newcommand{\TaskTableHeavyRule}{%
+\newcommand{\WorkPlanHeavyRule}{%
     \noalign{%
-        \dimen0=\dimexpr(\arrayrulewidth-\TaskGroupRuleWeight)/2\relax
+        \dimen0=\dimexpr(\arrayrulewidth-\WorkPlanSectionRuleThickness)/2\relax
         \kern\dimen0
-        \hrule height \TaskGroupRuleWeight\relax
+        \hrule height \WorkPlanSectionRuleThickness\relax
         \kern\dimen0
     }%
 }
-% \TaskGroup{№}{содержимое объединённой ячейки} оставляет колонку номера.
+% \WorkPlanSectionRow{№}{содержимое объединённой ячейки} оставляет колонку номера.
 % Верхняя толстая линейка заменяет предыдущую.
-\newcommand{\TaskGroup}[2]{%
+\newcommand{\WorkPlanSectionRow}[2]{%
     \noalign{\kern-\arrayrulewidth}%
-    \TaskTableHeavyRule
+    \WorkPlanHeavyRule
     #1 & \multicolumn{5}{>{\raggedright\arraybackslash}%
-        T{\dimexpr\linewidth-\TaskNumberColumnWidth-4\tabcolsep\relax}}{#2}\\*%
-    \TaskTableHeavyRule
+        T{\dimexpr\linewidth-\WorkPlanNumberColumnWidth-4\tabcolsep\relax}}{#2}\\*%
+    \WorkPlanHeavyRule
     \noalign{\penalty0}%
 }
+
+% --- Списки в заданиях ---
+% Эти команды вызываются внутри списка, до первого пункта.
+\makeatletter
+\newcommand{\KeepListWithHeading}{\@beginparpenalty\@M}
+\newcommand{\KeepListWithFollowingBlock}{\@endparpenalty\@M}
+\makeatother

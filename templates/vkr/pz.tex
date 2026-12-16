@@ -1,62 +1,62 @@
 \begin{titlepage}%
-\begin{TitleContent}%
+\begin{TitlePageContent}%
     \centering%
 %
-    \MetaTextCaps{\Ministry}%
+    \FormUppercaseText{\Ministry}%
     \GapS%
-    \MetaText{\Institution}%
+    \FormText{\Institution}%
     \GapS%
-    \MetaTextBold{\University}%
+    \FormBoldText{\University}%
     \GapL%
 %
-    \OneTwoColumns{%
+    \TitleHeaderColumns{%
         \TitleLogo%
     }{%
         \raggedright%
-        \MetaTextCaps{\Institute}%
+        \FormUppercaseText{\Institute}%
         \GapS%
-        \MetaTextBold{\Department}%
+        \FormBoldText{\Department}%
         \GapS%
-        \MetaText{\Program}%
+        \FormText{\Program}%
     }%
 %
     \GapL%
-    \Divider%
+    \TitleDivider%
     \GapXL%
 %
-    \MetaTextCaps[\TypeFont]{Пояснительная записка}%
-    \MetaText{к~выпускной квалификационной работе}%
+    \FormUppercaseText[\HeadingFont]{Пояснительная записка}%
+    \FormText{к~выпускной квалификационной работе}%
     \GapS%
 %
-    \TitleText{\WorkTitle}%
+    \WorkTitleText{\WorkTitle}%
 %
     \GapXL%
-    \Divider%
+    \TitleDivider%
     \GapXXL%
 %
     \begin{FormTable}%
         \FormRow%
-            {\FormLabel{Группа}}%
-            {\FormField{\StudentGroup}{группа}[\raggedright]}%
+            {\FormFieldLabel{Группа}}%
+            {\FormLineField{\StudentGroup}{группа}[\raggedright]}%
             {}%
 %
         \FormRow%
-            {\FormLabel{Студент}}%
-            {\FormField{\StudentName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Руководитель}}%
-            {\FormField{\SupervisorName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Руководитель}}%
+            {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormLabel{Консультант}}%
-            {\FormField{\ConsultantName}{ФИО}[\raggedright]}%
-            {\FormField{}{подпись}}%
+            {\FormFieldLabel{Консультант}}%
+            {\FormLineField{\ConsultantName}{ФИО}[\raggedright]}%
+            {\FormLineField{}{подпись}}%
     \end{FormTable}%
-\end{TitleContent}%
+\end{TitlePageContent}%
 
-\TitleFooter[\SpaceL]{\WorkCityAndYear}%
+\TitleFooter[\SpaceL]{\TitleCityAndYear}%
 
 \end{titlepage}%
