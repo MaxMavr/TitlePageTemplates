@@ -67,7 +67,7 @@
 \newcommand{\TwoColumnWidth}{\fpeval{2*\ColumnWidth+\ColumnGap}}
 
 % В компактных шаблонах правая часть шириной TwoColumnWidth делится на три
-% узкие колонки. Шаблон вычисляет эту ширину до локальной замены ColumnWidth.
+% узкие колонки. Шаблоны передают их ширину в FormTable.
 \newcommand{\CompactColumnGap}{\SpaceL}
 \newcommand{\CompactColumnWidth}{\fpeval{(\TwoColumnWidth-2*\CompactColumnGap)/3}}
 
@@ -143,9 +143,11 @@
     }%
 }
 
+\newcommand{\FormColumnWidth}{\ColumnWidth mm}
+
 % \FormCell[ширина]{содержимое} локально меняет \linewidth, поэтому подпись
 % и линия занимают всю заданную ширину, в том числе в объединённой ячейке.
-\NewDocumentCommand{\FormCell}{O{\ColumnWidth mm} m}{%
+\NewDocumentCommand{\FormCell}{O{\FormColumnWidth} m}{%
     \begingroup
     \setlength{\linewidth}{#1}%
     \makebox[\linewidth][l]{#2}%
@@ -188,7 +190,7 @@
 
 % Объединённая ячейка занимает две колонки и один промежуток. При равных
 % промежутках это половина суммы ширин строки и обычной колонки.
-\newcommand{\FormSpanWidth}{\dimexpr(\linewidth+\ColumnWidth mm)/2\relax}
+\newcommand{\FormSpanWidth}{\dimexpr(\linewidth+\FormColumnWidth)/2\relax}
 
 % \FormRowSpan{1-2}{левая ячейка}{правая ячейка} объединяет первые две колонки,
 % а \FormRowSpan{2-3}{левая ячейка}{правая ячейка} — последние две.
@@ -204,32 +206,34 @@
 {
     \str_case:nnF {#1}
     {
-        {1-2} { \__titlepage_form_row_two_cells:nnnn {\FormSpanWidth} {\ColumnWidth mm} {#2} }
-        {2-3} { \__titlepage_form_row_two_cells:nnnn {\ColumnWidth mm} {\FormSpanWidth} {#2} }
+        {1-2} { \__titlepage_form_row_two_cells:nnnn {\FormSpanWidth} {\FormColumnWidth} {#2} }
+        {2-3} { \__titlepage_form_row_two_cells:nnnn {\FormColumnWidth} {\FormSpanWidth} {#2} }
         {1-3} { \FormRowContent{\FormCell[\linewidth]{#2}} }
     }
     { \PackageError{titlepage}{Invalid~column~span~'#1'}{Use~1-2,~2-3~or~1-3.} }
 }
 \ExplSyntaxOff
 
+% \begin{FormTable}[ширина колонки] по умолчанию использует ColumnWidth.
 % FormTable обрабатывает строки дважды. Первый проход измеряет их,
 % второй выводит с общим шагом между базовыми линиями. Сумма максимальной
 % высоты, максимальной глубины и SpaceS оставляет зазор даже между самыми
 % высокими строками. Перед первой строкой межстрочный интервал убирается.
-\NewDocumentEnvironment{FormTable}{+b}{%
+\NewDocumentEnvironment{FormTable}{O{\ColumnWidth mm} +b}{%
     \par
     \begingroup
+        \edef\FormColumnWidth{\the\dimexpr#1\relax}%
         \setlength{\FormMaxHeight}{0pt}%
         \setlength{\FormMaxDepth}{0pt}%
         \FormMeasuretrue
-        #1%
+        #2%
         \setlength{\baselineskip}{%
             \dimexpr\FormMaxHeight+\FormMaxDepth+\SpaceS mm\relax
         }%
         \setlength{\lineskiplimit}{0pt}%
         \FormMeasurefalse
         \nointerlineskip
-        #1%
+        #2%
     \endgroup
 }{}
 
