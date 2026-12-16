@@ -471,23 +471,39 @@
 \keys_define:nn { titlepage / data }
 {
     logo        .code:n = { \__titlepage_set_text:Nn \TitleLogoPath {#1} },
+    logo        .initial:n = {},
     ministry    .code:n = { \__titlepage_set_text:Nn \Ministry {#1} },
+    ministry    .initial:n = {},
     institution .code:n = { \__titlepage_set_text:Nn \Institution {#1} },
+    institution .initial:n = {},
     university  .code:n = { \__titlepage_set_text:Nn \University {#1} },
+    university  .initial:n = {},
     institute   .code:n = { \__titlepage_set_text:Nn \Institute {#1} },
+    institute   .initial:n = {},
     department  .code:n = { \__titlepage_set_text:Nn \Department {#1} },
+    department  .initial:n = {},
     program     .code:n = { \__titlepage_set_text:Nn \Program {#1} },
+    program     .initial:n = {},
 
     type        .code:n = { \__titlepage_set_text:Nn \WorkType {#1} },
+    type        .initial:n = {},
     title       .code:n = { \__titlepage_set_text:Nn \WorkTitle {#1} },
+    title       .initial:n = {},
     subtitle    .code:n = { \__titlepage_set_text:Nn \WorkSubtitle {#1} },
+    subtitle    .initial:n = {},
 
     group       .code:n = { \__titlepage_set_group:n {#1} },
+    group       .initial:n = {},
     student     .code:n = { \__titlepage_set_text:Nn \StudentName {#1} },
+    student     .initial:n = {},
     teacher     .code:n = { \__titlepage_set_text:Nn \TeacherName {#1} },
+    teacher     .initial:n = {},
     supervisor  .code:n = { \__titlepage_set_text:Nn \SupervisorName {#1} },
+    supervisor  .initial:n = {},
     consultant  .code:n = { \__titlepage_set_text:Nn \ConsultantName {#1} },
+    consultant  .initial:n = {},
     city        .code:n = { \__titlepage_set_text:Nn \WorkCity {#1} },
+    city        .initial:n = {},
 
     year .code:n =
     {
@@ -495,6 +511,7 @@
             \WorkYear {#1} { \A [1-9][0-9]{3} \Z }
             {Год} {Введите~четыре~цифры~без~ведущего~нуля,~например~2027.}
     },
+    year        .initial:n = {},
 
     variant .code:n =
     {
@@ -502,6 +519,7 @@
             \Variant {#1} { \A [1-9][0-9]* \Z }
             {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
     },
+    variant     .initial:n = {},
 
     % Проверка УДК допускает вспомогательные знаки и буквенные уточнения.
     udc_number .code:n =
@@ -514,27 +532,6 @@
             }
             {УДК} {Пример~индекса~—~519.2:004.9.}
     },
-
-    logo        .initial:n = {},
-    ministry    .initial:n = {},
-    institution .initial:n = {},
-    university  .initial:n = {},
-    institute   .initial:n = {},
-    department  .initial:n = {},
-    program     .initial:n = {},
-
-    type        .initial:n = {},
-    title       .initial:n = {},
-    subtitle    .initial:n = {},
-
-    group       .initial:n = {},
-    student     .initial:n = {},
-    teacher     .initial:n = {},
-    supervisor  .initial:n = {},
-    consultant  .initial:n = {},
-    city        .initial:n = {},
-    year        .initial:n = {},
-    variant     .initial:n = {},
     udc_number  .initial:n = {}
 }
 
