@@ -8,6 +8,7 @@
 \input{assets/mephi-fields}
 
 \tl_new:N \g__mephi_template_tl
+\tl_new:N \g__mephi_template_kind_tl
 \tl_new:N \g__mephi_rows_tl
 \tl_new:N \g__mephi_sources_tl
 \tl_new:N \l__mephi_work_tl
@@ -18,26 +19,52 @@
 \int_new:N \g__mephi_row_int
 \bool_new:N \l__mephi_in_workplan_bool
 
+% Имя шаблона, путь к макету в templates и тип документа.
+\prop_const_from_keyval:Nn \c__mephi_templates_prop
+{
+    general             = {{general}{page}},
+    general-no-subtitle = {{general-no-subtitle}{page}},
+    compact             = {{compact}{page}},
+    compact-no-subtitle = {{compact-no-subtitle}{page}},
+    section             = {{section}{page}},
+    section-no-subtitle = {{section-no-subtitle}{page}},
+    nir-pz              = {{nir/pz}{page}},
+    nir-rspz            = {{nir/rspz}{page}},
+    nir-task            = {{nir/task}{workplan}},
+    uir-pz              = {{uir/pz}{page}},
+    uir-rspz            = {{uir/rspz}{page}},
+    uir-task            = {{uir/task}{workplan}},
+    practice-report     = {{practice/report}{page}},
+    practice-task       = {{practice/task}{workplan}},
+    vkr-title           = {{vkr/title}{page}},
+    vkr-pz              = {{vkr/pz}{page}},
+    vkr-task            = {{vkr/task}{assignment}}
+}
+
 \msg_new:nnn { mephi } { unknown-template }
-    { Шаблон~«#1»~недоступен.~Выберите~general~или~nir-task. }
+    { Шаблон~«#1»~неизвестен.~Сверьте~его~название~с~примером~из~examples. }
 \msg_new:nnn { mephi } { missing-template }
     { Укажите~шаблон~командой~\token_to_str:N \template~перед~выводом~формы. }
-\msg_new:nnn { mephi } { assignment-only }
-    { Окружение~«#1»~доступно~для~шаблона~nir-task. }
+\msg_new:nnn { mephi } { workplan-template-only }
+    { Окружение~«#1»~доступно~в~заданиях~на~НИР,~УИР~и~практику. }
 \msg_new:nnn { mephi } { workplan-only }
     { Команда~#1~доступна~внутри~окружения~workplan. }
 \msg_new:nnn { mephi } { too-many-pages }
     { Задание~занимает~#1~стр.,~допустимо~не~более~2~стр. }
+\cs_new_protected:Npn \__mephi_select_template:nn #1#2
+{
+    \tl_gset:Nn \g__mephi_template_tl {#1}
+    \tl_gset:Nn \g__mephi_template_kind_tl {#2}
+}
 \NewDocumentCommand \template { m }
 {
-    \str_case:nnF {#1}
-    {
-        {general}  { \tl_gset:Nn \g__mephi_template_tl {general} }
-        {nir-task} { \tl_gset:Nn \g__mephi_template_tl {nir/task} }
-    }
-    { \msg_fatal:nnn { mephi } { unknown-template } {#1} }
+    \prop_get:NnNTF \c__mephi_templates_prop {#1} \l_tmpa_tl
+        { \exp_last_unbraced:NV \__mephi_select_template:nn \l_tmpa_tl }
+        { \msg_fatal:nnn { mephi } { unknown-template } {#1} }
 }
+
 \NewDocumentCommand \worktype   { m } { \__mephi_set_text:Nn   \WorkType       {#1} }
+\NewDocumentCommand \sectionlabel { m } { \__mephi_set_text:Nn \WorkType       {#1} }
 \NewDocumentCommand \topic      { m } { \__mephi_set_text:Nn   \WorkTitle      {#1} }
 \NewDocumentCommand \subtitle   { m } { \__mephi_set_text:Nn   \WorkSubtitle   {#1} }
 \NewDocumentCommand \variant    { m } { \TitlePageData { variant = {#1} } }
@@ -46,6 +73,7 @@
 \NewDocumentCommand \teacher    { m } { \__mephi_set_person:Nn \TeacherName    {#1} }
 \NewDocumentCommand \workyear   { m } { \__mephi_set_year:Nn   \WorkYear       {#1} }
 \NewDocumentCommand \supervisor { m } { \__mephi_set_person:Nn \SupervisorName {#1} }
+\NewDocumentCommand \consultant { m } { \__mephi_set_person:Nn \ConsultantName {#1} }
 \NewDocumentCommand \udc        { m } { \__mephi_set_udc:Nn    \UDCNumber      {#1} }
 
 \NewDocumentCommand \institute  { m } { \__mephi_set_text:Nn \Institute  {#1} }
@@ -57,11 +85,35 @@
 
 \NewDocumentCommand \issuedate { m }
     { \__mephi_set_date:Nnn \TaskIssueDate {Задание~выдано} {#1} }
+\NewDocumentCommand \duedate { m }
+    { \__mephi_set_date:Nnn \TaskDueDate {Сдать~до} {#1} }
+\NewDocumentCommand \approvaldate { m }
+    { \__mephi_set_date:Nnn \TaskApprovalDate {Утверждено} {#1} }
 
-\cs_new_protected:Npn \__mephi_require_assignment:n #1
+\NewDocumentCommand \workplace { m }
+    { \__mephi_set_text:Nn \TaskWorkplace {#1} }
+\NewDocumentCommand \departmenthead { m }
+    { \__mephi_set_person:Nn \TaskDepartmentHeadName {#1} }
+\NewDocumentCommand \cosupervisor { m }
+    { \__mephi_set_person:Nn \TaskCosupervisorName {#1} }
+\NewDocumentCommand \supervisorposition { m }
+    { \__mephi_set_text:Nn \TaskSupervisorPosition {#1} }
+\NewDocumentCommand \cosupervisorposition { m }
+    { \__mephi_set_text:Nn \TaskCosupervisorPosition {#1} }
+\NewDocumentCommand \consultantposition { m }
+    { \__mephi_set_text:Nn \TaskConsultantPosition {#1} }
+
+\NewDocumentCommand \analytical     { +m } { \__mephi_set_text:Nn \TaskAnalytical     {#1} }
+\NewDocumentCommand \theoretical    { +m } { \__mephi_set_text:Nn \TaskTheoretical    {#1} }
+\NewDocumentCommand \technologies   { +m } { \__mephi_set_text:Nn \TaskTechnologies   {#1} }
+\NewDocumentCommand \tools          { +m } { \__mephi_set_text:Nn \TaskTools          {#1} }
+\NewDocumentCommand \implementation { +m } { \__mephi_set_text:Nn \TaskImplementation {#1} }
+\NewDocumentCommand \validation     { +m } { \__mephi_set_text:Nn \TaskValidation     {#1} }
+
+\cs_new_protected:Npn \__mephi_require_workplan_template:n #1
 {
-    \tl_if_eq:NnF \g__mephi_template_tl {nir/task}
-        { \msg_fatal:nnn { mephi } { assignment-only } {#1} }
+    \tl_if_eq:NnF \g__mephi_template_kind_tl {workplan}
+        { \msg_fatal:nnn { mephi } { workplan-template-only } {#1} }
 }
 
 \cs_new_protected:Npn \__mephi_require_workplan:N #1
@@ -72,7 +124,7 @@
 
 \NewDocumentEnvironment { workplan } {}
 {
-    \__mephi_require_assignment:n {workplan}
+    \__mephi_require_workplan_template:n {workplan}
     \bool_set_true:N \l__mephi_in_workplan_bool
     \ignorespaces
 }
@@ -122,7 +174,7 @@
 % Сам список печатает макет. Здесь сохраняются только его пункты.
 \NewDocumentEnvironment { sources } { +b }
 {
-    \__mephi_require_assignment:n {sources}
+    \__mephi_require_workplan_template:n {sources}
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
     \tl_gput_right:NV \g__mephi_sources_tl \l__mephi_work_tl
 }
@@ -132,11 +184,14 @@
 {
     \tl_if_empty:NT \g__mephi_template_tl
         { \msg_fatal:nn { mephi } { missing-template } }
-    \tl_if_empty:NF \g__mephi_rows_tl
-        { \exp_args:Ne \TaskData { rows = { \exp_not:V \g__mephi_rows_tl } } }
-    \exp_args:Ne \TaskData { literature = { \exp_not:V \g__mephi_sources_tl } }
+    \tl_if_eq:NnT \g__mephi_template_kind_tl {workplan}
+    {
+        \tl_if_empty:NF \g__mephi_rows_tl
+            { \exp_args:Ne \TaskData { rows = { \exp_not:V \g__mephi_rows_tl } } }
+        \exp_args:Ne \TaskData { literature = { \exp_not:V \g__mephi_sources_tl } }
+    }
     \file_input:n { templates/\g__mephi_template_tl.tex }
-    \tl_if_eq:NnT \g__mephi_template_tl {nir/task}
+    \tl_if_eq:NnF \g__mephi_template_kind_tl {page}
     {
         \clearpage
         \int_compare:nNnT { \ReadonlyShipoutCounter } > {2}

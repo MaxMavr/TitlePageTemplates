@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+\documentclass{mephi}
+
+\begin{document}
+
+\template{vkr-task}
+
+\topic{Восстановление пропусков в телеметрии}
+\student{Тихонова В. А.}
+\group{Б23-505}
+\workplace{НИЯУ МИФИ, лаборатория измерительных систем}
+\issuedate{09.02.2027}
+\duedate{25.05.2027}
+\approvaldate{05.02.2027}
+\departmenthead{Дорохов Н. Е.}
+
+\supervisor{Чернов А. Г.}
+\supervisorposition{д. т. н., профессор}
+\cosupervisor{Савельев К. М.}
+\cosupervisorposition{к. ф.-м. н., доцент}
+\consultant{Ершова Л. Б.}
+\consultantposition{к. т. н., научный сотрудник}
+
+\analytical{
+    Описать причины пропусков в телеметрии, сопоставить способы восстановления данных при
+    одиночных и протяжённых разрывах.
+}
+\theoretical{Обосновать модель, учитывающую переходы установки между режимами.}
+\technologies{Пакетная обработка временных рядов и независимая проверка по сериям измерений.}
+\tools{Python, pandas и scikit-learn.}
+\implementation{
+    Подготовить модуль восстановления пропусков и измерить погрешность на сериях с искусственно
+    удалёнными участками.
+
+    Сравнить результаты с линейной интерполяцией для каждого режима работы установки.
+}
+\validation{
+    Провести опытную проверку модуля на архиве измерений лаборатории НИЯУ МИФИ и представить
+    результаты на её семинаре.
+}
+
+\logo{assets/logo/classical/minimal/classical-minimal-burgundy.pdf}
+
+\printform
+\end{document}
