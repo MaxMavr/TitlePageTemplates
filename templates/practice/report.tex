@@ -24,7 +24,8 @@
     \TitleDivider%
     \GapL%
 %
-    \TitleOvertitle[Отчёт][о~производственной практике]%
+    \TitleOvertitle[Отчёт]%
+    \IfDefaultOvertitleT{\FormText{о~производственной практике}}%
     \GapS%
 %
     \WorkTitleText{\WorkTitle}%
@@ -62,22 +63,22 @@
     \begin{FormTable}%
         \FormRow%
             {\FormFieldLabel{Председатель комиссии}}%
-            {\FormLineField{}{ФИО}[\raggedright]}%
+            {\FormLineField{\CommissionChairName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
 %
         \FormRow%
             {\FormFieldLabel{Члены комиссии}}%
-            {\FormLineField{}{ФИО}[\raggedright]}%
+            {\FormLineField{\CommissionMemberOneName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
 %
         \FormRow%
             {}%
-            {\FormLineField{}{ФИО}[\raggedright]}%
+            {\FormLineField{\CommissionMemberTwoName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
 %
         \FormRow%
             {}%
-            {\FormLineField{}{ФИО}[\raggedright]}%
+            {\FormLineField{\CommissionMemberThreeName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
     \end{FormTable}%
 %
@@ -87,13 +88,13 @@
     \begin{FormTable}%
         \FormRow%
             {\FormFieldLabel{Оценки}}%
-            {\FormLineField{}{руководителя, 0\RaisedEnDash 15~баллов}[\raggedright]}%
-            {\FormLineField{}{консультанта, 0\RaisedEnDash 15~баллов}[\raggedright]}%
+            {\FormLineField{\SupervisorScore}{руководителя, 0\RaisedEnDash 15~баллов}[\raggedright]}%
+            {\FormLineField{\ConsultantScore}{консультанта, 0\RaisedEnDash 15~баллов}[\raggedright]}%
 %
         \FormRow%
             {\FormFieldLabel{Итоговая}}%
-            {\FormLineField{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
-            {\FormLineField{}{ECTS,~A\kern-0.09em\RaisedEnDash\kern0.08em F}[\raggedright]}%
+            {\FormLineField{\FinalScore}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+            {\FormLineField{\ECTSGrade}{ECTS,~A\kern-0.09em\RaisedEnDash\kern0.08em F}[\raggedright]}%
     \end{FormTable}%
 \end{TitlePageContent}%
 

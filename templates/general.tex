@@ -30,7 +30,13 @@
     \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \FormText{\TitleSubtitleAndVariant}%
+    \FormText{%
+        \WorkSubtitle%
+        \ExpandArgs{o}\IfBlankF{\WorkVariant}{%
+            \ExpandArgs{o}\IfBlankF{\WorkSubtitle}{\\}%
+            Вариант\nobreakspace\WorkVariant%
+        }%
+    }%
 %
     \GapXL%
     \TitleDivider%
@@ -54,7 +60,7 @@
 %
         \FormRow%
             {\FormFieldLabel{Оценка}}%
-            {\FormLineField{}{0\RaisedEnDash 100~баллов}[\raggedright]}%
+            {\FormLineField{\FinalScore}{0\RaisedEnDash 100~баллов}[\raggedright]}%
             {\FormLineField{}{подпись}}%
     \end{FormTable}%
 \end{TitlePageContent}%

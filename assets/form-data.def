@@ -30,6 +30,17 @@
 \tl_new:N \SupervisorName
 \tl_new:N \ConsultantName
 
+% Комиссия, оценки и дата защиты.
+\tl_new:N \CommissionChairName
+\tl_new:N \CommissionMemberOneName
+\tl_new:N \CommissionMemberTwoName
+\tl_new:N \CommissionMemberThreeName
+\tl_new:N \SupervisorScore
+\tl_new:N \ConsultantScore
+\tl_new:N \FinalScore
+\tl_new:N \ECTSGrade
+\tl_new:N \DefenseDate
+
 % План и список источников.
 \tl_new:N \g__mephi_work_plan_rows_tl
 \tl_new:N \WorkPlanSources

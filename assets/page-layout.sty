@@ -91,16 +91,16 @@
 
 % --- Надзаголовок, подзаголовок и нижняя строка титула ---
 \ExplSyntaxOn
-% Специализированный шаблон может задать надзаголовок и пояснение к нему.
-\NewDocumentCommand{\TitleOvertitle}{O{} O{}}
+% Специализированный шаблон может задать штатный надзаголовок.
+\NewDocumentCommand{\TitleOvertitle}{O{}}
 {
     \bool_if:NTF \l__mephi_overtitle_set_bool
         { \FormUppercaseText[\HeadingFont]{\WorkOvertitle} }
-        {
-            \FormUppercaseText[\HeadingFont]{#1}
-            \tl_if_blank:nF {#2} { \FormText{#2} }
-        }
+        { \FormUppercaseText[\HeadingFont]{#1} }
 }
+
+\NewDocumentCommand{\IfDefaultOvertitleT}{+m}
+    { \bool_if:NF \l__mephi_overtitle_set_bool {#1} }
 
 % Второй аргумент задаёт отступ, который добавляется только перед текстом.
 \NewDocumentCommand{\TitleSubtitle}{O{} O{}}
@@ -108,18 +108,6 @@
     \bool_if:NTF \l__mephi_subtitle_set_bool
         { \tl_if_empty:NF \WorkSubtitle { #2 \FormText{\WorkSubtitle} } }
         { \tl_if_blank:nF {#1} { #2 \FormText{#1} } }
-}
-
-% Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
-% если заполнены оба поля. Заполненное одиночное поле выводится без переноса.
-\NewDocumentCommand{\TitleSubtitleAndVariant}{}
-{
-    \WorkSubtitle
-    \tl_if_empty:NF \WorkVariant
-    {
-        \tl_if_empty:NF \WorkSubtitle { \\ }
-        Вариант\nobreakspace\WorkVariant
-    }
 }
 
 % Если указаны и город, и год, между ними ставится запятая.
@@ -231,22 +219,6 @@
         }%
     }%
     \null
-}{}
-
-% Шмуцтитул занимает отдельную страницу и учитывается в нумерации документа.
-% Заголовок размещается между двумя линейками с одинаковыми отступами.
-\NewDocumentEnvironment{SectionTitlePage}{+b}{%
-    \clearpage
-    \thispagestyle{empty}%
-    \begin{TitlePageContent}[\SectionTopY][\BottomY]%
-        \centering%
-        \TitleDivider%
-        \GapXL%
-        #1%
-        \GapXL%
-        \TitleDivider%
-    \end{TitlePageContent}%
-    \clearpage
 }{}
 
 % \TitleFooter[смещение]{текст} центрирует подпись по горизонтали отдельно

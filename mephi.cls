@@ -86,6 +86,25 @@
 \NewDocumentCommand \mephiConsultant    { m } { \__mephi_set_person_name:Nn  \ConsultantName        {#1} }
 \NewDocumentCommand \mephiUDC           { m } { \__mephi_set_udc:Nn          \WorkUDC               {#1} }
 
+% Комиссия и оценки.
+\NewDocumentCommand \mephiCommissionChair { m }
+    { \__mephi_set_person_name:Nn \CommissionChairName {#1} }
+\NewDocumentCommand \mephiCommissionMemberOne { m }
+    { \__mephi_set_person_name:Nn \CommissionMemberOneName {#1} }
+\NewDocumentCommand \mephiCommissionMemberTwo { m }
+    { \__mephi_set_person_name:Nn \CommissionMemberTwoName {#1} }
+\NewDocumentCommand \mephiCommissionMemberThree { m }
+    { \__mephi_set_person_name:Nn \CommissionMemberThreeName {#1} }
+
+\NewDocumentCommand \mephiSupervisorScore { m }
+    { \__mephi_store_trimmed:Nn \SupervisorScore {#1} }
+\NewDocumentCommand \mephiConsultantScore { m }
+    { \__mephi_store_trimmed:Nn \ConsultantScore {#1} }
+\NewDocumentCommand \mephiFinalScore { m }
+    { \__mephi_store_trimmed:Nn \FinalScore {#1} }
+\NewDocumentCommand \mephiECTSGrade { m }
+    { \__mephi_store_trimmed:Nn \ECTSGrade {#1} }
+
 \NewDocumentCommand \mephiInstitute     { m } { \__mephi_set_text:Nn         \Institute             {#1} }
 \NewDocumentCommand \mephiDepartment    { m } { \__mephi_set_text:Nn         \Department            {#1} }
 \NewDocumentCommand \mephiProgram       { m } { \__mephi_set_text:Nn         \Program               {#1} }
@@ -99,6 +118,8 @@
     { \__mephi_set_date:Nnn \TaskDueDate {Сдать~до} {#1} }
 \NewDocumentCommand \mephiApprovalDate { m }
     { \__mephi_set_date:Nnn \TaskApprovalDate {Утверждено} {#1} }
+\NewDocumentCommand \mephiDefenseDate { m }
+    { \__mephi_set_date:Nnn \DefenseDate {Дата~защиты} {#1} }
 
 \NewDocumentCommand \mephiWorkplace { m }
     { \__mephi_set_text:Nn \TaskWorkplace {#1} }

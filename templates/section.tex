@@ -1,8 +1,24 @@
-\begin{SectionTitlePage}%
+\begingroup
+\clearpage%
+\thispagestyle{empty}%
+\begin{TitlePageContent}[\SectionTopY][\BottomY]%
+    \centering%
+    \TitleDivider%
+    \GapXL%
     \TitleOvertitle%
     \GapS%
     \WorkTitleText{\WorkTitle}%
     \GapS%
     \vspace{2.35mm}%
-    \FormText{\TitleSubtitleAndVariant}%
-\end{SectionTitlePage}%
+    \FormText{%
+        \WorkSubtitle%
+        \ExpandArgs{o}\IfBlankF{\WorkVariant}{%
+            \ExpandArgs{o}\IfBlankF{\WorkSubtitle}{\\}%
+            Вариант\nobreakspace\WorkVariant%
+        }%
+    }%
+    \GapXL%
+    \TitleDivider%
+\end{TitlePageContent}%
+\clearpage%
+\endgroup

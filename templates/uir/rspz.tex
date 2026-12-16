@@ -27,7 +27,8 @@
     \TitleOvertitle[%
         Расширенное содержание\\%
         пояснительной записки%
-    ][к~учебно-исследовательской работе]%
+    ]%
+    \IfDefaultOvertitleT{\FormText{к~учебно-исследовательской работе}}%
     \GapS%
 %
     \WorkTitleText{\WorkTitle}%
@@ -65,12 +66,12 @@
     \begin{FormTable}%
         \FormRow%
             {\FormFieldLabel{Оценка руководителя}}%
-            {\FormLineField{}{0\RaisedEnDash 5~баллов}[\raggedright]}%
+            {\FormLineField{\SupervisorScore}{0\RaisedEnDash 5~баллов}[\raggedright]}%
             {\FormLineField{}{подпись}}%
 %
         \FormRow%
             {\FormFieldLabel{Оценка консультанта}}%
-            {\FormLineField{}{0\RaisedEnDash 5~баллов}[\raggedright]}%
+            {\FormLineField{\ConsultantScore}{0\RaisedEnDash 5~баллов}[\raggedright]}%
             {\FormLineField{}{подпись}}%
     \end{FormTable}%
 \end{TitlePageContent}%
