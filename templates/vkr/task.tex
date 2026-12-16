@@ -119,32 +119,18 @@
 
 \newpage%
 
-{%
-    \raggedright%
-%
-    \FormBoldText{1. Аналитическая часть}%
-    \FormText{\TaskAnalyticalSection}%
-    \GapM%
-%
-    \FormBoldText{2. Теоретическая часть}%
-    \FormText{\TaskTheoreticalSection}%
-    \GapM%
-%
-    \FormBoldText{3. Технологическая часть}%
-    \FormBoldText{3.1. Технологии проектирования и реализации}%
-    \FormText{\TaskTechnologies}%
-    \GapS%
-%
-    \FormBoldText{3.2. Инструментальные средства проектирования и реализации}%
-    \FormText{\TaskTools}%
-    \GapM%
-%
-    \FormBoldText{4. Практическая часть}%
-    \FormText{\TaskPracticalSection}%
-    \GapM%
-%
-    \FormBoldText{5. Апробация результатов}%
-    \FormText{\TaskValidationSection}%
+\ExpandArgs{o}\IfBlankF{\TaskContent}{%
+    \begin{list}{}{%
+        \setlength{\leftmargin}{\WorkPlanContentIndent}%
+        \setlength{\topsep}{0pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\parsep}{0pt}%
+    }%
+        \item[]%
+        \raggedright%
+        \BodyFont%
+        \TaskContent%
+    \end{list}%
 }%
 \GapXL%
 
@@ -157,13 +143,13 @@
             {}%
 %
         \FormRow%
-            {\FormFieldLabel{Руководитель}}%
-            {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
+            {\FormFieldLabel{Студент}}%
+            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
 %
         \FormRow%
-            {\FormFieldLabel{Студент}}%
-            {\FormLineField{\StudentName}{ФИО}[\raggedright]}%
+            {\FormFieldLabel{Руководитель}}%
+            {\FormLineField{\SupervisorName}{ФИО}[\raggedright]}%
             {\FormLineField{}{подпись}}%
     \end{FormTable}%
 \end{minipage}%

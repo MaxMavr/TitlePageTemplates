@@ -74,13 +74,18 @@
 }%
 \nopagebreak%
 \ExpandArgs{o}\IfBlankF{\WorkPlanSources}{%
-    \begin{enumerate}%
-        \KeepListWithHeading%
-        \KeepListWithFollowingBlock%
-        \setlength{\itemsep}{0pt}%
-        \setlength{\parsep}{0pt}%
-        \WorkPlanSources%
-    \end{enumerate}%
+    {%
+        \setlength{\leftmargini}{\WorkPlanContentIndent}%
+        \setlength{\labelsep}{\WorkPlanNumberGap}%
+        \begin{enumerate}%
+            \KeepListWithHeading%
+            \KeepListWithFollowingBlock%
+            \setlength{\itemsep}{\SpaceS mm}%
+            \setlength{\parsep}{0pt}%
+            \setlength{\parskip}{\parsep}%
+            \WorkPlanSources%
+        \end{enumerate}%
+    }%
 }%
 \nopagebreak%
 \GapL%

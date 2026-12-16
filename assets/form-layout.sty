@@ -147,21 +147,30 @@
 % Доли колонок в сумме дают 1, а отступ SpaceXS добавляется со всех сторон.
 % Шапка до \endhead повторяется на следующих страницах.
 \newlength{\WorkPlanTableWidth}
-\newcommand{\WorkPlanNumberColumnWidth}{.05\WorkPlanTableWidth}
+\newcommand{\WorkPlanColumnPadding}{\SpaceXS mm}
+\newcommand{\WorkPlanNumberGap}{\dimexpr\WorkPlanColumnPadding*2\relax}
+\newcommand{\WorkPlanColumnsWidth}{%
+    \dimexpr\linewidth-\WorkPlanColumnPadding*12-\FormRuleThickness*3\relax
+}
+\newcommand{\WorkPlanNumberColumnWidth}[1]{.05#1}
+% Перед текстом второй колонки лежат ширина номера и три поля ячеек.
+\newcommand{\WorkPlanContentIndent}{%
+    \dimexpr\WorkPlanNumberColumnWidth{\WorkPlanColumnsWidth}+\WorkPlanColumnPadding+\WorkPlanNumberGap\relax
+}
 \newcommand{\WorkPlanSectionRuleThickness}{0.6pt}
 \newcommand{\WorkPlanFont}{\fontsize{10}{12}\selectfont}
 \newcolumntype{T}[1]{p{#1}<{\vspace{\SpaceXS mm}}}
 
 \NewDocumentEnvironment{WorkPlanTable}{+b}{%
     \WorkPlanFont
-    \setlength{\tabcolsep}{\SpaceXS mm}%
+    \setlength{\tabcolsep}{\WorkPlanColumnPadding}%
     \setlength{\extrarowheight}{\SpaceXS mm}%
     \setlength{\arrayrulewidth}{\FormRuleThickness}%
-    \setlength{\WorkPlanTableWidth}{\dimexpr\linewidth-12\tabcolsep-3\arrayrulewidth\relax}%
+    \setlength{\WorkPlanTableWidth}{\WorkPlanColumnsWidth}%
     \setlength{\LTpre}{0pt}%
     \setlength{\LTpost}{0pt}%
     \begin{longtable}{%
-         >{\raggedleft\arraybackslash}T{\WorkPlanNumberColumnWidth}% №
+         >{\raggedleft\arraybackslash}T{\WorkPlanNumberColumnWidth{\WorkPlanTableWidth}}% №
          >{\raggedright\arraybackslash}T{.43\WorkPlanTableWidth}% Содержание работы
          >{\raggedright\arraybackslash}T{.16\WorkPlanTableWidth}% Форма отчётности
         |>{\centering\arraybackslash}T{.12\WorkPlanTableWidth}% Выполнить до
@@ -202,12 +211,17 @@
     \noalign{\kern-\arrayrulewidth}%
     \WorkPlanHeavyRule
     #1 & \multicolumn{5}{>{\raggedright\arraybackslash}%
-        T{\dimexpr\linewidth-\WorkPlanNumberColumnWidth-4\tabcolsep\relax}}{#2}\\*%
+        T{\dimexpr\linewidth-\WorkPlanNumberColumnWidth{\WorkPlanTableWidth}-4\tabcolsep\relax}}{#2}\\*%
     \WorkPlanHeavyRule
     \noalign{\penalty0}%
 }
 
-% --- Списки в заданиях ---
+% --- Текст и списки в заданиях ---
+% Номер заголовка ВКР выступает влево за границу текста.
+\newcommand{\FormTaskHeading}[2]{%
+    \FormBoldText{\noindent\llap{#1\hspace{\WorkPlanNumberGap}}#2}%
+}
+
 % Эти команды вызываются внутри списка, до первого пункта.
 \makeatletter
 \newcommand{\KeepListWithHeading}{\@beginparpenalty\@M}

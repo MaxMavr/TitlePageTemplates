@@ -18,6 +18,8 @@
 \tl_new:N \l__mephi_completion_tl
 \int_new:N \g__mephi_section_int
 \int_new:N \g__mephi_row_int
+\int_new:N \l__mephi_task_section_int
+\int_new:N \l__mephi_task_subsection_int
 \bool_new:N \l__mephi_in_workplan_bool
 
 % Имя шаблона, путь к макету в templates и тип документа.
@@ -50,6 +52,8 @@
     { Окружение~«#1»~доступно~в~заданиях~на~НИР,~УИР~и~практику. }
 \msg_new:nnn { mephi } { workplan-only }
     { Команда~#1~доступна~внутри~окружения~mephiWorkPlan. }
+\msg_new:nnn { mephi } { task-content-template-only }
+    { Окружение~mephiTaskContent~доступно~для~шаблона~vkr-task. }
 \msg_new:nnn { mephi } { too-many-pages }
     { Задание~занимает~#1~стр.,~допустимо~не~более~2~стр. }
 \cs_new_protected:Npn \__mephi_select_template:nn #1#2
@@ -82,9 +86,24 @@
 \NewDocumentCommand \mephiGroup         { m } { \__mephi_set_group:Nn        \StudentGroup          {#1} }
 \NewDocumentCommand \mephiTeacher       { m } { \__mephi_set_person_name:Nn  \TeacherName           {#1} }
 \NewDocumentCommand \mephiYear          { m } { \__mephi_set_year:Nn         \WorkYear              {#1} }
-\NewDocumentCommand \mephiSupervisor    { m } { \__mephi_set_person_name:Nn  \SupervisorName        {#1} }
-\NewDocumentCommand \mephiConsultant    { m } { \__mephi_set_person_name:Nn  \ConsultantName        {#1} }
 \NewDocumentCommand \mephiUDC           { m } { \__mephi_set_udc:Nn          \WorkUDC               {#1} }
+
+% После ФИО можно указать степень и должность для задания на ВКР.
+\NewDocumentCommand \mephiSupervisor { m O{} }
+{
+    \__mephi_set_person_name:Nn \SupervisorName {#1}
+    \__mephi_set_person_position:Nn \TaskSupervisorPosition {#2}
+}
+\NewDocumentCommand \mephiCosupervisor { m O{} }
+{
+    \__mephi_set_person_name:Nn \TaskCosupervisorName {#1}
+    \__mephi_set_person_position:Nn \TaskCosupervisorPosition {#2}
+}
+\NewDocumentCommand \mephiConsultant { m O{} }
+{
+    \__mephi_set_person_name:Nn \ConsultantName {#1}
+    \__mephi_set_person_position:Nn \TaskConsultantPosition {#2}
+}
 
 % Комиссия и оценки.
 \NewDocumentCommand \mephiCommissionChair { m }
@@ -125,21 +144,42 @@
     { \__mephi_set_text:Nn \TaskWorkplace {#1} }
 \NewDocumentCommand \mephiDepartmentHead { m }
     { \__mephi_set_person_name:Nn \TaskDepartmentHeadName {#1} }
-\NewDocumentCommand \mephiCosupervisor { m }
-    { \__mephi_set_person_name:Nn \TaskCosupervisorName {#1} }
-\NewDocumentCommand \mephiSupervisorPosition { m }
-    { \__mephi_set_text:Nn \TaskSupervisorPosition {#1} }
-\NewDocumentCommand \mephiCosupervisorPosition { m }
-    { \__mephi_set_text:Nn \TaskCosupervisorPosition {#1} }
-\NewDocumentCommand \mephiConsultantPosition { m }
-    { \__mephi_set_text:Nn \TaskConsultantPosition {#1} }
 
-\NewDocumentCommand \mephiAnalytical    { +m } { \__mephi_set_text:Nn         \TaskAnalyticalSection {#1} }
-\NewDocumentCommand \mephiTheoretical   { +m } { \__mephi_set_text:Nn         \TaskTheoreticalSection {#1} }
-\NewDocumentCommand \mephiTechnologies  { +m } { \__mephi_set_text:Nn         \TaskTechnologies      {#1} }
-\NewDocumentCommand \mephiTools         { +m } { \__mephi_set_text:Nn         \TaskTools             {#1} }
-\NewDocumentCommand \mephiImplementation { +m } { \__mephi_set_text:Nn         \TaskPracticalSection  {#1} }
-\NewDocumentCommand \mephiValidation    { +m } { \__mephi_set_text:Nn         \TaskValidationSection {#1} }
+% Содержание задания на ВКР набирается как обычный текст LaTeX.
+\NewDocumentEnvironment { mephiTaskContent } { +b }
+{
+    \tl_if_eq:NnF \g__mephi_template_tl {vkr/task}
+        { \msg_fatal:nn { mephi } { task-content-template-only } }
+    \__mephi_set_text:Nn \l__mephi_work_tl {#1}
+    \tl_gset_eq:NN \TaskContent \l__mephi_work_tl
+}
+{ \ignorespacesafterend }
+
+\NewDocumentCommand \mephiTaskSection { m }
+{
+    \par
+    \GapM
+    \int_incr:N \l__mephi_task_section_int
+    \int_zero:N \l__mephi_task_subsection_int
+    \FormTaskHeading{ \int_use:N \l__mephi_task_section_int . }{#1}
+    \nobreak
+    \ignorespaces
+}
+
+\NewDocumentCommand \mephiTaskSubsection { m }
+{
+    \par
+    \int_compare:nNnT { \l__mephi_task_subsection_int } > {0} { \GapS }
+    \int_incr:N \l__mephi_task_subsection_int
+    \FormTaskHeading
+        {
+            \int_compare:nNnT { \l__mephi_task_section_int } > {0}
+                { \int_use:N \l__mephi_task_section_int . \int_use:N \l__mephi_task_subsection_int . }
+        }
+        {#1}
+    \nobreak
+    \ignorespaces
+}
 
 \cs_new_protected:Npn \__mephi_require_workplan_template:n #1
 {

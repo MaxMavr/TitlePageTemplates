@@ -51,6 +51,23 @@
         { \1 \c{nobreakspace} \2 . \c{,} \3 . } #1
 }
 
+% Степень и должность. Ставит тонкие пробелы между сокращениями с точками.
+\cs_new_protected:Npn \__mephi_set_person_position:Nn #1#2
+{
+    \__mephi_set_text:Nn #1 {#2}
+    \prg_replicate:nn {2}
+    {
+        \regex_replace_all:nnN
+            {
+                ( \A | [\x{20}\x{00A0}\x{2009}\x{202F}(«,\-–—] | \c{,} )
+                ( [А-Яа-яЁё]{1,4} \. )
+                (?: [\x{20}\x{00A0}\x{2009}\x{202F}] | \c{nobreakspace} | \cA\~ )*
+                ( [А-Яа-яЁё]{1,4} \. )
+            }
+            { \1 \2 \c{,} \3 } #1
+    }
+}
+
 % Группа. Переводит буквы в верхний регистр и унифицирует дефисы и тире.
 \cs_new_protected:Npn \__mephi_set_group:Nn #1#2
 {

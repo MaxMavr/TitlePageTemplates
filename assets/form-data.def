@@ -56,12 +56,7 @@
 \tl_new:N \TaskCosupervisorPosition
 \tl_new:N \TaskConsultantPosition
 
-% Содержательные разделы задания на ВКР.
-\tl_new:N \TaskAnalyticalSection
-\tl_new:N \TaskTheoreticalSection
-\tl_new:N \TaskTechnologies
-\tl_new:N \TaskTools
-\tl_new:N \TaskPracticalSection
-\tl_new:N \TaskValidationSection
+% Текст задания на ВКР.
+\tl_new:N \TaskContent
 
 \ExplSyntaxOff
