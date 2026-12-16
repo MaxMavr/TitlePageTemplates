@@ -71,6 +71,8 @@
 \newcommand{\ColumnShortGap}{\SpaceL}
 \newcommand{\ColumnShortWidth}{\fpeval{(\TwoColumnWidth-2*\ColumnShortGap)/3}}
 
+\input{assets/guides}
+
 % --- Типографика ---
 % Каждый стиль задаёт кегль и межстрочный шаг в пунктах. BodyFont используется
 % в шапке и полях формы, TaskTableFont — в таблице задания, TypeFont —
@@ -354,12 +356,6 @@
     \endgroup
 }
 
-% --- Направляющие ---
-% \ShowGuidestrue в преамбуле включает линии границ, осей и колонок титула.
-% Они рисуются из assets/guides.tex в той же системе координат.
-\newif\ifShowGuides
-\ShowGuidesfalse
-
 % --- Размещение на странице ---
 % Одностраничный слой использует миллиметры от верхнего левого угла листа.
 \makeatletter
@@ -378,9 +374,7 @@
 \newsavebox{\TitleContentBox}
 \NewDocumentEnvironment{TitleContent}{O{\TopY} O{\BottomY+\SpaceL+\SpaceM} +b}{%
     \titlepage@overlay{%
-        \ifShowGuides
-            \IfFileExists{assets/guides.tex}{\input{assets/guides}}{}%
-        \fi
+        \DrawTitleGuides%
         \sbox{\TitleContentBox}{\parbox[t]{\ContentWidth mm}{#3}}%
         \ifdim\dimexpr\ht\TitleContentBox+\dp\TitleContentBox\relax>\fpeval{#1-(#2)}mm\relax
             \PackageWarningNoLine{titlepage}{Текст не помещается на странице. Сократите длинные поля}%
