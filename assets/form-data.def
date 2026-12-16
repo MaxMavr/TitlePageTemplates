@@ -12,10 +12,12 @@
 \tl_new:N \Department
 \tl_new:N \Program
 
-% Тема и реквизиты работы.
-\tl_new:N \WorkType
+% Три строки заголовка и реквизиты работы.
+\tl_new:N \WorkOvertitle
 \tl_new:N \WorkTitle
 \tl_new:N \WorkSubtitle
+\bool_new:N \l__mephi_overtitle_set_bool
+\bool_new:N \l__mephi_subtitle_set_bool
 \tl_new:N \WorkCity
 \tl_new:N \WorkYear
 \tl_new:N \WorkVariant

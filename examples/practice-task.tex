@@ -3,43 +3,43 @@
 
 \begin{document}
 
-\template{practice-task}
+\mephiTemplate{practice-task}
 
-\topic{Разработка панели мониторинга доступности сервисов учебной лаборатории}
-\student{Нестерова М. А.}
-\group{Б24-504}
-\supervisor{Белозёров С. В.}
-\issuedate{28.06.2027}
+\mephiTitle{Разработка панели мониторинга доступности сервисов учебной лаборатории}
+\mephiStudent{Нестерова М. А.}
+\mephiGroup{Б24-504}
+\mephiSupervisor{Белозёров С. В.}
+\mephiIssueDate{28.06.2027}
 
-\logo{assets/logo/modern/icon/modern-icon-blue.pdf}
+\mephiLogo{assets/logo/modern/icon/modern-icon-blue.pdf}
 
-\begin{workplan}
-    % \work{Содержание}{Отчётность}{Срок}[Дата выполнения]
-    \work{Составить список сервисов и согласовать критерии доступности}{Реестр сервисов}{01.07.2027}
-    \work{Сравнить внешние HTTP-проверки со сбором метрик из приложений}
+\begin{mephiWorkPlan}
+    % \mephiWork{Содержание}{Отчётность}{Срок}[Дата выполнения]
+    \mephiWork{Составить список сервисов и согласовать критерии доступности}{Реестр сервисов}{01.07.2027}
+    \mephiWork{Сравнить внешние HTTP-проверки со сбором метрик из приложений}
          {Раздел ПЗ, схема сбора}{05.07.2027}
-    \work{Задать пороги для ошибок ответа и времени ожидания}{Правила оповещений}{08.07.2027}
-    \work{Спроектировать сбор и хранение истории проверок в Prometheus}
+    \mephiWork{Задать пороги для ошибок ответа и времени ожидания}{Правила оповещений}{08.07.2027}
+    \mephiWork{Спроектировать сбор и хранение истории проверок в Prometheus}
          {Схема компонентов}{12.07.2027}
-    \work{
+    \mephiWork{
         Настроить Blackbox Exporter и собрать в Grafana панель с историей доступности каждого
         сервиса
     }{Код конфигурации, панель}{16.07.2027}
-    \work{
+    \mephiWork{
         Воспроизвести на стенде отказ сервиса, медленный ответ и восстановление, сверить время
         событий с историей на панели
     }{Тесты, журнал проверок}{21.07.2027}
-    \work{Оформление пояснительной записки (ПЗ) и иллюстративного материала для доклада}
+    \mephiWork{Оформление пояснительной записки (ПЗ) и иллюстративного материала для доклада}
          {Текст ПЗ, презентация}{23.07.2027}
-\end{workplan}
+\end{mephiWorkPlan}
 
-\begin{sources}
+\begin{mephiSources}
     \item Beyer B. et al., eds. Site Reliability Engineering. O’Reilly, 2016. Гл. 6.
     \item Prometheus. Configuration. Документация Prometheus.
     \item Prometheus. Understanding and using the multi-target exporter pattern.
     \item Grafana Labs. Dashboards. Документация Grafana.
     \item Grafana Labs. Grafana Alerting. Документация Grafana.
-\end{sources}
+\end{mephiSources}
 
-\printform
+\mephiPrint
 \end{document}

@@ -89,8 +89,27 @@
 \newcommand{\WorkTitleText}[1]{{\WorkTitleFont\bfseries #1\par}}
 \newcommand{\CaptionText}[1]{{\CaptionFont\strut #1\par}}
 
-% --- Подзаголовок и нижняя строка титула ---
+% --- Надзаголовок, подзаголовок и нижняя строка титула ---
 \ExplSyntaxOn
+% Специализированный шаблон может задать надзаголовок и пояснение к нему.
+\NewDocumentCommand{\TitleOvertitle}{O{} O{}}
+{
+    \bool_if:NTF \l__mephi_overtitle_set_bool
+        { \FormUppercaseText[\HeadingFont]{\WorkOvertitle} }
+        {
+            \FormUppercaseText[\HeadingFont]{#1}
+            \tl_if_blank:nF {#2} { \FormText{#2} }
+        }
+}
+
+% Второй аргумент задаёт отступ, который добавляется только перед текстом.
+\NewDocumentCommand{\TitleSubtitle}{O{} O{}}
+{
+    \bool_if:NTF \l__mephi_subtitle_set_bool
+        { \tl_if_empty:NF \WorkSubtitle { #2 \FormText{\WorkSubtitle} } }
+        { \tl_if_blank:nF {#1} { #2 \FormText{#1} } }
+}
+
 % Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
 % если заполнены оба поля. Заполненное одиночное поле выводится без переноса.
 \NewDocumentCommand{\TitleSubtitleAndVariant}{}

@@ -45,11 +45,11 @@
 \msg_new:nnn { mephi } { unknown-template }
     { Шаблон~«#1»~неизвестен.~Сверьте~его~название~с~примером~из~examples. }
 \msg_new:nnn { mephi } { missing-template }
-    { Укажите~шаблон~командой~\token_to_str:N \template~перед~выводом~формы. }
+    { Укажите~шаблон~командой~\token_to_str:N \mephiTemplate~перед~выводом~формы. }
 \msg_new:nnn { mephi } { workplan-template-only }
     { Окружение~«#1»~доступно~в~заданиях~на~НИР,~УИР~и~практику. }
 \msg_new:nnn { mephi } { workplan-only }
-    { Команда~#1~доступна~внутри~окружения~workplan. }
+    { Команда~#1~доступна~внутри~окружения~mephiWorkPlan. }
 \msg_new:nnn { mephi } { too-many-pages }
     { Задание~занимает~#1~стр.,~допустимо~не~более~2~стр. }
 \cs_new_protected:Npn \__mephi_select_template:nn #1#2
@@ -57,60 +57,68 @@
     \tl_gset:Nn \g__mephi_template_tl {#1}
     \tl_gset:Nn \g__mephi_template_kind_tl {#2}
 }
-\NewDocumentCommand \template { m }
+\NewDocumentCommand \mephiTemplate { m }
 {
     \prop_get:NnNTF \c__mephi_templates_prop {#1} \l_tmpa_tl
         { \exp_last_unbraced:NV \__mephi_select_template:nn \l_tmpa_tl }
         { \msg_fatal:nnn { mephi } { unknown-template } {#1} }
 }
 
-% Команды для заполнения бланка и профиля.
-\NewDocumentCommand \worktype     { m } { \__mephi_set_text:Nn        \WorkType       {#1} }
-\NewDocumentCommand \sectionlabel { m } { \__mephi_set_text:Nn        \WorkType       {#1} }
-\NewDocumentCommand \topic        { m } { \__mephi_set_text:Nn        \WorkTitle      {#1} }
-\NewDocumentCommand \subtitle     { m } { \__mephi_set_text:Nn        \WorkSubtitle   {#1} }
-\NewDocumentCommand \variant      { m } { \__mephi_set_variant:Nn     \WorkVariant    {#1} }
-\NewDocumentCommand \student      { m } { \__mephi_set_person_name:Nn \StudentName    {#1} }
-\NewDocumentCommand \group        { m } { \__mephi_set_group:Nn       \StudentGroup   {#1} }
-\NewDocumentCommand \teacher      { m } { \__mephi_set_person_name:Nn \TeacherName    {#1} }
-\NewDocumentCommand \workyear     { m } { \__mephi_set_year:Nn        \WorkYear       {#1} }
-\NewDocumentCommand \supervisor   { m } { \__mephi_set_person_name:Nn \SupervisorName {#1} }
-\NewDocumentCommand \consultant   { m } { \__mephi_set_person_name:Nn \ConsultantName {#1} }
-\NewDocumentCommand \udc          { m } { \__mephi_set_udc:Nn         \WorkUDC        {#1} }
+% Команды для заполнения бланка и общих настроек.
+\NewDocumentCommand \mephiOvertitle { m }
+{
+    \__mephi_set_text:Nn \WorkOvertitle {#1}
+    \bool_set_true:N \l__mephi_overtitle_set_bool
+}
+\NewDocumentCommand \mephiTitle { m }
+    { \__mephi_set_text:Nn \WorkTitle {#1} }
+\NewDocumentCommand \mephiSubtitle { m }
+{
+    \__mephi_set_text:Nn \WorkSubtitle {#1}
+    \bool_set_true:N \l__mephi_subtitle_set_bool
+}
+\NewDocumentCommand \mephiVariant       { m } { \__mephi_set_variant:Nn      \WorkVariant           {#1} }
+\NewDocumentCommand \mephiStudent       { m } { \__mephi_set_person_name:Nn  \StudentName           {#1} }
+\NewDocumentCommand \mephiGroup         { m } { \__mephi_set_group:Nn        \StudentGroup          {#1} }
+\NewDocumentCommand \mephiTeacher       { m } { \__mephi_set_person_name:Nn  \TeacherName           {#1} }
+\NewDocumentCommand \mephiYear          { m } { \__mephi_set_year:Nn         \WorkYear              {#1} }
+\NewDocumentCommand \mephiSupervisor    { m } { \__mephi_set_person_name:Nn  \SupervisorName        {#1} }
+\NewDocumentCommand \mephiConsultant    { m } { \__mephi_set_person_name:Nn  \ConsultantName        {#1} }
+\NewDocumentCommand \mephiUDC           { m } { \__mephi_set_udc:Nn          \WorkUDC               {#1} }
 
-\NewDocumentCommand \institute  { m } { \__mephi_set_text:Nn \Institute  {#1} }
-\NewDocumentCommand \department { m } { \__mephi_set_text:Nn \Department {#1} }
-\NewDocumentCommand \program    { m } { \__mephi_set_text:Nn \Program    {#1} }
-\NewDocumentCommand \city       { m } { \__mephi_set_text:Nn \WorkCity   {#1} }
-\NewDocumentCommand \logo { m }
+\NewDocumentCommand \mephiInstitute     { m } { \__mephi_set_text:Nn         \Institute             {#1} }
+\NewDocumentCommand \mephiDepartment    { m } { \__mephi_set_text:Nn         \Department            {#1} }
+\NewDocumentCommand \mephiProgram       { m } { \__mephi_set_text:Nn         \Program               {#1} }
+\NewDocumentCommand \mephiCity          { m } { \__mephi_set_text:Nn         \WorkCity              {#1} }
+\NewDocumentCommand \mephiLogo { m }
     { \__mephi_set_path:Nnn \TitleLogoPath {логотипа} {#1} }
 
-\NewDocumentCommand \issuedate { m }
+\NewDocumentCommand \mephiIssueDate { m }
     { \__mephi_set_date:Nnn \TaskIssueDate {Задание~выдано} {#1} }
-\NewDocumentCommand \duedate { m }
+\NewDocumentCommand \mephiDueDate { m }
     { \__mephi_set_date:Nnn \TaskDueDate {Сдать~до} {#1} }
-\NewDocumentCommand \approvaldate { m }
+\NewDocumentCommand \mephiApprovalDate { m }
     { \__mephi_set_date:Nnn \TaskApprovalDate {Утверждено} {#1} }
 
-\NewDocumentCommand \workplace { m }
+\NewDocumentCommand \mephiWorkplace { m }
     { \__mephi_set_text:Nn \TaskWorkplace {#1} }
-\NewDocumentCommand \departmenthead { m }
+\NewDocumentCommand \mephiDepartmentHead { m }
     { \__mephi_set_person_name:Nn \TaskDepartmentHeadName {#1} }
-\NewDocumentCommand \cosupervisor { m }
+\NewDocumentCommand \mephiCosupervisor { m }
     { \__mephi_set_person_name:Nn \TaskCosupervisorName {#1} }
-\NewDocumentCommand \supervisorposition { m }
+\NewDocumentCommand \mephiSupervisorPosition { m }
     { \__mephi_set_text:Nn \TaskSupervisorPosition {#1} }
-\NewDocumentCommand \cosupervisorposition { m }
+\NewDocumentCommand \mephiCosupervisorPosition { m }
     { \__mephi_set_text:Nn \TaskCosupervisorPosition {#1} }
-\NewDocumentCommand \consultantposition { m }
+\NewDocumentCommand \mephiConsultantPosition { m }
     { \__mephi_set_text:Nn \TaskConsultantPosition {#1} }
 
-\NewDocumentCommand \analytical     { +m } { \__mephi_set_text:Nn \TaskAnalyticalSection  {#1} }
-\NewDocumentCommand \theoretical    { +m } { \__mephi_set_text:Nn \TaskTheoreticalSection {#1} }
-\NewDocumentCommand \technologies   { +m } { \__mephi_set_text:Nn \TaskTechnologies       {#1} }
-\NewDocumentCommand \tools          { +m } { \__mephi_set_text:Nn \TaskTools              {#1} }
-\NewDocumentCommand \implementation { +m } { \__mephi_set_text:Nn \TaskPracticalSection   {#1} }
-\NewDocumentCommand \validation     { +m } { \__mephi_set_text:Nn \TaskValidationSection  {#1} }
+\NewDocumentCommand \mephiAnalytical    { +m } { \__mephi_set_text:Nn         \TaskAnalyticalSection {#1} }
+\NewDocumentCommand \mephiTheoretical   { +m } { \__mephi_set_text:Nn         \TaskTheoreticalSection {#1} }
+\NewDocumentCommand \mephiTechnologies  { +m } { \__mephi_set_text:Nn         \TaskTechnologies      {#1} }
+\NewDocumentCommand \mephiTools         { +m } { \__mephi_set_text:Nn         \TaskTools             {#1} }
+\NewDocumentCommand \mephiImplementation { +m } { \__mephi_set_text:Nn         \TaskPracticalSection  {#1} }
+\NewDocumentCommand \mephiValidation    { +m } { \__mephi_set_text:Nn         \TaskValidationSection {#1} }
 
 \cs_new_protected:Npn \__mephi_require_workplan_template:n #1
 {
@@ -124,17 +132,17 @@
         { \msg_fatal:nnn { mephi } { workplan-only } { \token_to_str:N #1 } }
 }
 
-\NewDocumentEnvironment { workplan } {}
+\NewDocumentEnvironment { mephiWorkPlan } {}
 {
-    \__mephi_require_workplan_template:n {workplan}
+    \__mephi_require_workplan_template:n {mephiWorkPlan}
     \bool_set_true:N \l__mephi_in_workplan_bool
     \ignorespaces
 }
 { \ignorespacesafterend }
 
-\NewDocumentCommand \worksection { m }
+\NewDocumentCommand \mephiWorkSection { m }
 {
-    \__mephi_require_workplan:N \worksection
+    \__mephi_require_workplan:N \mephiWorkSection
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
     % Если план начался с отдельных работ, нумерация разделов продолжает их.
     \int_compare:nNnT { \g__mephi_section_int } = {0}
@@ -149,9 +157,9 @@
     \ignorespaces
 }
 
-\NewDocumentCommand \work { +m +m m O{} }
+\NewDocumentCommand \mephiWork { +m +m m O{} }
 {
-    \__mephi_require_workplan:N \work
+    \__mephi_require_workplan:N \mephiWork
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
     \__mephi_set_text:Nn \l__mephi_report_tl {#2}
     \__mephi_set_date:Nnn \l__mephi_deadline_tl {Срок} {#3}
@@ -174,15 +182,15 @@
 }
 
 % Сам список печатает макет. Здесь сохраняются только его пункты.
-\NewDocumentEnvironment { sources } { +b }
+\NewDocumentEnvironment { mephiSources } { +b }
 {
-    \__mephi_require_workplan_template:n {sources}
+    \__mephi_require_workplan_template:n {mephiSources}
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
     \tl_gput_right:NV \WorkPlanSources \l__mephi_work_tl
 }
 { \ignorespacesafterend }
 
-\NewDocumentCommand \printform {}
+\NewDocumentCommand \mephiPrint {}
 {
     \tl_if_empty:NT \g__mephi_template_tl
         { \msg_fatal:nn { mephi } { missing-template } }
@@ -198,8 +206,6 @@
     }
 }
 
-\cs_new_eq:NN \makeform \printform
-
 \ExplSyntaxOff
 
-\InputIfFileExists{profile.tex}{}{}
+\InputIfFileExists{settings.tex}{}{}
