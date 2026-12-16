@@ -9,8 +9,6 @@
 
 \tl_new:N \g__mephi_template_tl
 \tl_new:N \g__mephi_template_kind_tl
-\tl_new:N \g__mephi_rows_tl
-\tl_new:N \g__mephi_sources_tl
 \tl_new:N \l__mephi_work_tl
 \tl_new:N \l__mephi_report_tl
 \tl_new:N \l__mephi_deadline_tl
@@ -67,7 +65,7 @@
 \NewDocumentCommand \sectionlabel { m } { \__mephi_set_text:Nn \WorkType       {#1} }
 \NewDocumentCommand \topic      { m } { \__mephi_set_text:Nn   \WorkTitle      {#1} }
 \NewDocumentCommand \subtitle   { m } { \__mephi_set_text:Nn   \WorkSubtitle   {#1} }
-\NewDocumentCommand \variant    { m } { \TitlePageData { variant = {#1} } }
+\NewDocumentCommand \variant    { m } { \__mephi_set_variant:Nn \Variant     {#1} }
 \NewDocumentCommand \student    { m } { \__mephi_set_person:Nn \StudentName    {#1} }
 \NewDocumentCommand \group      { m } { \__mephi_set_group:Nn  \StudentGroup   {#1} }
 \NewDocumentCommand \teacher    { m } { \__mephi_set_person:Nn \TeacherName    {#1} }
@@ -139,7 +137,7 @@
         { \int_gset_eq:NN \g__mephi_section_int \g__mephi_row_int }
     \int_gincr:N \g__mephi_section_int
     \int_gzero:N \g__mephi_row_int
-    \tl_gput_right:Ne \g__mephi_rows_tl
+    \tl_gput_right:Ne \g__mephi_task_rows_tl
     {
         \exp_not:N \TaskGroup { \int_use:N \g__mephi_section_int . }
         { \exp_not:N \textbf { \exp_not:V \l__mephi_work_tl } }
@@ -155,7 +153,7 @@
     \__mephi_set_date:Nnn \l__mephi_deadline_tl {Срок} {#3}
     \__mephi_set_date:Nnn \l__mephi_completion_tl {Дата~выполнения} {#4}
     \int_gincr:N \g__mephi_row_int
-    \tl_gput_right:Ne \g__mephi_rows_tl
+    \tl_gput_right:Ne \g__mephi_task_rows_tl
     {
         \exp_not:N \TaskRow
         {
@@ -176,7 +174,7 @@
 {
     \__mephi_require_workplan_template:n {sources}
     \__mephi_set_text:Nn \l__mephi_work_tl {#1}
-    \tl_gput_right:NV \g__mephi_sources_tl \l__mephi_work_tl
+    \tl_gput_right:NV \TaskLiterature \l__mephi_work_tl
 }
 { \ignorespacesafterend }
 
@@ -184,12 +182,6 @@
 {
     \tl_if_empty:NT \g__mephi_template_tl
         { \msg_fatal:nn { mephi } { missing-template } }
-    \tl_if_eq:NnT \g__mephi_template_kind_tl {workplan}
-    {
-        \tl_if_empty:NF \g__mephi_rows_tl
-            { \exp_args:Ne \TaskData { rows = { \exp_not:V \g__mephi_rows_tl } } }
-        \exp_args:Ne \TaskData { literature = { \exp_not:V \g__mephi_sources_tl } }
-    }
     \file_input:n { templates/\g__mephi_template_tl.tex }
     \tl_if_eq:NnF \g__mephi_template_kind_tl {page}
     {

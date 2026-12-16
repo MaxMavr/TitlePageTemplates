@@ -1,121 +1,52 @@
-% --- Данные титульного листа ---
-% \TitlePageData принимает список пар ключ = {значение}. Ключи изначально
-% пусты. Повторный вызов меняет только переданные поля.
+% Поля, которые читают макеты титульных листов и заданий.
 \ExplSyntaxOn
 
-% Убираем пробелы по краям значения и сохраняем внутреннюю разметку TeX,
-% в том числе неразрывные пробелы и принудительные переносы строк.
-\cs_new_protected:Npn \__titlepage_set_text:Nn #1#2
+\tl_new:N \TitleLogoPath
+\tl_new:N \Ministry
+\tl_new:N \Institution
+\tl_new:N \University
+\tl_new:N \Institute
+\tl_new:N \Department
+\tl_new:N \Program
+
+\tl_new:N \WorkType
+\tl_new:N \WorkTitle
+\tl_new:N \WorkSubtitle
+\tl_new:N \WorkCity
+\tl_new:N \WorkYear
+\tl_new:N \Variant
+\tl_new:N \UDCNumber
+
+\tl_new:N \StudentGroup
+\tl_new:N \StudentName
+\tl_new:N \TeacherName
+\tl_new:N \SupervisorName
+\tl_new:N \ConsultantName
+
+\tl_new:N \g__mephi_task_rows_tl
+\tl_new:N \TaskLiterature
+\tl_new:N \TaskIssueDate
+\tl_new:N \TaskDueDate
+\tl_new:N \TaskWorkplace
+\tl_new:N \TaskDepartmentHeadName
+\tl_new:N \TaskApprovalDate
+\tl_new:N \TaskSupervisorPosition
+\tl_new:N \TaskCosupervisorName
+\tl_new:N \TaskCosupervisorPosition
+\tl_new:N \TaskConsultantPosition
+\tl_new:N \TaskAnalytical
+\tl_new:N \TaskTheoretical
+\tl_new:N \TaskTechnologies
+\tl_new:N \TaskTools
+\tl_new:N \TaskImplementation
+\tl_new:N \TaskValidation
+
+% В пустом плане оставляем одну строку для заполнения от руки.
+\cs_new:Npn \TaskRows
 {
-    \tl_set:Nn #1 {#2}
-    \tl_trim_spaces:N #1
-}
-
-% Между цифрами дефис, двойной дефис и короткое тире приводятся к одному
-% типографическому тире. Случайные пробелы вокруг разделителя убираются.
-\cs_new_protected:Npn \__titlepage_set_group:n #1
-{
-    \__titlepage_set_text:Nn \StudentGroup {#1}
-
-    \regex_replace_all:nnN
-        { ([0-9]) [\s\x{00A0}\x{2009}\x{202F}]* (?: -- | – | - )
-          [\s\x{00A0}\x{2009}\x{202F}]* ([0-9]) }
-        { \1 \c{RaisedGroupEnDash} \2 }
-        \StudentGroup
-}
-
-% Пустые поля допустимы. Если заполненное поле не проходит проверку,
-% выводим предупреждение и сохраняем значение для сборки документа.
-\msg_new:nnn { titlepage } { invalid-value }
-{
-    Проверьте~значение~поля~«#1».~#2
-}
-
-\cs_new_protected:Npn \__titlepage_set_validated:Nnnnn #1#2#3#4#5
-{
-    \__titlepage_set_text:Nn #1 {#2}
-
-    \tl_if_empty:NF #1
-    {
-        \exp_args:NnV \regex_match:nnF {#3} #1
-        {
-            \msg_warning:nnnn { titlepage } { invalid-value } {#4} {#5}
-        }
-    }
-}
-
-% Текстовые ключи заполняют команды шаблонов. Год — четырёхзначное число,
-% номер варианта — положительное целое. Ведущие нули запрещены.
-\keys_define:nn { titlepage / data }
-{
-    logo        .code:n = { \__titlepage_set_text:Nn \TitleLogoPath {#1} },
-    logo        .initial:n = {},
-    ministry    .code:n = { \__titlepage_set_text:Nn \Ministry {#1} },
-    ministry    .initial:n = {},
-    institution .code:n = { \__titlepage_set_text:Nn \Institution {#1} },
-    institution .initial:n = {},
-    university  .code:n = { \__titlepage_set_text:Nn \University {#1} },
-    university  .initial:n = {},
-    institute   .code:n = { \__titlepage_set_text:Nn \Institute {#1} },
-    institute   .initial:n = {},
-    department  .code:n = { \__titlepage_set_text:Nn \Department {#1} },
-    department  .initial:n = {},
-    program     .code:n = { \__titlepage_set_text:Nn \Program {#1} },
-    program     .initial:n = {},
-
-    type        .code:n = { \__titlepage_set_text:Nn \WorkType {#1} },
-    type        .initial:n = {},
-    title       .code:n = { \__titlepage_set_text:Nn \WorkTitle {#1} },
-    title       .initial:n = {},
-    subtitle    .code:n = { \__titlepage_set_text:Nn \WorkSubtitle {#1} },
-    subtitle    .initial:n = {},
-
-    group       .code:n = { \__titlepage_set_group:n {#1} },
-    group       .initial:n = {},
-    student     .code:n = { \__titlepage_set_text:Nn \StudentName {#1} },
-    student     .initial:n = {},
-    teacher     .code:n = { \__titlepage_set_text:Nn \TeacherName {#1} },
-    teacher     .initial:n = {},
-    supervisor  .code:n = { \__titlepage_set_text:Nn \SupervisorName {#1} },
-    supervisor  .initial:n = {},
-    consultant  .code:n = { \__titlepage_set_text:Nn \ConsultantName {#1} },
-    consultant  .initial:n = {},
-    city        .code:n = { \__titlepage_set_text:Nn \WorkCity {#1} },
-    city        .initial:n = {},
-
-    year .code:n =
-    {
-        \__titlepage_set_validated:Nnnnn
-            \WorkYear {#1} { \A [1-9][0-9]{3} \Z }
-            {Год} {Введите~четыре~цифры~без~ведущего~нуля,~например~2027.}
-    },
-    year        .initial:n = {},
-
-    variant .code:n =
-    {
-        \__titlepage_set_validated:Nnnnn
-            \Variant {#1} { \A [1-9][0-9]* \Z }
-            {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
-    },
-    variant     .initial:n = {},
-
-    % Проверка УДК допускает вспомогательные знаки и буквенные уточнения.
-    udc_number .code:n =
-    {
-        \__titlepage_set_validated:Nnnnn \UDCNumber {#1}
-            {
-                \A [\[ ( = " \-]* [0-9]
-                (?: [0-9 A-Z a-z А-Я а-я Ёё . + / : \[ \] ( ) = " * ' \- \s]*
-                    [0-9 A-Z a-z А-Я а-я Ёё \] ) "] )? \Z
-            }
-            {УДК} {Пример~индекса~—~519.2:004.9.}
-    },
-    udc_number  .initial:n = {}
-}
-
-\NewDocumentCommand{\TitlePageData}{m}
-{
-    \keys_set:nn { titlepage / data } {#1}
+    \tl_if_empty:NTF \g__mephi_task_rows_tl
+        { \TaskRow{1}{}{}{}{} }
+        { \tl_use:N \g__mephi_task_rows_tl }
 }
 
 % Общие шаблоны с подзаголовком печатают вариант на отдельной строке,
@@ -139,55 +70,6 @@
         \tl_if_empty:NF \WorkCity { ,~ }
         \WorkYear
     }
-}
-
-% --- Данные задания ---
-% \TaskData заполняет только указанные поля. В значениях можно передавать
-% разметку TeX, включая строки таблицы, пункты списка и абзацы.
-\keys_define:nn { titlepage / task }
-{
-    rows                  .tl_set:N = \TaskRows,
-    rows                  .initial:n = { \TaskRow{1}{}{}{}{} },
-    literature            .tl_set:N = \TaskLiterature,
-    literature            .initial:n = {},
-
-    issue_date            .tl_set:N = \TaskIssueDate,
-    issue_date            .initial:n = {},
-    due_date              .tl_set:N = \TaskDueDate,
-    due_date              .initial:n = {},
-    workplace             .tl_set:N = \TaskWorkplace,
-    workplace             .initial:n = {},
-
-    department_head       .tl_set:N = \TaskDepartmentHeadName,
-    department_head       .initial:n = {},
-    approval_date         .tl_set:N = \TaskApprovalDate,
-    approval_date         .initial:n = {},
-    supervisor_position   .tl_set:N = \TaskSupervisorPosition,
-    supervisor_position   .initial:n = {},
-    cosupervisor          .tl_set:N = \TaskCosupervisorName,
-    cosupervisor          .initial:n = {},
-    cosupervisor_position .tl_set:N = \TaskCosupervisorPosition,
-    cosupervisor_position .initial:n = {},
-    consultant_position   .tl_set:N = \TaskConsultantPosition,
-    consultant_position   .initial:n = {},
-
-    analytical            .tl_set:N = \TaskAnalytical,
-    analytical            .initial:n = {},
-    theoretical           .tl_set:N = \TaskTheoretical,
-    theoretical           .initial:n = {},
-    technologies          .tl_set:N = \TaskTechnologies,
-    technologies          .initial:n = {},
-    tools                 .tl_set:N = \TaskTools,
-    tools                 .initial:n = {},
-    implementation        .tl_set:N = \TaskImplementation,
-    implementation        .initial:n = {},
-    validation            .tl_set:N = \TaskValidation,
-    validation            .initial:n = {}
-}
-
-\NewDocumentCommand{\TaskData}{+m}
-{
-    \keys_set:nn { titlepage / task } {#1}
 }
 
 \ExplSyntaxOff
