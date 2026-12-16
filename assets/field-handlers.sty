@@ -41,7 +41,7 @@
     }
 }
 
-% ФИО. Связывает фамилию и два инициала неразрывными пробелами.
+% ФИО. Ставит неразрывный пробел после фамилии и тонкий пробел между инициалами.
 \cs_new_protected:Npn \__mephi_set_person_name:Nn #1#2
 {
     \__mephi_store_trimmed:Nn #1 {#2}
@@ -51,25 +51,34 @@
         { \1 \c{nobreakspace} \2 . \c{,} \3 . } #1
 }
 
-% Группа. Приводит дефис или короткое тире между цифрами к тире макета.
+% Группа. Переводит буквы в верхний регистр и унифицирует дефисы и тире.
 \cs_new_protected:Npn \__mephi_set_group:Nn #1#2
 {
-    \__mephi_store_trimmed:Nn #1 {#2}
+    \tl_set:Ne #1 { \text_uppercase:n {#2} }
+    \tl_trim_spaces:N #1
     \regex_replace_all:nnN
-        { ([0-9]) [\s\x{00A0}\x{2009}\x{202F}]* (?: -- | – | - )
-          [\s\x{00A0}\x{2009}\x{202F}]* ([0-9]) }
-        { \1 \c{RaisedGroupEnDash} \2 } #1
+        {
+            (?: [\s\x{00A0}\x{2009}\x{202F}] | \c{nobreakspace} | \cA\~ )*
+            (?: -+ | [‐‑‒–—―−] | \c{textendash} | \c{textemdash} )
+            (?: [\s\x{00A0}\x{2009}\x{202F}] | \c{nobreakspace} | \cA\~ )*
+        }
+        { \c{RaisedGroupEnDash} } #1
 }
 
 % Общая проверка по образцу для года, номера варианта и УДК.
+\cs_new_protected:Npn \__mephi_check_value:Nnnn #1#2#3#4
+{
+    \tl_if_empty:NF #1
+    {
+        \exp_args:NnV \regex_match:nnF {#2} #1
+            { \__mephi_field_warning:n { Проверьте~значение~поля~«#3».~#4 } }
+    }
+}
+
 \cs_new_protected:Npn \__mephi_set_checked_value:Nnnnn #1#2#3#4#5
 {
     \__mephi_store_trimmed:Nn #1 {#2}
-    \tl_if_empty:NF #1
-    {
-        \exp_args:NnV \regex_match:nnF {#3} #1
-            { \__mephi_field_warning:n { Проверьте~значение~поля~«#4».~#5 } }
-    }
+    \__mephi_check_value:Nnnn #1 {#3} {#4} {#5}
 }
 
 % Год. Проверяет четыре цифры без ведущего нуля.
@@ -79,11 +88,24 @@
         {Год} {Введите~четыре~цифры~без~ведущего~нуля,~например~2027.}
 }
 
-% Вариант. Проверяет, что указан положительный номер без ведущих нулей.
+% Вариант. Число печатает со знаком №, а название заключает в ёлочки.
 \cs_new_protected:Npn \__mephi_set_variant:Nn #1#2
 {
-    \__mephi_set_checked_value:Nnnnn #1 {#2} { \A [1-9][0-9]* \Z }
-        {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
+    \__mephi_store_trimmed:Nn #1 {#2}
+    \tl_if_empty:NF #1
+    {
+        \exp_args:NnV \regex_match:nnTF
+            { \A [+\-]? (?: [0-9]+ (?: [.,] [0-9]+ )? | [.,] [0-9]+ ) \Z } #1
+        {
+            \__mephi_check_value:Nnnn #1 { \A [1-9][0-9]* \Z }
+                {Вариант} {Введите~целое~число~от~1~без~ведущих~нулей.}
+            \tl_put_left:Nn #1 { № \, }
+        }
+        {
+            \exp_args:NnV \regex_match:nnF { \A « .* » \Z } #1
+                { \tl_set:Ne #1 { « \exp_not:V #1 » } }
+        }
+    }
 }
 
 % УДК. Проверяет структуру индекса и допустимые символы.
