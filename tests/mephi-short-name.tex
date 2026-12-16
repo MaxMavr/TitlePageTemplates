@@ -1,0 +1,38 @@
+% Запуск из корня: xelatex -halt-on-error -interaction=nonstopmode tests/mephi-short-name.tex
+\documentclass{mephi}
+\mephiTemplate{general}
+
+\begin{document}
+\ExplSyntaxOn
+\msg_new:nnn { short-name-test } { failed } { Неверный~результат~для~«#1». }
+\box_new:N \l_test_short_name_actual_box
+\box_new:N \l_test_short_name_expected_box
+\cs_new_protected:Npn \test_short_name:nn #1#2
+{
+    \hbox_set:Nn \l_test_short_name_actual_box {#1}
+    \hbox_set:Nn \l_test_short_name_expected_box {#2}
+    \dim_compare:nNnF { \box_wd:N \l_test_short_name_actual_box }
+        = { \box_wd:N \l_test_short_name_expected_box }
+        { \msg_fatal:nne { short-name-test } { failed } { \tl_to_str:n {#1} } }
+}
+
+\mephiStudent{Иванов~Иван~Иванович}
+\test_short_name:nn { \mephiShortName\StudentName } { Иванов\nobreakspace И.\,И. }
+\test_short_name:nn { \mephiShortName{\StudentName} } { Иванов\nobreakspace И.\,И. }
+\test_short_name:nn { \StudentName } { Иванов~Иван~Иванович }
+\test_short_name:nn { \mephiShortName{Соколова-Петрова~Анна~Ёжиковна} }
+    { Соколова-Петрова\nobreakspace А.\,Ё. }
+\test_short_name:nn { \mephiShortName{Петров~Сергей} } { Петров\nobreakspace С. }
+\test_short_name:nn { \mephiShortName{Иванов~И.~И.} } { Иванов\nobreakspace И.\,И. }
+\test_short_name:nn { \mephiShortName{Ван~дер~Меер~Анна} } { Ван~дер~Меер~Анна }
+\test_short_name:nn { \mephiShortName{\textit{Иванов~Иван~Иванович}} }
+    { \textit{Иванов~Иван~Иванович} }
+\mephiTeacher{Смирнова~Мария~Аркадьевна}
+\test_short_name:nn { \mephiShortName\TeacherName } { Смирнова\nobreakspace М.\,А. }
+\mephiTeacher{Смирнова~М.~А.}
+\test_short_name:nn { \mephiShortName\TeacherName } { \TeacherName }
+\mephiTeacher{}
+\test_short_name:nn { \mephiShortName\TeacherName } { }
+\ExplSyntaxOff
+\mephiShortName\StudentName
+\end{document}

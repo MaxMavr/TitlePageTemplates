@@ -89,6 +89,13 @@
 \NewDocumentCommand \mephiYear          { m } { \__mephi_set_year:Nn         \WorkYear              {#1} }
 \NewDocumentCommand \mephiUDC           { m } { \__mephi_set_udc:Nn          \WorkUDC               {#1} }
 
+\NewDocumentCommand \mephiShortName { m }
+{
+    \tl_if_single_token:nTF {#1}
+        { \exp_args:No \__mephi_print_short_name:n {#1} }
+        { \__mephi_print_short_name:n {#1} }
+}
+
 % После ФИО можно указать степень и должность для задания на ВКР.
 \NewDocumentCommand \mephiSupervisor { m O{} }
 {

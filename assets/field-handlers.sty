@@ -12,31 +12,100 @@
 \cs_new_protected:Npn \__mephi_store_trimmed:Nn #1#2
     { \tl_set:Ne #1 { \tl_trim_spaces:n {#2} } }
 
-% Текст. Ставит неразрывные пробелы после коротких слов.
+\tl_new:N \l__mephi_text_scan_tl
+
+% Формулы, группы и ссылки считаем неделимыми при обработке текста.
+\regex_const:Nn \c__mephi_text_protected_regex
+{
+    \cM\$ \cM\$ [^\$]* \cM\$ \cM\$
+    | \cM\$ [^\$]* \cM\$
+    | \c{\(} .*? \c{\)}
+    | \c{\[} .*? \c{\]}
+    | (?: \c{(?:emph|textbf|textit|texttt|url)} \x{20}* )?
+        (?: \cB. (?: [^\cB.\cE.] | \cB. [^\cB.\cE.]* \cE. )* \cE. | \cB. .* \cE. )
+    | \b (?: [A-Za-z][A-Za-z0-9+.\-]* :// | www\. | 10\.[0-9.]+/ )
+        [^\s\cC.\cB.\cE.\cM.]+
+    | \b [A-Za-z0-9_.+\-]+ @ [A-Za-z0-9.\-]+
+}
+
+\regex_const:Nn \c__mephi_text_boundary_regex
+    { \A | [\x{20}\x{00A0}\x{202F}«„“"(\[] | \c{par} | \c{nobreakspace} | \cA\~ }
+
 \cs_new_protected:Npn \__mephi_set_text:Nn #1#2
 {
     \__mephi_store_trimmed:Nn #1 {#2}
-    % Второй проход обрабатывает соседние короткие слова, например «а в отчёте».
+    \tl_set_eq:NN \l__mephi_text_scan_tl #1
+    \regex_replace_all:NnN \c__mephi_text_protected_regex { } \l__mephi_text_scan_tl
+    % У произвольной команды могут быть аргументы без фигурных скобок.
+    \regex_replace_all:nnN
+        { \c{[,;!\%\&\_\#\$]} | \c{par} | \c{nobreakspace} }
+        { } \l__mephi_text_scan_tl
+    \exp_args:NnV \regex_match:nnF { \cC. | \cM. } \l__mephi_text_scan_tl
+        { \__mephi_normalize_text:N #1 }
+}
+
+\cs_new_protected:Npn \__mephi_normalize_text:N #1
+{
+    % Повторный проход обрабатывает соседние короткие слова и сокращения.
     \prg_replicate:nn {2}
     {
         \regex_replace_case_all:nN
         {
+            { \ur{c__mephi_text_protected_regex} } { \0 }
             {
-                \cM\$ \cM\$ [^\$]* \cM\$ \cM\$
-                | \cM\$ [^\$]* \cM\$
-                | \c{\(} .*? \c{\)}
-                | \c{\[} .*? \c{\]}
-                | \cB. (?: [^\cB.\cE.] | \cB. [^\cB.\cE.]* \cE. )* \cE.
-                | \cB. .* \cE.
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [№§] ) [\x{20}\x{00A0}\x{2009}\x{202F}]* ([0-9])
             }
-            { \0 }
+            { \1 \2 \c{,} \3 }
             {
-                ( \A | [\x{20}\x{00A0}\x{202F}«„"(\[] | \c{par} | \c{nobreakspace} | \cA\~ )
-                ( [АаВвИиКкОоСсУу] | [Вв]о | [Дд]о | [Зз]а | [Ии]з
-                    | [Кк]о | [Нн][ао] | [Оо][бт] | [Пп]о | [Сс]о )
-                \x{20}+ ([А-Яа-яЁёA-Za-z0-9№«„"])
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [Рр]ис | [Тт]абл | [Сс]тр | [Пп] ) \. \x{20}+ ([0-9])
+            }
+            { \1 \2 . \c{nobreakspace} \3 }
+            {
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [Тт] \. ) \x{20}* ([депкн]\.)
+            }
+            { \1 \2 \c{,} \3 }
+            {
+                ( \ur{c__mephi_text_boundary_regex} )
+                ([А-ЯЁA-Z]\.) [\x{20}\x{00A0}\x{2009}\x{202F}]* ([А-ЯЁA-Z]\.)
+                \x{20}+ ([А-ЯЁ][а-яё] | [A-Z][a-z])
+            }
+            { \1 \2 \c{,} \3 \c{nobreakspace} \4 }
+            {
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [+\-−]? [0-9]+ (?: [.,][0-9]+ )? ) \x{20}*
+                ( \c{\%} | °[CСF] )
+            }
+            { \1 \2 \c{,} \3 }
+            {
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [+\-−]? [0-9]+ (?: [.,][0-9]+ )? ) \x{20}+
+                ( мм | см | км | мг | кг | мл | кВт | Гц | кГц | МГц | ГГц | мс | мкс
+                  | г\. | руб\. )
+                ( \Z | [\x{20}.,;:!?)»”\]] )
+            }
+            { \1 \2 \c{,} \3 \4 }
+            {
+                ( [А-Яа-яЁёA-Za-z0-9»”)] ) \x{20}+ ( — ) \x{20}+
+            }
+            { \1 \c{nobreakspace} \2 \cS\x{20} }
+            {
+                ( \ur{c__mephi_text_boundary_regex} )
+                ( [АаВвИиКкОоСсУу] | [Вв]о | [Дд][ао] | [Зз]а | [Ии]з
+                  | [Кк]о | [Нн][аеои] | [Оо][бт] | [Пп]о | [Сс]о
+                  | [Бб]ез | [Дд]ля | [Нн]ад | [Пп](?:од|ри) )
+                \x{20}+ ([А-Яа-яЁёA-Za-z0-9№§«„“"])
             }
             { \1 \2 \c{nobreakspace} \3 }
+            {
+                ( [А-Яа-яЁё]+ ) \x{20}+ ( бы | же | ли )
+                ( \Z | [\x{20}.,;:!?)»”\]] )
+            }
+            { \1 \c{nobreakspace} \2 \3 }
+            { \x{20}+ ([,.;:!?]) ( \Z | [\x{20},.;:!?)»”\]] ) } { \1 \2 }
+            { \x{20}{2,} } { \cS\x{20} }
         } #1
     }
 }
@@ -49,6 +118,34 @@
         { \A (.+?) [\s\x{00A0}\x{2009}\x{202F}]+ ([А-ЯЁA-Z]) \.
           [\s\x{00A0}\x{2009}\x{202F}]* ([А-ЯЁA-Z]) \. \Z }
         { \1 \c{nobreakspace} \2 . \c{,} \3 . } #1
+}
+
+\seq_new:N \l__mephi_short_name_parts_seq
+\regex_const:Nn \c__mephi_name_space_regex
+    { (?: [\x{20}\x{00A0}\x{2009}\x{202F}] | \c{nobreakspace} | \cA\~ )+ }
+
+% Сокращаем только запись «Фамилия Имя [Отчество]» с явно заданным порядком.
+\cs_new_protected:Npn \__mephi_print_short_name:n #1
+{
+    \group_begin:
+    \regex_extract_once:nnNTF
+    {
+        \A \x{20}*
+        ( [А-ЯЁA-Z][А-Яа-яЁёA-Za-z]* (?: [\-‐‑'’] [А-Яа-яЁёA-Za-z]+ )* )
+        \ur{c__mephi_name_space_regex}
+        ( [А-ЯЁA-Z] ) (?: [А-Яа-яЁёA-Za-z]+ | \. )
+        (?: \ur{c__mephi_name_space_regex} ( [А-ЯЁA-Z] ) (?: [А-Яа-яЁёA-Za-z]+ | \. ) )?
+        \x{20}* \Z
+    }
+    {#1} \l__mephi_short_name_parts_seq
+    {
+        \seq_item:Nn \l__mephi_short_name_parts_seq {2} \nobreakspace
+        \seq_item:Nn \l__mephi_short_name_parts_seq {3} .
+        \tl_if_empty:eF { \seq_item:Nn \l__mephi_short_name_parts_seq {4} }
+            { \, \seq_item:Nn \l__mephi_short_name_parts_seq {4} . }
+    }
+    {#1}
+    \group_end:
 }
 
 % Степень и должность. Ставит тонкие пробелы между сокращениями с точками.
