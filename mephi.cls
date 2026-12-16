@@ -6,6 +6,7 @@
 \input{assets/guides}
 \RequirePackage{assets/form-layout}
 \RequirePackage{assets/field-handlers}
+\RequirePackage{assets/source-handlers}
 \input{data/mephi}
 
 \ExplSyntaxOn
@@ -246,8 +247,7 @@
 \NewDocumentEnvironment { mephiSources } { +b }
 {
     \__mephi_require_workplan_template:n {mephiSources}
-    \__mephi_set_text:Nn \l__mephi_work_tl {#1}
-    \tl_gput_right:NV \WorkPlanSources \l__mephi_work_tl
+    \__mephi_collect_sources:n {#1}
 }
 { \ignorespacesafterend }
 
@@ -255,6 +255,8 @@
 {
     \tl_if_empty:NT \g__mephi_template_tl
         { \msg_fatal:nn { mephi } { missing-template } }
+    \tl_if_eq:NnT \g__mephi_template_kind_tl {workplan}
+        { \__mephi_check_source_count: }
     \file_input:n { templates/\g__mephi_template_tl.tex }
     \tl_if_eq:NnF \g__mephi_template_kind_tl {page}
     {

@@ -227,3 +227,22 @@
 \newcommand{\KeepListWithHeading}{\@beginparpenalty\@M}
 \newcommand{\KeepListWithFollowingBlock}{\@endparpenalty\@M}
 \makeatother
+
+% Список литературы в заданиях НИР, УИР и практики.
+\newcommand{\PrintWorkPlanSources}{%
+    \ExpandArgs{o}\IfBlankF{\WorkPlanSources}{%
+        {%
+            \setlength{\leftmargini}{\WorkPlanContentIndent}%
+            \setlength{\labelsep}{\WorkPlanNumberGap}%
+            \begin{enumerate}%
+                \KeepListWithHeading%
+                \KeepListWithFollowingBlock%
+                \setlength{\itemsep}{\SpaceS mm}%
+                \setlength{\parsep}{0pt}%
+                \setlength{\parskip}{\parsep}%
+                \let\mephiSource\item%
+                \WorkPlanSources%
+            \end{enumerate}%
+        }%
+    }%
+}

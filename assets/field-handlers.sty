@@ -161,6 +161,29 @@
     {29} {28}
 }
 
+\prg_new_protected_conditional:Npnn \__mephi_if_calendar_date:nnn #1#2#3 { TF }
+{
+    \int_set:Nn \l__mephi_day_int {#1}
+    \int_set:Nn \l__mephi_month_int {#2}
+    \int_set:Nn \l__mephi_year_int {#3}
+    \int_set:Nn \l__mephi_month_days_int
+    {
+        \int_case:nnF { \l__mephi_month_int }
+        {
+            {2} { \__mephi_february_days: }
+            {4} {30} {6} {30} {9} {30} {11} {30}
+        }
+        {31}
+    }
+    \bool_if:nTF
+    {
+        \int_compare_p:n { 1 <= \l__mephi_month_int <= 12 } &&
+        \int_compare_p:n { 1 <= \l__mephi_day_int <= \l__mephi_month_days_int } &&
+        \int_compare_p:n { \l__mephi_year_int > 0 }
+    }
+    { \prg_return_true: } { \prg_return_false: }
+}
+
 % Дата. Преобразует корректное значение ДД.ММ.ГГГГ в запись с названием месяца.
 % Пустые значения и даты в другом формате сохраняются при выводе.
 \cs_new_protected:Npn \__mephi_set_date:Nnn #1#2#3
@@ -172,27 +195,10 @@
             { \A ([0-9]{2}) \. ([0-9]{2}) \. ([0-9]{4}) \Z }
             #1 \l__mephi_date_parts_seq
         {
-            \int_set:Nn \l__mephi_day_int
+            \__mephi_if_calendar_date:nnnTF
                 { \seq_item:Nn \l__mephi_date_parts_seq {2} }
-            \int_set:Nn \l__mephi_month_int
                 { \seq_item:Nn \l__mephi_date_parts_seq {3} }
-            \int_set:Nn \l__mephi_year_int
                 { \seq_item:Nn \l__mephi_date_parts_seq {4} }
-            \int_set:Nn \l__mephi_month_days_int
-            {
-                \int_case:nnF { \l__mephi_month_int }
-                {
-                    {2} { \__mephi_february_days: }
-                    {4} {30} {6} {30} {9} {30} {11} {30}
-                }
-                {31}
-            }
-            \bool_if:nTF
-            {
-                \int_compare_p:n { 1 <= \l__mephi_month_int <= 12 } &&
-                \int_compare_p:n { 1 <= \l__mephi_day_int <= \l__mephi_month_days_int } &&
-                \int_compare_p:n { \l__mephi_year_int > 0 }
-            }
             {
                 \tl_set:Ne #1
                 {
