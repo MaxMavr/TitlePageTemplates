@@ -1,13 +1,18 @@
 % !TeX program = xelatex
-% Имя заполненного файла из папки works. Все формы перечислены в doc/usage.md.
-\newcommand{\WorkFile}{general.txt}
+\documentclass{mephi}
 
-\documentclass[12pt,a4paper]{article}
-\input{assets/style}
-\input{assets/fill}
-\LoadFillDocument{works/\WorkFile}
+\begin{document}
 
-\begin{document}%
-    \input{\FillTemplateFile}%
-    \CheckFillPageCount
-\end{document}%
+\template{general}
+
+\worktype{}
+\topic{}
+\subtitle{}
+\variant{}
+\student{}
+\group{}
+\teacher{}
+\workyear{}
+
+\printform
+\end{document}
