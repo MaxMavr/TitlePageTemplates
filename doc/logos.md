@@ -6,7 +6,7 @@
 
 ## Классические логотипы
 
-| Вариант | Изображение | Команда LaTeX |
+| Вариант | Изображение | Команда $\LaTeX$ |
 |---|:---:|---|
 | Минимальный, синий <br> (По умолчанию) | <img src="logo/classical/minimal/classical-minimal-blue.svg" width="128" alt="Минимальный, синий"> | `\mephiLogo{assets/logo/classical/minimal/classical-minimal-blue.pdf}` |
 | Минимальный, чёрный | <img src="logo/classical/minimal/classical-minimal-black.svg" width="128" alt="Минимальный, чёрный"> | `\mephiLogo{assets/logo/classical/minimal/classical-minimal-black.pdf}` |
@@ -24,7 +24,7 @@
 
 ## Современные логотипы
 
-| Вариант | Изображение | Команда LaTeX |
+| Вариант | Изображение | Команда $\LaTeX$ |
 |---|:---:|---|
 | Знак, цветной | <img src="logo/modern/icon/modern-icon-color.svg" width="128" alt="Знак, цветной"> | `\mephiLogo{assets/logo/modern/icon/modern-icon-color.pdf}` |
 | Знак, чёрный | <img src="logo/modern/icon/modern-icon-black.svg" width="128" alt="Знак, чёрный"> | `\mephiLogo{assets/logo/modern/icon/modern-icon-black.pdf}` |
